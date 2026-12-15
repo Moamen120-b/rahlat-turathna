@@ -1375,6 +1375,73 @@ function initPageFade() {
   });
 }
 
+/* ---------- the page-load animation ---------- */
+
+/* The loader is "Loader" by Gustavo Sperandio on uiverse.io
+   (https://uiverse.io/gustavofusco/rare-pug-90). Its markup is the first thing
+   in each page's body and its look lives in CSS/style.css; this only decides
+   when it is on the screen. It fades in when the page is still loading after
+   150ms, so a quick load never flashes it, and it leaves on the load event or
+   at 2.5s, whichever comes first, so a slow or failed resource can never hold
+   the page back. */
+function initPageLoader() {
+  var loader = document.getElementById("page-loader");
+
+  if (!loader) {
+    return;
+  }
+
+  /* both deadlines count from the start of the navigation rather than from
+     this line, so a script that arrives late does not hold the loader longer */
+  var started = window.performance && window.performance.now ? window.performance.now() : 0;
+  var shown = false;
+  var finished = false;
+  var showTimer = 0;
+  var escapeTimer = 0;
+
+  function show() {
+    if (finished || shown) {
+      return;
+    }
+    shown = true;
+    loader.classList.add("is-visible");
+  }
+
+  function remove() {
+    if (loader.parentNode) {
+      loader.parentNode.removeChild(loader);
+    }
+  }
+
+  function hide() {
+    if (finished) {
+      return;
+    }
+    finished = true;
+    window.clearTimeout(showTimer);
+    window.clearTimeout(escapeTimer);
+    loader.classList.remove("is-visible");
+    /* the fade-out is 0.22s; the node leaves once it has played */
+    window.setTimeout(remove, reduceMotion() ? 0 : 240);
+  }
+
+  showTimer = window.setTimeout(show, Math.max(0, 150 - started));
+  escapeTimer = window.setTimeout(hide, Math.max(0, 2500 - started));
+
+  if (document.readyState === "complete") {
+    hide();
+  } else {
+    window.addEventListener("load", hide);
+  }
+
+  /* a page taken from the back/forward cache is already loaded */
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      hide();
+    }
+  });
+}
+
 /* the first language pass runs before the search box exists, so the grid and
    the two menus are filled here, once every element is in hand */
 fillFilterOptions();
@@ -1391,3 +1458,6 @@ revealTargets();
 applyPlaceholders(document);
 initBackToTop();
 initPageFade();
+
+/* the page-load animation goes last: by now the page is parsed */
+initPageLoader();
