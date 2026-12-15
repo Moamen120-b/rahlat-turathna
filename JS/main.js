@@ -1377,10 +1377,10 @@ function initPageFade() {
 
 /* ---------- the page-load animation ---------- */
 
-/* The loader is "Loader" by Gustavo Sperandio on uiverse.io
-   (https://uiverse.io/gustavofusco/rare-pug-90). Its markup is the first thing
-   in each page's body and its look lives in CSS/style.css; this only decides
-   when it is on the screen. It fades in when the page is still loading after
+/* The loader is "Loader" by xXJollyHAKERXx on uiverse.io
+   (https://uiverse.io/xXJollyHAKERXx/lucky-falcon-75). Its markup is the first
+   thing in each page's body and its look lives in CSS/style.css; this only
+   decides when it is on the screen. It fades in when the page is still loading after
    150ms, so a quick load never flashes it, and it leaves on the load event or
    at 2.5s, whichever comes first, so a slow or failed resource can never hold
    the page back. */
