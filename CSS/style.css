@@ -4095,11 +4095,11 @@ body.lightbox-open .to-top {
   background: #0d0d0d;
 }
 
-/* a touch smaller than the published 10em: it reads as a sign of life, not as
+/* a little smaller than the published 10em: it reads as a sign of life, not as
    the page itself */
 .page-loader .pencil {
-  width: 7em;
-  height: 7em;
+  width: 9em;
+  height: 9em;
 }
 
 /* the published colours are a blue pencil with a wooden tip; here the body is
