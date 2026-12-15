@@ -1,0 +1,1403 @@
+/* Shared site behaviour: the language dictionary, the saved language and theme,
+   and the heritage-site cards built from JS/sites.js.
+   Site names and descriptions live in JS/sites.js only, so there is one copy. */
+
+const translate = {
+  en: {
+    Home: "Home",
+    ExploreSites: "Explore Sites",
+    BookTickets: "Book Tickets",
+    Contact: "Contact",
+    English: "English",
+    Arabic: "Arabic",
+    ThemeToggle: "Toggle dark mode",
+    ToggleNavigation: "Open the menu",
+    CloseNavigation: "Close the menu",
+    LanguageLabel: "Choose a language",
+    Login: "Login",
+    DiscoverEgyptIslamicHeritage: "Discover Egypt's Islamic Heritage",
+    Bookguidedtourstotimelesslandmarks: "Book guided tours to timeless landmarks",
+    ExploreNow: "Explore Now",
+    FamousIslamicHeritageSites: "Famous Islamic Heritage Sites",
+    Formore: "Plan your visit",
+    p13: "Experience the beauty of Islamic heritage in Egypt, where history lives in every stone and every street tells a timeless story.",
+    h5: "links",
+    OurServices: "Our Services",
+    Portfolio: "Portfolio",
+    Testimonials: "Testimonials",
+    Support: "Support",
+    TermsandCondition: "Terms and Condition",
+    AboutUs: "About Us",
+    Account: "Account",
+    SIgnIn: "Sign In",
+    Register: "Register",
+    Blog: "Blog",
+    ContactUs: "Contact Us",
+    P14: "Get in touch with us by email. We are waiting for your message.",
+    Readmore: "Read more",
+    Booknow: "Book now",
+    /* search, filters and favorites */
+    SearchLabel: "Search heritage sites",
+    SearchPlaceholder: "Search by name or place",
+    SearchClear: "Clear the search",
+    FilterGovernorate: "Governorate",
+    FilterType: "Type",
+    FilterAllGovernorates: "All governorates",
+    FilterAllTypes: "All types",
+    ResultsCount: "{count} of {total} sites",
+    NoResultsTitle: "No sites match your search",
+    NoResultsText: "Try another name or place, or clear the filters to see every site.",
+    ResetFilters: "Clear filters",
+    GovCairo: "Cairo",
+    GovAlexandria: "Alexandria",
+    GovLuxor: "Luxor",
+    TypeMosque: "Mosque",
+    TypeMuseum: "Museum",
+    TypeHouse: "Historic house",
+    TypeCitadel: "Citadel",
+    TypeWikala: "Wikala",
+    TypeNilometer: "Nilometer",
+    Favorites: "Favorites",
+    SaveToFavorites: "Save to favorites",
+    RemoveFromFavorites: "Remove from favorites",
+    FavoritesTitle: "Your favorites",
+    FavoritesLead: "The heritage sites you saved in this browser.",
+    FavoritesEmptyTitle: "No saved sites yet",
+    FavoritesEmptyText: "Tap the heart on any site to keep it here. Saved sites stay in this browser only.",
+    FavoritesCount: "{count} saved",
+    FavoritesClear: "Remove all",
+    FavoritesNote: "Favorites are kept in this browser only. Clearing your browser data removes them.",
+    GalleryPrev: "Previous photo",
+    GalleryNext: "Next photo",
+    GalleryPhoto: "Show photo {n}",
+    GalleryOpenFull: "Open the photo full screen",
+    LightboxLabel: "Photo viewer",
+    LightboxClose: "Close the photo",
+    SkipToContent: "Skip to content",
+    BackToTop: "Back to top",
+    ShowResults: "Show results",
+    /* the 404 page */
+    NotFoundTitle: "This page is not here",
+    NotFoundText: "The address you opened does not match any page on Rahlat Turathna. The link may have a typo, or the page may have moved.",
+    NotFoundHome: "Back to the homepage",
+    NotFoundExplore: "Explore the heritage sites",
+    /* the numbers strip, the featured sites and the timeline */
+    StatsTitle: "Rahlat Turathna in numbers",
+    StatsSites: "heritage sites",
+    StatsGovernorates: "governorates",
+    StatsHours: "of {total} sites with hours and ticket prices",
+    FeaturedTitle: "Featured sites",
+    FeaturedLead: "Three places to start with. Each one has its own page with the history, the hours and the tickets.",
+    TimelineTitle: "Timeline",
+    MainNav: "Main navigation",
+    /* site details page */
+    HistoryTitle: "History",
+    GalleryTitle: "Gallery",
+    VisitTitle: "Plan your visit",
+    LocationLabel: "Location",
+    HoursLabel: "Visiting hours",
+    HoursNotPublished: "Opening hours are not published here yet. Check with the site before you travel.",
+    HoursEveryDay: "Every day",
+    HoursOpens: "Opens",
+    HoursLastEntry: "Last entry",
+    HoursSource: "Source",
+    HoursChecked: "checked",
+    MapNote: "Map from Google Maps.",
+    MapOpenLarge: "Open a larger map",
+    OpenInMaps: "Open in Google Maps",
+    BackToSites: "All heritage sites",
+    MapTitle: "Map of the site",
+    SiteNotFound: "Site not found",
+    SiteNotFoundText: "This page needs one of the sites from the list. Go back to the sites page and choose one.",
+    PhotoCredit: "Photo",
+    HeroCreditsLabel: "Hero photos",
+    /* booking page */
+    BookingHeroTitle: "Book Your Heritage Tour",
+    BookingHeroText: "Choose the site, the date and how many tickets you need. You will see everything you picked before you confirm.",
+    BookingDetailsTitle: "Booking details",
+    SummaryTitle: "Your selection",
+    SummarySite: "Site",
+    SummaryDate: "Date",
+    SummaryTickets: "Tickets",
+    SummaryVisitors: "Visitors",
+    SummaryPrices: "Ticket prices",
+    SummaryTotal: "Total",
+    PriceNotListed: "Not published yet",
+    PriceNotPublished: "Ticket prices for this site are not published here yet. Ask at the ticket office.",
+    PriceSourceNote: "Prices from {source}, checked {date}. You pay at the ticket office.",
+    FormSiteLabel: "Heritage site or trip",
+    FormSitePlaceholder: "Choose a site",
+    FormDateLabel: "Visit date",
+    FormPartyLabel: "Who is visiting",
+    FormPartyHint: "From 1 to 10 visitors in one booking.",
+    FormNationalityLabel: "Ticket category",
+    FareAdult: "Adult",
+    FareStudent: "Student",
+    FareTicket: "Ticket",
+    FareNotPriced: "At the ticket office",
+    FareChooseSite: "Choose a heritage site to see its ticket prices.",
+    FormNameLabel: "Full name",
+    FormPhoneLabel: "Phone number",
+    FormPhoneHint: "Include the country code, for example +20 100 123 4567.",
+    FormEmailLabel: "Email address",
+    FormSubmit: "Confirm booking",
+    FormNote: "Demo page: your details stay in this page and are not sent anywhere.",
+    SuccessTitle: "Your booking request is ready",
+    SuccessLead: "Check your details below.",
+    SuccessRef: "Booking reference",
+    SuccessSaved: "Demo mode: the booking is saved in this browser only. Nothing was sent and no payment was taken.",
+    SuccessNotSaved: "Demo mode: nothing was sent and no payment was taken. This browser did not let the page save the booking.",
+    BookAnother: "Book another visit",
+    StepperMinus: "Remove one ticket",
+    StepperPlus: "Add one ticket",
+    ErrSiteRequired: "Please choose a heritage site.",
+    ErrDateRequired: "Please choose a visit date.",
+    ErrDatePast: "The visit date cannot be in the past.",
+    ErrPartyRange: "Choose between 1 and 10 visitors.",
+    ErrNameRequired: "Please enter your full name.",
+    ErrNameShort: "Please enter your full name, at least 3 letters.",
+    ErrPhoneRequired: "Please enter your phone number.",
+    ErrPhoneInvalid: "Please enter a valid phone number, 8 to 15 digits.",
+    ErrEmailRequired: "Please enter your email address.",
+    ErrEmailInvalid: "Please enter a valid email address.",
+    /* login and signup */
+    LoginHeroTitle: "Welcome back",
+    LoginHeroText: "Sign in to keep your bookings and tickets in one place.",
+    LoginCardTitle: "Sign in",
+    LoginCardSub: "Enter your email and password to continue.",
+    PasswordLabel: "Password",
+    LoginRemember: "Remember me",
+    LoginSubmit: "Sign in",
+    LoginNote: "Demo page: your details stay in this page and are not sent anywhere.",
+    LoginNoAccount: "New to Rahlat Turathna?",
+    LoginCreateLink: "Create an account",
+    LoginSuccessTitle: "You are signed in (demo)",
+    LoginSuccessLead: "This page has no server yet, so nothing was sent. Your details stayed in this browser tab.",
+    LoginSuccessDemo: "Demo mode: no account exists yet, so no one will contact you from this page.",
+    LoginSignedInAs: "Signed in as",
+    AuthGoHome: "Back to the site",
+    AuthSignOut: "Sign out",
+    ShowPassword: "Show password",
+    HidePassword: "Hide password",
+    SignupHeroTitle: "Create your account",
+    SignupHeroText: "One account for your bookings, your tickets and the heritage sites you like.",
+    SignupCardTitle: "New account",
+    SignupCardSub: "Fill in your details to book faster next time.",
+    SignupPasswordHint: "At least 8 characters, with one letter and one number.",
+    ConfirmPasswordLabel: "Confirm password",
+    SignupAgree: "I agree to the terms of use.",
+    SignupSubmit: "Create account",
+    SignupNote: "Demo page: your details stay in this page and are not sent anywhere.",
+    SignupHaveAccount: "Already have an account?",
+    SignupLoginLink: "Sign in",
+    SignupSuccessTitle: "Your account is ready (demo)",
+    SignupSuccessLead: "Nothing was sent anywhere, because this page has no server yet.",
+    SignupSuccessDemo: "Demo mode: no account exists yet, so no one will contact you from this page.",
+    SignupGoLogin: "Continue to sign in",
+    SignupStartOver: "Create another account",
+    ErrPasswordRequired: "Please enter your password.",
+    ErrPasswordShort: "Your password must be at least 8 characters.",
+    ErrPasswordWeak: "Use at least one letter and one number in your password.",
+    ErrConfirmRequired: "Please repeat your password.",
+    ErrConfirmMismatch: "The two passwords do not match.",
+    ErrAgreeRequired: "Please accept the terms of use first."
+  },
+  ar: {
+    Home: "الصفحة الرئيسية",
+    ExploreSites: "استكشف المواقع",
+    BookTickets: "احجز التذاكر",
+    Contact: "اتصل بنا",
+    English: "الانجليزية",
+    Arabic: "العربية",
+    ThemeToggle: "تبديل الوضع الليلي",
+    ToggleNavigation: "افتح القائمة",
+    CloseNavigation: "اقفل القائمة",
+    LanguageLabel: "اختر اللغة",
+    Login: "تسجيل دخول",
+    DiscoverEgyptIslamicHeritage: "اكتشف التراث الإسلامي في مصر",
+    Bookguidedtourstotimelesslandmarks: "احجز جولات إرشادية لأهم المعالم الخالدة",
+    ExploreNow: "استكشف الآن",
+    FamousIslamicHeritageSites: "أشهر مواقع التراث الإسلامي",
+    Formore: "خطط زيارتك",
+    p13: "اكتشف جمال التراث الإسلامي في مصر، حيث يعيش التاريخ في كل حجر وكل شارع يروي قصة خالدة.",
+    h5: "الروابط",
+    OurServices: "خدماتنا",
+    Portfolio: "أعمالنا",
+    Testimonials: "الشهادات",
+    Support: "الدعم",
+    TermsandCondition: "الشروط والأحكام",
+    AboutUs: "معلومات عنا",
+    Account: "الحساب",
+    SIgnIn: "تسجيل الدخول",
+    Register: "تسجيل",
+    Blog: "المدونة",
+    ContactUs: "اتصل بنا",
+    P14: "تواصل معنا عبر البريد الإلكتروني. نحن في انتظار رسالتك.",
+    Readmore: "اقرأ المزيد",
+    Booknow: "احجز الآن",
+    /* search, filters and favorites */
+    SearchLabel: "ابحث في المواقع التراثية",
+    SearchPlaceholder: "ابحث بالاسم أو المكان",
+    SearchClear: "امسح البحث",
+    FilterGovernorate: "المحافظة",
+    FilterType: "النوع",
+    FilterAllGovernorates: "كل المحافظات",
+    FilterAllTypes: "كل الأنواع",
+    ResultsCount: "{count} من {total} موقع",
+    NoResultsTitle: "مفيش مواقع مطابقة لبحثك",
+    NoResultsText: "جرّب اسم أو مكان تاني، أو امسح الفلاتر عشان تشوف المواقع كلها.",
+    ResetFilters: "امسح الفلاتر",
+    GovCairo: "القاهرة",
+    GovAlexandria: "الإسكندرية",
+    GovLuxor: "الأقصر",
+    TypeMosque: "مسجد",
+    TypeMuseum: "متحف",
+    TypeHouse: "منزل تاريخي",
+    TypeCitadel: "قلعة",
+    TypeWikala: "وكالة",
+    TypeNilometer: "مقياس النيل",
+    Favorites: "المفضلة",
+    SaveToFavorites: "أضف للمفضلة",
+    RemoveFromFavorites: "احذف من المفضلة",
+    FavoritesTitle: "مفضلتك",
+    FavoritesLead: "المواقع التراثية اللي حفظتها في المتصفح ده.",
+    FavoritesEmptyTitle: "مفيش مواقع محفوظة لسه",
+    FavoritesEmptyText: "دوس على القلب في أي موقع عشان تحفظه هنا. المحفوظات بتفضل في المتصفح ده بس.",
+    FavoritesCount: "{count} في المفضلة",
+    FavoritesClear: "احذف الكل",
+    FavoritesNote: "المفضلة محفوظة في المتصفح ده بس. لو مسحت بيانات المتصفح هتتمسح.",
+    GalleryPrev: "الصورة السابقة",
+    GalleryNext: "الصورة التالية",
+    GalleryPhoto: "اعرض الصورة {n}",
+    GalleryOpenFull: "افتح الصورة على الشاشة كلها",
+    LightboxLabel: "عارض الصور",
+    LightboxClose: "اقفل الصورة",
+    SkipToContent: "تخطَّ إلى المحتوى",
+    BackToTop: "لأعلى الصفحة",
+    ShowResults: "اعرض النتائج",
+    /* صفحة ٤٠٤ */
+    NotFoundTitle: "الصفحة دي مش موجودة",
+    NotFoundText: "العنوان اللي فتحته مش موجود على رحلتنا. يمكن اللينك فيه غلطة، أو الصفحة اتغيّر مكانها.",
+    NotFoundHome: "ارجع للصفحة الرئيسية",
+    NotFoundExplore: "استكشف المواقع التراثية",
+    /* شريط الأرقام والمواقع المختارة والخط الزمني */
+    StatsTitle: "رحلتنا في أرقام",
+    StatsSites: "موقع تراثي",
+    StatsGovernorates: "محافظات",
+    StatsHours: "من {total} موقع بمواعيد وأسعار تذاكر",
+    FeaturedTitle: "مواقع مختارة",
+    FeaturedLead: "ثلاثة أماكن تبدأ بها. كل واحد له صفحة فيها التاريخ والمواعيد والتذاكر.",
+    TimelineTitle: "الخط الزمني",
+    MainNav: "التنقل الرئيسي",
+    /* site details page */
+    HistoryTitle: "نبذة تاريخية",
+    GalleryTitle: "صور الموقع",
+    VisitTitle: "خطط لزيارتك",
+    LocationLabel: "الموقع",
+    HoursLabel: "مواعيد الزيارة",
+    HoursNotPublished: "مواعيد الزيارة غير معلنة على الموقع حتى الآن. تأكد منها قبل ما تسافر.",
+    HoursEveryDay: "كل يوم",
+    HoursOpens: "يفتح",
+    HoursLastEntry: "آخر دخول",
+    HoursSource: "المصدر",
+    HoursChecked: "آخر تحديث",
+    MapNote: "الخريطة من خرائط جوجل.",
+    MapOpenLarge: "افتح خريطة أكبر",
+    OpenInMaps: "افتح في خرائط جوجل",
+    BackToSites: "كل المواقع التراثية",
+    MapTitle: "خريطة الموقع",
+    SiteNotFound: "الموقع غير موجود",
+    SiteNotFoundText: "الصفحة دي محتاجة موقع من القائمة. ارجع لصفحة المواقع واختار واحد.",
+    PhotoCredit: "الصورة",
+    HeroCreditsLabel: "صور الغلاف",
+    /* booking page */
+    BookingHeroTitle: "احجز جولتك في التراث الإسلامي",
+    BookingHeroText: "اختر الموقع والتاريخ وعدد التذاكر، وسترى كل ما اخترته قبل تأكيد الحجز.",
+    BookingDetailsTitle: "بيانات الحجز",
+    SummaryTitle: "اختيارك",
+    SummarySite: "الموقع",
+    SummaryDate: "التاريخ",
+    SummaryTickets: "التذاكر",
+    SummaryVisitors: "عدد الأفراد",
+    SummaryPrices: "أسعار التذاكر",
+    SummaryTotal: "الإجمالي",
+    PriceNotListed: "غير معلن بعد",
+    PriceNotPublished: "أسعار التذاكر للموقع ده غير معلنة هنا لسه. اسأل في شباك التذاكر.",
+    PriceSourceNote: "الأسعار من {source}، آخر تحديث {date}. الدفع في شباك التذاكر.",
+    FormSiteLabel: "الموقع أو الرحلة",
+    FormSitePlaceholder: "اختر موقعًا",
+    FormDateLabel: "تاريخ الزيارة",
+    FormPartyLabel: "مين هيزور",
+    FormPartyHint: "من ١ إلى ١٠ أفراد في الحجز الواحد.",
+    FormNationalityLabel: "فئة التذكرة",
+    FareAdult: "بالغ",
+    FareStudent: "طالب",
+    FareTicket: "تذكرة",
+    FareNotPriced: "في شباك التذاكر",
+    FareChooseSite: "اختار موقع تراثي عشان تشوف أسعار تذاكره.",
+    FormNameLabel: "الاسم بالكامل",
+    FormPhoneLabel: "رقم الهاتف",
+    FormPhoneHint: "اكتب كود الدولة، مثال: ‎+20 100 123 4567",
+    FormEmailLabel: "البريد الإلكتروني",
+    FormSubmit: "تأكيد الحجز",
+    FormNote: "صفحة تجريبية: بياناتك تبقى في هذه الصفحة ولا تُرسل إلى أي مكان.",
+    SuccessTitle: "طلب حجزك جاهز",
+    SuccessLead: "راجع بياناتك بالأسفل.",
+    SuccessRef: "رقم الحجز",
+    SuccessSaved: "وضع تجريبي: الحجز محفوظ في المتصفح ده بس. مفيش حاجة اتبعتت ومفيش دفع حصل.",
+    SuccessNotSaved: "وضع تجريبي: مفيش حاجة اتبعتت ومفيش دفع حصل. المتصفح منع الصفحة إنها تحفظ الحجز.",
+    BookAnother: "احجز زيارة أخرى",
+    StepperMinus: "احذف تذكرة",
+    StepperPlus: "أضف تذكرة",
+    ErrSiteRequired: "من فضلك اختر موقعًا تراثيًا.",
+    ErrDateRequired: "من فضلك اختر تاريخ الزيارة.",
+    ErrDatePast: "تاريخ الزيارة لا يمكن أن يكون في الماضي.",
+    ErrPartyRange: "اختار من ١ إلى ١٠ أفراد.",
+    ErrNameRequired: "من فضلك اكتب اسمك بالكامل.",
+    ErrNameShort: "من فضلك اكتب اسمك بالكامل، ٣ أحرف على الأقل.",
+    ErrPhoneRequired: "من فضلك اكتب رقم هاتفك.",
+    ErrPhoneInvalid: "من فضلك اكتب رقم هاتف صحيح، من ٨ إلى ١٥ رقمًا.",
+    ErrEmailRequired: "من فضلك اكتب بريدك الإلكتروني.",
+    ErrEmailInvalid: "من فضلك اكتب بريدًا إلكترونيًا صحيحًا.",
+    /* login and signup */
+    LoginHeroTitle: "أهلاً بعودتك",
+    LoginHeroText: "سجّل الدخول لتحتفظ بحجوزاتك وتذاكرك في مكان واحد.",
+    LoginCardTitle: "تسجيل الدخول",
+    LoginCardSub: "اكتب بريدك الإلكتروني وكلمة المرور للمتابعة.",
+    PasswordLabel: "كلمة المرور",
+    LoginRemember: "تذكرني",
+    LoginSubmit: "دخول",
+    LoginNote: "صفحة تجريبية: بياناتك تبقى في هذه الصفحة ولا تُرسل إلى أي مكان.",
+    LoginNoAccount: "ليس لديك حساب؟",
+    LoginCreateLink: "أنشئ حسابًا",
+    LoginSuccessTitle: "تم تسجيل الدخول (تجريبي)",
+    LoginSuccessLead: "هذه الصفحة ليس لها سيرفر بعد، فلم يُرسل شيء. بياناتك بقيت في هذا المتصفح.",
+    LoginSuccessDemo: "وضع تجريبي: لا يوجد حساب فعلي، فلن يتواصل معك أحد من هذه الصفحة.",
+    LoginSignedInAs: "مسجّل الدخول باسم",
+    AuthGoHome: "رجوع للموقع",
+    AuthSignOut: "تسجيل الخروج",
+    ShowPassword: "إظهار كلمة المرور",
+    HidePassword: "إخفاء كلمة المرور",
+    SignupHeroTitle: "أنشئ حسابك",
+    SignupHeroText: "حساب واحد لحجوزاتك وتذاكرك والمواقع التراثية اللي تحبها.",
+    SignupCardTitle: "حساب جديد",
+    SignupCardSub: "اكتب بياناتك لتحجز أسرع في المرة الجاية.",
+    SignupPasswordHint: "٨ أحرف على الأقل، وفيها حرف ورقم.",
+    ConfirmPasswordLabel: "تأكيد كلمة المرور",
+    SignupAgree: "أوافق على شروط الاستخدام.",
+    SignupSubmit: "إنشاء الحساب",
+    SignupNote: "صفحة تجريبية: بياناتك تبقى في هذه الصفحة ولا تُرسل إلى أي مكان.",
+    SignupHaveAccount: "عندك حساب بالفعل؟",
+    SignupLoginLink: "تسجيل الدخول",
+    SignupSuccessTitle: "حسابك جاهز (تجريبي)",
+    SignupSuccessLead: "لم يُرسل شيء إلى أي مكان، فالصفحة ليس لها سيرفر بعد.",
+    SignupSuccessDemo: "وضع تجريبي: لا يوجد حساب فعلي، فلن يتواصل معك أحد من هذه الصفحة.",
+    SignupGoLogin: "المتابعة لتسجيل الدخول",
+    SignupStartOver: "إنشاء حساب آخر",
+    ErrPasswordRequired: "من فضلك اكتب كلمة المرور.",
+    ErrPasswordShort: "كلمة المرور يجب أن تكون ٨ أحرف على الأقل.",
+    ErrPasswordWeak: "كلمة المرور لازم تحتوي على حرف ورقم على الأقل.",
+    ErrConfirmRequired: "من فضلك أعد كتابة كلمة المرور.",
+    ErrConfirmMismatch: "كلمتا المرور غير متطابقتين.",
+    ErrAgreeRequired: "من فضلك وافق على شروط الاستخدام أولًا."
+  }
+};
+
+/* ---------- saved language and theme ---------- */
+
+var LANG_KEY = "lang";
+var THEME_KEY = "theme";
+
+/* localStorage can be blocked, and some browsers refuse it on file:// pages,
+   so every read and write is guarded and the page keeps working without it. */
+function readStore(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    /* nothing to do: the choice simply is not remembered */
+  }
+}
+
+var currentLang = readStore(LANG_KEY) === "ar" ? "ar" : "en";
+
+/* the search box and the two menus on the sites grid; declared here because
+   the first language pass already reads them */
+var filters = { query: "", governorate: "", type: "" };
+
+/* the two-state language switch: two radios under the EN / AR labels */
+var langInputs = document.querySelectorAll(".lang-switch input[name='lang']");
+var toggleBtn = document.getElementById("darkToggle");
+var body = document.body;
+
+function t(key) {
+  if (translate[currentLang] && translate[currentLang][key]) {
+    return translate[currentLang][key];
+  }
+  return key;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* ---------- the soft preview behind every photo ----------
+   JS/image-placeholders.js holds a 40px wide, blurred copy of each photo as a
+   data URI, so it costs no request. It is painted behind the <img>, which is
+   transparent until the real file paints: a photo then arrives as a soft shape
+   that sharpens, instead of an empty box that fills in all at once. */
+
+function placeholderFor(src) {
+  var map = window.IMAGE_PLACEHOLDERS;
+  if (!map || !src) {
+    return "";
+  }
+  return map[String(src).replace(/^\.\//, "")] || "";
+}
+
+function applyPlaceholders(scope) {
+  var root = scope || document;
+  if (!root.querySelectorAll) {
+    return;
+  }
+  root.querySelectorAll("img").forEach(function (img) {
+    var src = img.getAttribute("src") || "";
+    /* the gallery and the lightbox swap their photo in place, so the preview
+       follows the src rather than being set once */
+    if (img.getAttribute("data-lqip-src") === src) {
+      return;
+    }
+    img.setAttribute("data-lqip-src", src);
+    var data = placeholderFor(src);
+    if (data) {
+      img.style.backgroundImage = "url(" + data + ")";
+      img.setAttribute("data-lqip", "on");
+    } else {
+      img.style.backgroundImage = "";
+      img.removeAttribute("data-lqip");
+    }
+  });
+}
+
+/* JS/site.js and JS/favorites.js build photos of their own */
+window.RahlatImages = { apply: applyPlaceholders, placeholderFor: placeholderFor };
+
+/* ---------- favorites, kept in this browser ---------- */
+
+var FAV_KEY = "rahlat:favorites";
+
+function readFavorites() {
+  try {
+    var raw = localStorage.getItem(FAV_KEY);
+    var list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) {
+      return [];
+    }
+    return list.filter(function (slug) {
+      return typeof slug === "string" && slug;
+    });
+  } catch (error) {
+    return [];
+  }
+}
+
+function writeFavorites(list) {
+  try {
+    localStorage.setItem(FAV_KEY, JSON.stringify(list));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+function isFavorite(slug) {
+  return readFavorites().indexOf(slug) !== -1;
+}
+
+/* saving a site is one click both ways: on saves it, off removes it */
+function setFavorite(slug, on) {
+  var list = readFavorites();
+  var at = list.indexOf(slug);
+  if (on && at === -1) {
+    list.push(slug);
+  } else if (!on && at !== -1) {
+    list.splice(at, 1);
+  }
+  writeFavorites(list);
+  document.dispatchEvent(new CustomEvent("rahlat:favorites", { detail: { slug: slug, list: list } }));
+  return list;
+}
+
+/* site.html and favorites.html read the same store through this */
+window.RahlatFavorites = {
+  list: readFavorites,
+  has: isFavorite,
+  set: setFavorite,
+  toggle: function (slug) {
+    return setFavorite(slug, !isFavorite(slug));
+  }
+};
+
+function favLabel(slug) {
+  return t(isFavorite(slug) ? "RemoveFromFavorites" : "SaveToFavorites");
+}
+
+/* the small number next to the Favorites link in the bar */
+function updateFavCount() {
+  var count = readFavorites().length;
+  document.querySelectorAll("[data-fav-count]").forEach(function (badge) {
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  });
+  document.querySelectorAll("[data-fav-link]").forEach(function (link) {
+    link.setAttribute("aria-label", t("Favorites") + " (" + count + ")");
+  });
+}
+
+/* ---------- heritage site cards, built from JS/sites.js ---------- */
+
+/* governorate and type are short keys in JS/sites.js and are read from the
+   dictionary here, so both languages stay in one place */
+function labelFor(prefix, key, lang) {
+  if (!key) {
+    return "";
+  }
+  var dict = translate[lang || currentLang] || {};
+  var name = prefix + key.charAt(0).toUpperCase() + key.slice(1);
+  return typeof dict[name] === "string" ? dict[name] : key;
+}
+
+function governorateLabel(site) {
+  return labelFor("Gov", site.governorate);
+}
+
+function typeLabel(site) {
+  return labelFor("Type", site.type);
+}
+
+/* the heart is drawn here rather than borrowed from the icon font: the font
+   swaps every <i> for an <svg> at load, so a filled state has to come from CSS */
+var HEART_SVG = '<svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+  '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' +
+  '</svg>';
+
+function siteCardHtml(site) {
+  var url = "site.html?slug=" + encodeURIComponent(site.slug);
+  var name = escapeHtml(site.name[currentLang]);
+  var summary = escapeHtml(site.summary[currentLang]);
+  var saved = isFavorite(site.slug);
+  var label = escapeHtml(favLabel(site.slug));
+  var meta = escapeHtml(typeLabel(site) + " · " + governorateLabel(site));
+
+  return '<div class="col-12 col-md-6 col-lg-4 mb-5 d-flex justify-content-center">' +
+      '<article class="card">' +
+        '<div class="card-body">' +
+          '<div class="card-media-wrap">' +
+            '<a class="card-media" href="' + url + '">' +
+              '<img src="' + site.image + '" class="card-img-top" alt="' + name + '" title="' + name + '" loading="lazy">' +
+            '</a>' +
+            '<button type="button" class="card-fav" data-fav-slug="' + escapeHtml(site.slug) + '"' +
+              ' aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' + label + '" title="' + label + '">' +
+              HEART_SVG +
+            '</button>' +
+          '</div>' +
+          '<p class="card-meta">' + meta + '</p>' +
+          '<h4><a class="card-title-link" href="' + url + '">' + name + '</a></h4>' +
+          '<div class="card-desc"><p>' + summary + '</p></div>' +
+        '</div>' +
+        '<div class="button-two d-flex justify-content-between">' +
+          '<a href="' + url + '" class="btn btn-primary" data-translate="Readmore">' + escapeHtml(t("Readmore")) + '</a>' +
+          '<a href="booking.html?site=' + encodeURIComponent(site.slug) + '" class="btn btn-outline-warning" data-translate="Booknow">' +
+            escapeHtml(t("Booknow")) + '</a>' +
+        '</div>' +
+      '</article>' +
+    '</div>';
+}
+
+function renderSiteCards(list) {
+  var grid = document.getElementById("siteGrid");
+  if (!grid || !Array.isArray(window.SITES)) {
+    return;
+  }
+  var sites = Array.isArray(list) ? list : window.SITES;
+  var html = "";
+  sites.forEach(function (site) {
+    html += siteCardHtml(site);
+  });
+  grid.innerHTML = html;
+  applyPlaceholders(grid);
+  updateFavCount();
+  /* a search rebuilds the grid on every keystroke, so those cards are shown
+     straight away; the fade-up belongs to the first pass down the page */
+  if (!filters.query && !filters.governorate && !filters.type) {
+    revealTargets(grid);
+  }
+}
+
+/* ---------- the strip of numbers under the hero (index.html) ----------
+   the figures are counted from JS/sites.js, so they cannot drift from the
+   twelve entries the rest of the page is built from */
+
+function setStatValue(key, value) {
+  var node = document.querySelector('[data-stat="' + key + '"]');
+  if (node) {
+    node.textContent = String(value);
+  }
+}
+
+function renderStats() {
+  if (!document.getElementById("siteStats") || !Array.isArray(window.SITES)) {
+    return;
+  }
+  var sites = window.SITES;
+  var governorates = {};
+  sites.forEach(function (site) {
+    if (site.governorate) {
+      governorates[site.governorate] = true;
+    }
+  });
+  var withHours = sites.filter(function (site) {
+    return site.hours && site.hours.seasons && site.prices;
+  }).length;
+
+  setStatValue("sites", sites.length);
+  setStatValue("governorates", Object.keys(governorates).length);
+  setStatValue("hours", withHours);
+
+  /* this caption carries the total, so it is written here rather than in the
+     page: the dictionary has a {total} placeholder */
+  var caption = document.querySelector('[data-stat-caption="hours"]');
+  if (caption) {
+    caption.textContent = t("StatsHours").replace("{total}", String(sites.length));
+  }
+}
+
+/* ---------- the three featured sites that lead the homepage ----------
+   the order comes from window.FEATURED_SITES in JS/sites.js; if a slug is
+   missing the list is filled from the top of the data file instead */
+
+function featuredSites() {
+  var sites = Array.isArray(window.SITES) ? window.SITES : [];
+  var wanted = Array.isArray(window.FEATURED_SITES) ? window.FEATURED_SITES : [];
+  var picked = [];
+
+  wanted.forEach(function (slug) {
+    sites.forEach(function (site) {
+      if (site.slug === slug && picked.indexOf(site) === -1) {
+        picked.push(site);
+      }
+    });
+  });
+  sites.forEach(function (site) {
+    if (picked.length < 3 && picked.indexOf(site) === -1) {
+      picked.push(site);
+    }
+  });
+  return picked.slice(0, 3);
+}
+
+function featuredCardHtml(site) {
+  var url = "site.html?slug=" + encodeURIComponent(site.slug);
+  var name = escapeHtml(site.name[currentLang]);
+  var summary = escapeHtml(site.summary[currentLang]);
+  var saved = isFavorite(site.slug);
+  var label = escapeHtml(favLabel(site.slug));
+  var meta = escapeHtml(typeLabel(site) + " · " + governorateLabel(site));
+
+  return '<article class="featured-card">' +
+      '<div class="featured-media">' +
+        '<a href="' + url + '" tabindex="-1" aria-hidden="true">' +
+          '<img src="' + escapeHtml(site.image) + '" alt="" loading="lazy">' +
+        '</a>' +
+        '<button type="button" class="card-fav" data-fav-slug="' + escapeHtml(site.slug) + '"' +
+          ' aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' + label + '" title="' + label + '">' +
+          HEART_SVG +
+        '</button>' +
+      '</div>' +
+      '<div class="featured-body">' +
+        '<p class="featured-kicker">' + meta + '</p>' +
+        '<h3><a href="' + url + '">' + name + '</a></h3>' +
+        '<p class="featured-text">' + summary + '</p>' +
+        '<a class="featured-link" href="' + url + '">' + escapeHtml(t("Readmore")) +
+          ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
+      '</div>' +
+    '</article>';
+}
+
+function renderFeatured() {
+  var grid = document.getElementById("featuredGrid");
+  if (!grid) {
+    return;
+  }
+  grid.innerHTML = featuredSites().map(featuredCardHtml).join("");
+  applyPlaceholders(grid);
+  revealTargets(grid);
+}
+
+/* ---------- the fade-up as a block comes into view ----------
+   the class is added here, never in the page, so a page still shows every
+   block when the script does not run, and nothing moves for a reader who
+   asked for reduced motion */
+
+var REVEAL_SELECTOR = ".card, .featured-card, .site-card, .stats-cell, .section-head, .timeline-item";
+var revealObserver = null;
+
+function reduceMotion() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+function initReveal() {
+  if (revealObserver || reduceMotion() || !("IntersectionObserver" in window)) {
+    return;
+  }
+  revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) {
+        return;
+      }
+      var element = entry.target;
+      element.classList.add("is-in");
+      revealObserver.unobserve(element);
+      /* the element goes back to its own styles once it has arrived, so the
+         card keeps its own hover timing */
+      window.setTimeout(function () {
+        element.classList.remove("reveal", "is-in");
+        element.style.transitionDelay = "";
+      }, 900);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+}
+
+function revealTargets(scope) {
+  if (!revealObserver) {
+    return;
+  }
+  (scope || document).querySelectorAll(REVEAL_SELECTOR).forEach(function (element, index) {
+    if (element.hasAttribute("data-reveal")) {
+      return;
+    }
+    element.setAttribute("data-reveal", "on");
+    element.classList.add("reveal");
+    element.style.transitionDelay = Math.min(index, 5) * 55 + "ms";
+    revealObserver.observe(element);
+  });
+}
+
+/* ---------- language ---------- */
+
+function setLang(lang) {
+  currentLang = lang === "ar" ? "ar" : "en";
+
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+  /* cards and every other block built from the data file come first, so the
+     translation pass below also covers the buttons inside them */
+  fillFilterOptions();
+  applyFilters();
+  renderStats();
+  renderFeatured();
+
+  document.querySelectorAll("[data-translate]").forEach(function (element) {
+    var key = element.getAttribute("data-translate");
+    var value = translate[currentLang][key];
+    if (typeof value === "string") {
+      element.textContent = value;
+    }
+  });
+
+  document.querySelectorAll("[data-translate-aria]").forEach(function (element) {
+    var key = element.getAttribute("data-translate-aria");
+    element.setAttribute("aria-label", translate[currentLang][key] || key);
+  });
+
+  document.querySelectorAll("[data-translate-placeholder]").forEach(function (element) {
+    var key = element.getAttribute("data-translate-placeholder");
+    element.setAttribute("placeholder", translate[currentLang][key] || key);
+  });
+
+  langInputs.forEach(function (input) {
+    input.checked = input.value === currentLang;
+  });
+
+  document.dispatchEvent(new CustomEvent("rahlat:lang", { detail: { lang: currentLang } }));
+}
+
+function setTheme(isDark) {
+  body.classList.toggle("dark-mode", isDark);
+  if (toggleBtn) {
+    /* the switch shows the sun when the dark theme is on */
+    toggleBtn.checked = isDark;
+  }
+}
+
+langInputs.forEach(function (input) {
+  input.addEventListener("change", function () {
+    if (!input.checked) {
+      return;
+    }
+    writeStore(LANG_KEY, input.value);
+    setLang(input.value);
+  });
+});
+
+if (toggleBtn) {
+  toggleBtn.addEventListener("change", function () {
+    setTheme(toggleBtn.checked);
+    writeStore(THEME_KEY, toggleBtn.checked ? "dark" : "light");
+  });
+}
+
+/* restore both choices on every page, index.html included */
+setTheme(readStore(THEME_KEY) === "dark");
+setLang(currentLang);
+
+/* ---------- mobile menu: the dimmed page, Escape and the open/close label ----------
+   the open and close motion is Bootstrap's collapse; this only adds the things a
+   dropdown needs to feel finished: the scrim, Escape, and a label that says what
+   the button will do next */
+
+var navPanel = document.getElementById("main");
+var navBurger = document.querySelector(".nav-burger");
+var navScrim = document.querySelector(".nav-scrim");
+
+function setMenuState(open) {
+  body.classList.toggle("nav-menu-open", open);
+  if (navBurger) {
+    navBurger.setAttribute("aria-label", t(open ? "CloseNavigation" : "ToggleNavigation"));
+  }
+}
+
+function closeMenu() {
+  if (!navPanel || !navPanel.classList.contains("show")) {
+    return;
+  }
+  if (window.bootstrap && window.bootstrap.Collapse) {
+    window.bootstrap.Collapse.getOrCreateInstance(navPanel).hide();
+  }
+}
+
+if (navPanel && navBurger) {
+  navPanel.addEventListener("show.bs.collapse", function () {
+    setMenuState(true);
+  });
+  navPanel.addEventListener("hide.bs.collapse", function () {
+    setMenuState(false);
+  });
+
+  if (navScrim) {
+    navScrim.addEventListener("click", function () {
+      closeMenu();
+      navBurger.focus();
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && body.classList.contains("nav-menu-open")) {
+      closeMenu();
+      navBurger.focus();
+    }
+  });
+
+  navPanel.querySelectorAll(".nav-link").forEach(function (link) {
+    link.addEventListener("click", function () {
+      closeMenu();
+    });
+  });
+
+  /* a wide window shows the links in the bar, so the menu state must not linger */
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 992) {
+      setMenuState(false);
+    }
+  });
+
+  /* the label follows the page language */
+  document.addEventListener("rahlat:lang", function () {
+    setMenuState(body.classList.contains("nav-menu-open"));
+  });
+}
+
+/* ---------- search and filters on the sites grid (index.html) ---------- */
+
+var filterBar = document.getElementById("siteFilters");
+var searchField = document.getElementById("siteSearch");
+var searchClear = document.getElementById("siteSearchClear");
+var govSelect = document.getElementById("filterGovernorate");
+var typeSelect = document.getElementById("filterType");
+var filterCount = document.getElementById("filterCount");
+var filterLive = document.getElementById("filterLive");
+var emptyState = document.getElementById("siteEmpty");
+var resetButton = document.getElementById("filterReset");
+
+/* Arabic is searched the way people type it: without the harakat, and with
+   the alef, yeh, waw and teh-marbuta spellings treated as the same letter */
+function fold(value) {
+  var text = String(value || "").toLowerCase();
+  text = text.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
+  text = text
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ئ/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ة/g, "ه");
+  return text;
+}
+
+/* a site is found by its name, its place, its type or its governorate, in
+   either language, so an Arabic word also works while the page is in English */
+function siteHaystack(site) {
+  var parts = [];
+  ["en", "ar"].forEach(function (lang) {
+    parts.push(site.name[lang], site.location[lang]);
+    parts.push(labelFor("Gov", site.governorate, lang));
+    parts.push(labelFor("Type", site.type, lang));
+  });
+  parts.push(site.slug.replace(/-/g, " "));
+  return fold(parts.join(" "));
+}
+
+function matchesFilters(site) {
+  if (filters.governorate && site.governorate !== filters.governorate) {
+    return false;
+  }
+  if (filters.type && site.type !== filters.type) {
+    return false;
+  }
+  var tokens = fold(filters.query).split(/\s+/).filter(Boolean);
+  if (!tokens.length) {
+    return true;
+  }
+  var hay = siteHaystack(site);
+  return tokens.every(function (token) {
+    return hay.indexOf(token) !== -1;
+  });
+}
+
+function optionHtml(value, label) {
+  return '<option value="' + escapeHtml(value) + '">' + escapeHtml(label) + "</option>";
+}
+
+function uniqueKeys(key) {
+  var seen = [];
+  if (!Array.isArray(window.SITES)) {
+    return seen;
+  }
+  window.SITES.forEach(function (site) {
+    if (site[key] && seen.indexOf(site[key]) === -1) {
+      seen.push(site[key]);
+    }
+  });
+  return seen;
+}
+
+/* the governorates keep their travel order: Cairo, then Alexandria, then Luxor */
+var GOV_ORDER = ["cairo", "alexandria", "luxor"];
+
+function fillFilterOptions() {
+  if (!govSelect || !typeSelect || !Array.isArray(window.SITES)) {
+    return;
+  }
+  var govs = uniqueKeys("governorate").sort(function (a, b) {
+    return GOV_ORDER.indexOf(a) - GOV_ORDER.indexOf(b);
+  });
+  var types = uniqueKeys("type").sort();
+
+  var govHtml = optionHtml("", t("FilterAllGovernorates"));
+  govs.forEach(function (key) {
+    govHtml += optionHtml(key, labelFor("Gov", key));
+  });
+  govSelect.innerHTML = govHtml;
+  govSelect.value = filters.governorate;
+
+  var typeHtml = optionHtml("", t("FilterAllTypes"));
+  types.forEach(function (key) {
+    typeHtml += optionHtml(key, labelFor("Type", key));
+  });
+  typeSelect.innerHTML = typeHtml;
+  typeSelect.value = filters.type;
+}
+
+function updateFilterUi(shown) {
+  var total = Array.isArray(window.SITES) ? window.SITES.length : 0;
+  var text = t("ResultsCount").replace("{count}", String(shown.length)).replace("{total}", String(total));
+  if (filterCount) {
+    filterCount.textContent = text;
+  }
+  /* the same line is announced to screen readers without moving the focus */
+  if (filterLive) {
+    filterLive.textContent = text;
+  }
+  if (emptyState) {
+    emptyState.hidden = shown.length !== 0;
+  }
+  var active = Boolean(filters.query || filters.governorate || filters.type);
+  if (resetButton) {
+    resetButton.hidden = !active;
+  }
+  if (searchClear) {
+    searchClear.hidden = !filters.query;
+  }
+  if (filterBar) {
+    filterBar.classList.toggle("is-filtering", active);
+  }
+  /* the search box sits in the hero, a screen above the grid, so what it found
+     is said up there too, with the way down to the results */
+  var heroStatus = document.getElementById("heroSearchStatus");
+  if (heroStatus) {
+    heroStatus.hidden = !active;
+    var heroCount = document.getElementById("heroSearchCount");
+    if (heroCount) {
+      heroCount.textContent = text;
+    }
+  }
+  /* the featured sites lead the page only when the whole grid is on show */
+  setFeaturedHidden(active);
+}
+
+/* hiding the featured block moves everything below it up the page, which would
+   yank the search box out of view while someone is typing in it. The bar is
+   measured on screen before and after the change and the scroll is moved by
+   exactly that much, so it stays where the reader put it: the correction is
+   whatever the browser did not already do itself. */
+function setFeaturedHidden(hide) {
+  var featured = document.getElementById("featured");
+  if (!featured || featured.hidden === hide) {
+    return;
+  }
+  var anchor = document.getElementById("siteFilters");
+  if (!anchor) {
+    featured.hidden = hide;
+    return;
+  }
+
+  var before = anchor.getBoundingClientRect().top;
+  featured.hidden = hide;
+  var delta = anchor.getBoundingClientRect().top - before;
+
+  if (Math.abs(delta) < 1) {
+    return;
+  }
+
+  /* the focused search box turns on the smooth scroll in Bootstrap, and this
+     correction should not glide */
+  var root = document.documentElement;
+  var previous = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(0, Math.max(0, window.scrollY + delta));
+  root.style.scrollBehavior = previous;
+}
+
+function applyFilters() {
+  if (!Array.isArray(window.SITES)) {
+    return;
+  }
+  var shown = window.SITES.filter(matchesFilters);
+  renderSiteCards(shown);
+  updateFilterUi(shown);
+}
+
+/* the way down from the hero search to the grid it filtered */
+function jumpToResults() {
+  var target = document.getElementById("sites") || document.getElementById("siteGrid");
+  if (!target) {
+    return;
+  }
+  /* the bar is sticky, so the section stops just under it */
+  var top = target.getBoundingClientRect().top + (window.pageYOffset || 0) - 84;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? "auto" : "smooth" });
+  if (target.getAttribute("tabindex") === "-1") {
+    /* the results are where the reading continues, so the focus goes with them;
+       preventScroll keeps the smooth scroll running underneath */
+    target.focus({ preventScroll: true });
+  }
+}
+
+/* the search box lives in the hero: after a reset from the results header the
+   page may be scrolled well past it, and pulling the focus onto a field the
+   reader cannot see would move their attention off screen */
+function focusSearchIfVisible() {
+  if (!searchField) {
+    return;
+  }
+  var rect = searchField.getBoundingClientRect();
+  var height = window.innerHeight || document.documentElement.clientHeight;
+  if (rect.bottom > 0 && rect.top < height) {
+    searchField.focus({ preventScroll: true });
+  }
+}
+
+function clearSearch() {
+  filters.query = "";
+  if (searchField) {
+    searchField.value = "";
+  }
+  applyFilters();
+  focusSearchIfVisible();
+}
+
+function resetFilters() {
+  filters.query = "";
+  filters.governorate = "";
+  filters.type = "";
+  if (searchField) {
+    searchField.value = "";
+  }
+  if (govSelect) {
+    govSelect.value = "";
+  }
+  if (typeSelect) {
+    typeSelect.value = "";
+  }
+  applyFilters();
+  focusSearchIfVisible();
+}
+
+if (searchField) {
+  searchField.addEventListener("input", function () {
+    filters.query = searchField.value;
+    applyFilters();
+  });
+  searchField.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && searchField.value) {
+      event.preventDefault();
+      event.stopPropagation();
+      clearSearch();
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      jumpToResults();
+    }
+  });
+}
+
+if (searchClear) {
+  searchClear.addEventListener("click", clearSearch);
+}
+
+var heroJump = document.getElementById("heroSearchJump");
+if (heroJump) {
+  heroJump.addEventListener("click", jumpToResults);
+}
+
+if (govSelect) {
+  govSelect.addEventListener("change", function () {
+    filters.governorate = govSelect.value;
+    applyFilters();
+  });
+}
+
+if (typeSelect) {
+  typeSelect.addEventListener("change", function () {
+    filters.type = typeSelect.value;
+    applyFilters();
+  });
+}
+
+if (resetButton) {
+  resetButton.addEventListener("click", resetFilters);
+}
+
+var emptyReset = document.getElementById("siteEmptyReset");
+if (emptyReset) {
+  emptyReset.addEventListener("click", resetFilters);
+}
+
+/* the search box and the two menus follow a language switch */
+document.addEventListener("rahlat:lang", function () {
+  if (searchField) {
+    searchField.setAttribute("aria-label", t("SearchLabel"));
+    searchField.setAttribute("placeholder", t("SearchPlaceholder"));
+  }
+  if (searchClear) {
+    searchClear.setAttribute("aria-label", t("SearchClear"));
+  }
+});
+
+/* ---------- the heart buttons, on every page that shows a site ---------- */
+
+document.addEventListener("click", function (event) {
+  var button = event.target && event.target.closest ? event.target.closest("[data-fav-slug]") : null;
+  if (!button) {
+    return;
+  }
+  event.preventDefault();
+  setFavorite(button.getAttribute("data-fav-slug"), !isFavorite(button.getAttribute("data-fav-slug")));
+});
+
+document.addEventListener("rahlat:favorites", function () {
+  updateFavCount();
+  document.querySelectorAll("[data-fav-slug]").forEach(function (button) {
+    var slug = button.getAttribute("data-fav-slug");
+    var saved = isFavorite(slug);
+    var label = favLabel(slug);
+    button.setAttribute("aria-pressed", saved ? "true" : "false");
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+    button.classList.toggle("is-saved", saved);
+  });
+});
+
+document.addEventListener("rahlat:lang", updateFavCount);
+
+/* ---------- back to the top ----------
+   the button waits until the first screen is behind you. The arrow is drawn
+   here rather than borrowed from the icon font, which swaps every <i> for an
+   <svg> while the page loads and this button is made after that has happened. */
+
+var TOP_ARROW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+  '<path d="M12 19V6M12 6l-6 6M12 6l6 6" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+  'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function initBackToTop() {
+  if (document.querySelector(".to-top")) {
+    return;
+  }
+  var button = document.createElement("button");
+  button.type = "button";
+  button.className = "to-top";
+  button.hidden = true;
+  button.innerHTML = TOP_ARROW_SVG;
+  document.body.appendChild(button);
+
+  function label() {
+    button.setAttribute("aria-label", t("BackToTop"));
+    button.setAttribute("title", t("BackToTop"));
+  }
+  label();
+
+  var queued = false;
+  function sync() {
+    queued = false;
+    var offset = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var show = offset > Math.max(420, window.innerHeight * 0.8);
+    if (show === !button.hidden) {
+      return;
+    }
+    button.hidden = !show;
+  }
+  function queue() {
+    if (queued) {
+      return;
+    }
+    queued = true;
+    window.requestAnimationFrame(sync);
+  }
+
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+
+  button.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+    var skip = document.querySelector(".skip-link");
+    if (skip) {
+      skip.focus({ preventScroll: true });
+    }
+  });
+
+  document.addEventListener("rahlat:lang", label);
+  sync();
+}
+
+/* ---------- the soft hand-off between pages ----------
+   a veil in the page's own background colour fades away as a page arrives and
+   fades in on the way out, so moving between pages reads as a dissolve. The
+   veil never takes a click, and it is not made at all when the reader asked
+   for reduced motion. */
+
+function initPageFade() {
+  if (reduceMotion() || document.querySelector(".page-veil")) {
+    return;
+  }
+  var veil = document.createElement("div");
+  veil.className = "page-veil is-covering";
+  veil.setAttribute("aria-hidden", "true");
+  document.body.appendChild(veil);
+
+  /* two frames, so the covering state is painted before it is taken away */
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () {
+      veil.classList.remove("is-covering");
+    });
+  });
+
+  /* a page restored from the back/forward cache does not run this again */
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      veil.classList.remove("is-covering");
+    }
+  });
+
+  function fadesOnArrival(link) {
+    var href = link.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#") {
+      return false;
+    }
+    if (link.hasAttribute("download") || link.hasAttribute("data-no-fade")) {
+      return false;
+    }
+    if (link.target && link.target !== "_self") {
+      return false;
+    }
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (error) {
+      return false;
+    }
+    if (url.protocol !== window.location.protocol || url.host !== window.location.host) {
+      return false;
+    }
+    /* a jump inside this page is the browser's own smooth scroll */
+    if (url.pathname === window.location.pathname && url.search === window.location.search) {
+      return false;
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0) {
+      return;
+    }
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link || !fadesOnArrival(link)) {
+      return;
+    }
+    event.preventDefault();
+    veil.classList.add("is-covering");
+    window.setTimeout(function () {
+      window.location.href = link.href;
+    }, 190);
+  });
+}
+
+/* the first language pass runs before the search box exists, so the grid and
+   the two menus are filled here, once every element is in hand */
+fillFilterOptions();
+applyFilters();
+updateFavCount();
+
+/* the homepage blocks and the fade-up, once every element is in hand */
+initReveal();
+renderStats();
+renderFeatured();
+revealTargets();
+
+/* the photos already in the page, and the two things every page carries */
+applyPlaceholders(document);
+initBackToTop();
+initPageFade();
