@@ -76,11 +76,6 @@ const translate = {
     SkipToContent: "Skip to content",
     BackToTop: "Back to top",
     ShowResults: "Show results",
-    /* the 404 page */
-    NotFoundTitle: "This page is not here",
-    NotFoundText: "The address you opened does not match any page on Rahlat Turathna. The link may have a typo, or the page may have moved.",
-    NotFoundHome: "Back to the homepage",
-    NotFoundExplore: "Explore the heritage sites",
     /* the numbers strip, the featured sites and the timeline */
     StatsTitle: "Rahlat Turathna in numbers",
     StatsSites: "heritage sites",
@@ -275,11 +270,6 @@ const translate = {
     SkipToContent: "تخطَّ إلى المحتوى",
     BackToTop: "لأعلى الصفحة",
     ShowResults: "اعرض النتائج",
-    /* صفحة ٤٠٤ */
-    NotFoundTitle: "الصفحة دي مش موجودة",
-    NotFoundText: "العنوان اللي فتحته مش موجود على رحلتنا. يمكن اللينك فيه غلطة، أو الصفحة اتغيّر مكانها.",
-    NotFoundHome: "ارجع للصفحة الرئيسية",
-    NotFoundExplore: "استكشف المواقع التراثية",
     /* شريط الأرقام والمواقع المختارة والخط الزمني */
     StatsTitle: "رحلتنا في أرقام",
     StatsSites: "موقع تراثي",

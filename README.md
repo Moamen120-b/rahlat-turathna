@@ -13,7 +13,8 @@ Live site: https://moamen120-b.github.io/rahlat-turathna/
 | `booking.html` | Booking form |
 | `favorites.html` | Saved favourites |
 | `login.html` / `signup.html` | Account pages |
-| `404.html` | Custom not-found page (served automatically by GitHub Pages) |
+
+Unknown paths are served by GitHub Pages' own default 404 page.
 
 ## Structure
 

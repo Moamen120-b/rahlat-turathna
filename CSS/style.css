@@ -3614,7 +3614,7 @@ html[dir="rtl"] .site-bookbar__inner {
 
 /* =====================================================================
    The hero carries the search, the back-to-top button, the soft hand-off
-   between pages, the blurred preview behind each photo, and the 404 page.
+   between pages, the blurred preview behind each photo.
    ===================================================================== */
 
 /* ---- the hero holds the title card and the search ---- */
@@ -3874,109 +3874,4 @@ body.lightbox-open .to-top {
   .page-veil {
     display: none;
   }
-}
-
-/* ---- the 404 page ---- */
-
-.notfound {
-  display: grid;
-  place-items: center;
-  min-height: 62vh;
-  padding: clamp(2.5rem, 8vh, 5rem) 1rem;
-  background: var(--section-color);
-}
-
-.notfound-card {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: clamp(1.8rem, 5vw, 3rem);
-  border: 1px solid #e2eaf3;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 22px 48px -34px rgba(6, 26, 63, 0.75);
-  text-align: center;
-}
-
-/* the figure keeps the navy: the paragraph rule below would otherwise take it */
-.notfound-card .notfound-code {
-  margin-bottom: 0.3rem;
-  font-size: clamp(3.4rem, 12vw, 5.4rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.03em;
-  color: var(--Navy-color);
-  font-variant-numeric: tabular-nums;
-}
-
-/* the bright orange is a fill colour, so the figure takes the deeper one:
-   5.3:1 on white even at this size */
-.notfound-code span {
-  color: var(--Orange-ink);
-}
-
-.notfound-card h1 {
-  margin-bottom: 0.7rem;
-  font-size: clamp(1.3rem, 3.4vw, 1.8rem);
-  color: var(--Navy-color);
-}
-
-.notfound-card p {
-  margin-bottom: 1.7rem;
-  color: var(--Muted-ink);
-  line-height: 1.85;
-}
-
-.notfound-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.7rem;
-}
-
-.notfound-alt {
-  padding: 0.5rem 1.15rem;
-  border: 1px solid rgba(248, 132, 9, 0.5);
-  border-radius: 999px;
-  background: rgba(248, 132, 9, 0.08);
-  color: #8f4b03;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.notfound-alt:hover,
-.notfound-alt:focus {
-  background: rgba(248, 132, 9, 0.18);
-  border-color: rgba(248, 132, 9, 0.7);
-  color: #8f4b03;
-}
-
-.dark-mode .notfound {
-  background: #0d0d0d;
-}
-
-.dark-mode .notfound-card {
-  background: #141b29;
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.dark-mode .notfound-code,
-.dark-mode .notfound-card h1 {
-  color: #fff !important;
-}
-
-.dark-mode .notfound-card p {
-  color: #b9c4d6;
-}
-
-.dark-mode .notfound-alt {
-  color: #ffc98a !important;
-  border-color: rgba(248, 132, 9, 0.55);
-  background: rgba(248, 132, 9, 0.14);
-}
-
-.dark-mode .notfound-alt:hover,
-.dark-mode .notfound-alt:focus {
-  color: #ffd9ad !important;
-  background: rgba(248, 132, 9, 0.22);
 }
