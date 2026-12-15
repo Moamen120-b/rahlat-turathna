@@ -4212,11 +4212,19 @@ body.lightbox-open .to-top {
   }
 }
 
-/* with reduced motion the pencil is a still drawing: the same shape, no spin,
-   and it still leaves the moment the page is ready */
+/* with reduced motion the pencil is a still drawing: the arcs close into the
+   ring they would have drawn, nothing spins, and it still leaves the moment
+   the page is ready */
 @media (prefers-reduced-motion: reduce) {
   .page-loader {
     transition: none;
+  }
+
+  .page-loader .pencil__body1,
+  .page-loader .pencil__body2,
+  .page-loader .pencil__body3,
+  .page-loader .pencil__stroke {
+    stroke-dashoffset: 0;
   }
 
   .page-loader .pencil__body1,
