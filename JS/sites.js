@@ -88,6 +88,9 @@ window.SITES = [
     image: "img/Landmark-3.jpeg",
     photos: [
       { src: "img/Landmark-3.jpeg", alt: { en: "Al-Azhar Mosque in Cairo", ar: "جامع الأزهر في القاهرة" } }
+    ,
+      { src: "img/photos/al-azhar-mosque-2.jpg", alt: { en: "The courtyard of Al-Azhar Mosque", ar: "صحن جامع الأزهر" },
+        credit: { author: "Djehouty", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Al-Azhar_2019-11-02l.jpg" } }
     ],
     location: { en: "Al-Azhar Street, Al-Hussein, Cairo", ar: "شارع الأزهر، الحسين، القاهرة" },
     mapQuery: "Al-Azhar Mosque Cairo"
@@ -131,6 +134,9 @@ window.SITES = [
     image: "img/Landmark-5.jpeg",
     photos: [
       { src: "img/Landmark-5.jpeg", alt: { en: "Inside the Gayer-Anderson Museum", ar: "من داخل متحف جايير أندرسون" } }
+    ,
+      { src: "img/photos/gayer-anderson-museum-2.jpg", alt: { en: "The facade of the Gayer-Anderson Museum", ar: "واجهة متحف جاير أندرسون" },
+        credit: { author: "Richard Mortel", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Bayt_al-Kritiliyya_(Gayer-Anderson_Museum),_16th-17th_cents.,_Cairo_(1).jpg" } }
     ],
     location: { en: "Ahmed Ibn Tulun Street, Al-Sayeda Zeinab, Cairo", ar: "شارع أحمد بن طولون، السيدة زينب، القاهرة" },
     mapQuery: "Gayer-Anderson Museum Cairo",
@@ -172,6 +178,9 @@ window.SITES = [
     image: "img/Landmark-6.jpeg",
     photos: [
       { src: "img/Landmark-6.jpeg", alt: { en: "The Museum of Islamic Art in Cairo", ar: "متحف الفن الإسلامي في القاهرة" } }
+    ,
+      { src: "img/photos/museum-of-islamic-art-2.jpg", alt: { en: "The facade of the Museum of Islamic Art in Cairo", ar: "واجهة متحف الفن الإسلامي في القاهرة" },
+        credit: { author: "R Prazeres", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Museum_of_Islamic_Art_Cairo_DSCF7680.jpg" } }
     ],
     location: { en: "Port Said Street, Bab El-Khalq, Cairo", ar: "شارع بورسعيد، باب الخلق، القاهرة" },
     mapQuery: "Museum of Islamic Art Cairo",
@@ -236,6 +245,9 @@ window.SITES = [
     image: "img/Landmark-8.jpg",
     photos: [
       { src: "img/Landmark-8.jpg", alt: { en: "Inside Mrs. Wasila's house", ar: "من داخل بيت السيدة وسيلة" } }
+    ,
+      { src: "img/photos/wasila-house-2.jpg", alt: { en: "The entrance of Wasila House", ar: "مدخل بيت السيدة وسيلة" },
+        credit: { author: "Saraeltony", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AA_%D9%88%D8%B3%D9%8A%D9%84%D8%A9_%D8%8C%D8%A3%D8%AB%D8%A7%D8%B1_%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9%D8%8C%D9%8A%D8%B1%D8%AC%D8%B9_%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A5%D9%86%D8%B4%D8%A7%D8%A6%D9%87_%D9%84%D9%84%D8%B9%D8%B5%D8%B1_%D8%A7%D9%84%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A_%D8%B9%D8%A7%D9%85_1664%D9%85_%D8%8C_%D9%88%D8%B3%D9%83%D9%86%D8%AA%D9%87_%D8%A7%D9%84%D8%B3%D8%AA_%D9%88%D8%B3%D9%8A%D9%84%D8%A9_%D8%AE%D8%A7%D8%AA%D9%88%D9%86%D8%8C%D8%A3%D8%AB%D8%B1_%D8%B1%D9%82%D9%85_445.jpg" } }
     ],
     location: { en: "Al-Sitt Wasila Alley, Al-Darb Al-Ahmar, Cairo", ar: "زقاق الست وسيلة، الدرب الأحمر، القاهرة" },
     mapQuery: "Beit Al-Sitt Wasila Cairo",

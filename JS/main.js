@@ -195,7 +195,23 @@ const translate = {
     ErrPasswordWeak: "Use at least one letter and one number in your password.",
     ErrConfirmRequired: "Please repeat your password.",
     ErrConfirmMismatch: "The two passwords do not match.",
-    ErrAgreeRequired: "Please accept the terms of use first."
+    ErrAgreeRequired: "Please accept the terms of use first.",
+    /* contact page */
+    ContactHeroTitle: "Contact us",
+    ContactHeroText: "A question about a site, a visit or a booking? Send us a message.",
+    ContactCardTitle: "Send us a message",
+    ContactCardSub: "Fill in the form and we will answer by email.",
+    ContactSubjectLabel: "Subject",
+    ContactMessageLabel: "Message",
+    ContactMessageHint: "Tell us what you need and we will reply to the email you write above.",
+    ContactSubmit: "Compose the email",
+    ContactNote: "This page has no server: the message is written in your own mail app and you send it from there.",
+    ContactDirectLabel: "No mail app set up? Write to us at",
+    ContactReady: "Your mail app should now be open with the message ready to send.",
+    ErrSubjectRequired: "Please add a subject.",
+    ErrSubjectShort: "Please add a subject of at least 3 characters.",
+    ErrMessageRequired: "Please write your message.",
+    ErrMessageShort: "Please write a little more, at least 10 characters."
   },
   ar: {
     Home: "الصفحة الرئيسية",
@@ -389,7 +405,23 @@ const translate = {
     ErrPasswordWeak: "كلمة المرور لازم تحتوي على حرف ورقم على الأقل.",
     ErrConfirmRequired: "من فضلك أعد كتابة كلمة المرور.",
     ErrConfirmMismatch: "كلمتا المرور غير متطابقتين.",
-    ErrAgreeRequired: "من فضلك وافق على شروط الاستخدام أولًا."
+    ErrAgreeRequired: "من فضلك وافق على شروط الاستخدام أولًا.",
+    /* contact page */
+    ContactHeroTitle: "اتصل بنا",
+    ContactHeroText: "عندك سؤال عن موقع أو زيارة أو حجز؟ ابعت لنا رسالة.",
+    ContactCardTitle: "ابعت لنا رسالة",
+    ContactCardSub: "املأ البيانات، ونرد عليك على بريدك الإلكتروني.",
+    ContactSubjectLabel: "الموضوع",
+    ContactMessageLabel: "الرسالة",
+    ContactMessageHint: "اكتب لنا ما تحتاجه، وسنرد على البريد الذي تكتبه بالأعلى.",
+    ContactSubmit: "جهّز الرسالة",
+    ContactNote: "هذه الصفحة ليس لها سيرفر: الرسالة تُكتب في تطبيق بريدك، وأنت من يرسلها.",
+    ContactDirectLabel: "مفيش تطبيق بريد عندك؟ اكتب لنا على",
+    ContactReady: "المفروض يكون تطبيق البريد فتح عندك والرسالة جاهزة للإرسال.",
+    ErrSubjectRequired: "من فضلك اكتب الموضوع.",
+    ErrSubjectShort: "من فضلك اكتب موضوعًا من ٣ أحرف على الأقل.",
+    ErrMessageRequired: "من فضلك اكتب رسالتك.",
+    ErrMessageShort: "من فضلك اكتب تفاصيل أكثر، ١٠ أحرف على الأقل."
   }
 };
 
