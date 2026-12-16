@@ -90,7 +90,7 @@
   function loadProfile(user) {
     return client
       .from("profiles")
-      .select("full_name, phone, is_admin")
+      .select("full_name, phone")
       .eq("id", user.id)
       .maybeSingle()
       .then(function (res) {
@@ -98,6 +98,30 @@
           return null;
         }
         return res.data || null;
+      });
+  }
+
+  /* the dashboard is open to the addresses on the allowlist. The rules in the
+     database decide what those addresses can read; a visitor gets no rows here
+     and stays out. */
+  function loadAdminFlag(user) {
+    if (!client || !user || !user.email) {
+      return Promise.resolve(false);
+    }
+    return client
+      .from("admin_emails")
+      .select("email")
+      .then(function (res) {
+        if (res.error || !res.data) {
+          return false;
+        }
+        var mine = String(user.email).toLowerCase();
+        return res.data.some(function (row) {
+          return String(row.email).toLowerCase() === mine;
+        });
+      })
+      .catch(function () {
+        return false;
       });
   }
 
@@ -130,12 +154,14 @@
       }
       return profile;
     }).then(function (profile) {
-      if (!state.user || state.user.id !== user.id) {
-        return;
-      }
-      state.profile = profile;
-      state.admin = Boolean(profile && profile.is_admin);
-      emit();
+      return loadAdminFlag(user).then(function (admin) {
+        if (!state.user || state.user.id !== user.id) {
+          return;
+        }
+        state.profile = profile;
+        state.admin = admin;
+        emit();
+      });
     });
   }
 
@@ -497,6 +523,131 @@
     });
   }
 
+  /* ---------- messages from the contact page ---------- */
+
+  function sendMessage(record) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c
+        .from("messages")
+        .insert({
+          name: record.name,
+          email: record.email,
+          subject: record.subject,
+          body: record.body,
+          user_id: userId() || null
+        })
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* ---------- the dashboard's reads: the rules hand them to an admin only ---------- */
+
+  function adminSelect(table, columns, orderBy, ascending, limit) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      var query = c.from(table).select(columns);
+      if (orderBy) {
+        query = query.order(orderBy, { ascending: Boolean(ascending) });
+      }
+      if (limit) {
+        query = query.limit(limit);
+      }
+      return query.then(function (res) {
+        if (res.error) {
+          return fail(res.error);
+        }
+        return { ok: true, data: res.data || [] };
+      }).catch(networkFail);
+    });
+  }
+
+  function listProfiles() {
+    return adminSelect("profiles", "id, email, full_name, phone, created_at", "created_at", false, 1000);
+  }
+
+  function listAllFavorites() {
+    return adminSelect("favorites", "user_id, site_slug, created_at", "created_at", false, 2000);
+  }
+
+  function listMessages() {
+    return adminSelect("messages", "*", "created_at", false, 500);
+  }
+
+  function setMessageHandled(id, handled) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("messages")
+        .update({ handled: Boolean(handled) })
+        .eq("id", id)
+        .select("id, handled")
+        .single()
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function listAdminEmails() {
+    return adminSelect("admin_emails", "email, note, created_at", "created_at", true, 100);
+  }
+
+  function addAdminEmail(email, note) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("admin_emails")
+        .insert({ email: String(email).trim().toLowerCase(), note: note || null })
+        .select("email")
+        .single()
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function removeAdminEmail(email) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("admin_emails")
+        .delete()
+        .eq("email", String(email).trim().toLowerCase())
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
   /* ---------- the public surface ---------- */
 
   var api = {
@@ -563,6 +714,20 @@
       listMine: listBookings,
       listAll: listAllBookings,
       setStatus: setBookingStatus
+    },
+
+    messages: {
+      send: sendMessage,
+      list: listMessages,
+      setHandled: setMessageHandled
+    },
+
+    admin: {
+      listProfiles: listProfiles,
+      listFavorites: listAllFavorites,
+      listAdminEmails: listAdminEmails,
+      addAdminEmail: addAdminEmail,
+      removeAdminEmail: removeAdminEmail
     },
 
     message: function (key) {
