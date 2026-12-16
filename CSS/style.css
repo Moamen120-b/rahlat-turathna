@@ -4049,6 +4049,7 @@ body.lightbox-open .to-top {
 /* the booking form on a single site page */
 .site-booking {
   max-width: 780px;
+  margin-inline: auto;
 }
 
 .site-booking__lead {
@@ -4240,6 +4241,18 @@ body.lightbox-open .to-top {
 .dark-mode .form-alert {
   background: #2a1414;
   color: #ffc9c9;
+}
+
+.dark-mode .site-booking .form-control,
+.dark-mode .site-booking .form-select {
+  background-color: #111;
+  border-color: #3a3a3a;
+  color: #e6e6e6;
+}
+
+.dark-mode .site-booking .form-control:focus {
+  border-color: var(--Orange-color);
+  box-shadow: 0 0 0 0.2rem rgba(248, 132, 9, 0.25);
 }
 
 .dark-mode .site-booking__form .form-label,
