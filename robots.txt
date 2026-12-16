@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moamen120-b.github.io/rahlat-turathna/sitemap.xml
