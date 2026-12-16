@@ -288,7 +288,7 @@
     });
 
     if (els.userCount) {
-      els.userCount.textContent = t("AdminCount").replace("{count}", String(state.profiles.length));
+      els.userCount.textContent = t("AdminTabUsers") + ": " + state.profiles.length;
     }
 
     if (!state.profiles.length) {
