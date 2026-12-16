@@ -1,8 +1,8 @@
 /* The contact page: language and theme restore, the same inline validation the
-   login and signup forms use, and the finished message handed to the visitor's
-   own mail app.
-   The site has no server, so nothing is posted anywhere: the page only builds a
-   mailto: link with the subject and the body already filled in. */
+   login and signup forms use, and the message saved to the site's database so
+   the owner reads it on the dashboard.
+   With the backend not configured, the page falls back to what it did before:
+   it builds a mailto: link and hands the message to the visitor's mail app. */
 
 (function () {
   "use strict";
@@ -22,6 +22,9 @@
       return null;
     }
   }
+
+  var backend = window.RahlatBackend || null;
+  var busy = false;
 
   var themeToggle = document.getElementById("darkToggle");
   var body = document.body;
@@ -59,6 +62,7 @@
   var subjectField = document.getElementById("contactSubject");
   var messageField = document.getElementById("contactMessage");
   var status = document.getElementById("contactStatus");
+  var submitBtn = form.querySelector('button[type="submit"]');
 
   var fields = {
     name: nameField,
@@ -184,8 +188,30 @@
     }
   }
 
+  function setBusy(on) {
+    busy = Boolean(on);
+    if (!submitBtn) {
+      return;
+    }
+    submitBtn.disabled = Boolean(on);
+    var label = submitBtn.querySelector("span");
+    if (!label) {
+      return;
+    }
+    if (on) {
+      label.textContent = t("ContactSending");
+      label.setAttribute("data-busy-key", "ContactSending");
+    } else {
+      label.removeAttribute("data-busy-key");
+      label.textContent = t(label.getAttribute("data-translate") || "ContactSubmit");
+    }
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (busy) {
+      return;
+    }
     clearErrors();
     say(null);
     var errors = validate();
@@ -193,9 +219,48 @@
       reportErrors(errors);
       return;
     }
-    window.location.href = mailtoHref();
-    say("ContactReady");
+
+    /* no backend yet: keep the old behaviour, the visitor's mail app */
+    if (!backend || !backend.configured) {
+      window.location.href = mailtoHref();
+      say("ContactReady");
+      return;
+    }
+
+    setBusy(true);
+    backend.messages.send({
+      name: nameField.value.trim(),
+      email: emailField.value.trim(),
+      subject: subjectField.value.trim(),
+      body: messageField.value.trim()
+    }).then(function (res) {
+      setBusy(false);
+      if (!res || !res.ok) {
+        say("ErrMessageSave");
+        return;
+      }
+      form.reset();
+      say("ContactSaved");
+      if (status) {
+        status.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
   });
+
+  /* a visitor who is signed in does not have to type his name and email again */
+  if (backend && backend.configured) {
+    backend.onChange(function (state) {
+      if (!state.signedIn) {
+        return;
+      }
+      if (nameField && !nameField.value) {
+        nameField.value = backend.displayName();
+      }
+      if (emailField && !emailField.value && state.user && state.user.email) {
+        emailField.value = state.user.email;
+      }
+    });
+  }
 
   /* main.js switches the language for the whole page and fires this event,
      so the labels this page paints itself follow the switch too */
