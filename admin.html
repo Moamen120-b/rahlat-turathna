@@ -137,8 +137,8 @@
   <main id="content">
     <header class="fav-hero">
       <div class="container">
-        <h1 data-translate="AdminHeroTitle">Bookings</h1>
-        <p data-translate="AdminHeroText">Every booking made on the site, newest first.</p>
+        <h1 data-translate="AdminHeroTitle">Dashboard</h1>
+        <p data-translate="AdminHeroText">Everything happening on Rahlat Turathna, in one place.</p>
       </div>
     </header>
 
@@ -146,14 +146,113 @@
       <div class="container">
         <div class="notice notice--warn" id="adminNotice" hidden></div>
 
-        <div class="admin-bar" id="adminBar" hidden>
-          <p class="admin-count" id="adminCount"></p>
-          <label class="visually-hidden" for="adminSearch" data-translate="AdminSearchPlaceholder">Search the bookings</label>
-          <input type="search" class="form-control admin-search" id="adminSearch" autocomplete="off"
-            placeholder="Search by name, phone, reference or site" data-translate-placeholder="AdminSearchPlaceholder">
-        </div>
+        <div id="adminApp" hidden>
+          <div class="admin-topbar">
+            <nav class="admin-tabs" role="tablist" aria-label="Dashboard sections">
+              <button type="button" class="admin-tab is-active" data-tab="overview" role="tab" aria-selected="true">
+                <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                <span data-translate="AdminTabOverview">Overview</span>
+              </button>
+              <button type="button" class="admin-tab" data-tab="bookings" role="tab" aria-selected="false">
+                <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+                <span data-translate="AdminTabBookings">Bookings</span>
+              </button>
+              <button type="button" class="admin-tab" data-tab="users" role="tab" aria-selected="false">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <span data-translate="AdminTabUsers">Accounts</span>
+              </button>
+              <button type="button" class="admin-tab" data-tab="favourites" role="tab" aria-selected="false">
+                <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                <span data-translate="AdminTabFavourites">Favourites</span>
+              </button>
+              <button type="button" class="admin-tab" data-tab="messages" role="tab" aria-selected="false">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span data-translate="AdminTabMessages">Messages</span>
+                <span class="admin-tab__badge" id="adminMsgBadge" hidden>0</span>
+              </button>
+            </nav>
+            <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm admin-refresh" id="adminRefresh">
+              <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+              <span data-translate="AdminRefresh">Refresh</span>
+            </button>
+          </div>
 
-        <div id="adminList"></div>
+          <section class="admin-panel" data-panel="overview">
+            <div class="admin-stats" id="adminStats"></div>
+            <div class="admin-split">
+              <div class="admin-block">
+                <h2 data-translate="AdminTopSites">Most booked sites</h2>
+                <div id="adminTopSites"></div>
+              </div>
+              <div class="admin-block">
+                <h2 data-translate="AdminTopSaved">Most saved sites</h2>
+                <div id="adminTopSaved"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="admin-panel" data-panel="bookings" hidden>
+            <div class="admin-filters">
+              <label class="admin-filter">
+                <span data-translate="AdminFilterStatus">Status</span>
+                <select class="form-select form-select-sm" id="adminStatus">
+                  <option value="" data-translate="AdminFilterAll">All</option>
+                  <option value="pending" data-translate="StatusPending">Awaiting confirmation</option>
+                  <option value="confirmed" data-translate="StatusConfirmed">Confirmed</option>
+                  <option value="cancelled" data-translate="StatusCancelled">Cancelled</option>
+                </select>
+              </label>
+              <label class="admin-filter">
+                <span data-translate="AdminSite">Site</span>
+                <select class="form-select form-select-sm" id="adminSite">
+                  <option value="" data-translate="AdminFilterAll">All</option>
+                </select>
+              </label>
+              <label class="admin-filter">
+                <span data-translate="AdminFilterFrom">Visit from</span>
+                <input type="date" class="form-control form-control-sm" id="adminFrom">
+              </label>
+              <label class="admin-filter">
+                <span data-translate="AdminFilterTo">Visit to</span>
+                <input type="date" class="form-control form-control-sm" id="adminTo">
+              </label>
+              <label class="admin-filter admin-filter--wide">
+                <span class="visually-hidden" data-translate="AdminSearchPlaceholder">Search the bookings</span>
+                <input type="search" class="form-control form-control-sm" id="adminSearch" autocomplete="off"
+                  placeholder="Search by name, phone, reference or site" data-translate-placeholder="AdminSearchPlaceholder">
+              </label>
+              <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" id="adminClear">
+                <span data-translate="AdminFilterClear">Clear filters</span>
+              </button>
+            </div>
+            <p class="admin-count" id="adminCount"></p>
+            <div id="adminList"></div>
+          </section>
+
+          <section class="admin-panel" data-panel="users" hidden>
+            <p class="admin-count" id="adminUserCount"></p>
+            <div id="adminUsers"></div>
+          </section>
+
+          <section class="admin-panel" data-panel="favourites" hidden>
+            <div id="adminFavs"></div>
+          </section>
+
+          <section class="admin-panel" data-panel="messages" hidden>
+            <div class="admin-filters">
+              <label class="admin-filter">
+                <span data-translate="AdminShow">Show</span>
+                <select class="form-select form-select-sm" id="adminMsgFilter">
+                  <option value="" data-translate="AdminFilterAll">All</option>
+                  <option value="new" data-translate="AdminFilterNew">New only</option>
+                  <option value="done" data-translate="AdminFilterDone">Done only</option>
+                </select>
+              </label>
+            </div>
+            <p class="admin-count" id="adminMsgCount"></p>
+            <div id="adminMessages"></div>
+          </section>
+        </div>
       </div>
     </section>
   </main>
@@ -219,6 +318,7 @@
   <script src="JS/backend.js"></script>
   <script src="JS/image-placeholders.js"></script>
   <script src="JS/main.js"></script>
+  <script src="JS/sites.js"></script>
   <script src="JS/bookings-view.js"></script>
   <script src="JS/admin.js"></script>
 </body>
