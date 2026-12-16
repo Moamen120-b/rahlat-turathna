@@ -6,13 +6,13 @@
    { ok: false, error: "AuthOffText" } and the pages say so instead of failing
    quietly.
 
-   The supabase-js library is loaded from JS/supabase.js the first time
+   The supabase-js library is loaded from JS/supabase-client.js the first time
    a page needs it, so pages that never touch an account stay light. */
 
 (function () {
   "use strict";
 
-  var VENDOR_SRC = "JS/supabase.js";
+  var VENDOR_SRC = "JS/supabase-client.js";
   var PAGE_SIZE = 500;
 
   var cfg = window.RAHLAT_CONFIG || {};
