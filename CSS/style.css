@@ -3975,3 +3975,302 @@ body.lightbox-open .to-top {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   accounts, bookings and the owner's page
+   ========================================================================== */
+
+/* the strip above a form: the backend is off, or the visitor has to sign in */
+.notice {
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.notice--warn {
+  background: #fff4e0;
+  border-inline-start: 4px solid var(--Orange-color);
+  color: #6b3b00;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.notice a {
+  color: var(--Orange-ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.form-alert {
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  background: #fdecec;
+  border-inline-start: 4px solid #d64545;
+  color: #8a1f1f;
+}
+
+/* the short message at the bottom of the page */
+.toast-host {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2100;
+  pointer-events: none;
+  padding-inline: 1rem;
+}
+
+.toast-item {
+  max-width: min(92vw, 460px);
+  background: var(--Navy-color);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.92rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.toast-item--out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* the booking form on a single site page */
+.site-booking {
+  max-width: 780px;
+}
+
+.site-booking__lead {
+  color: var(--Muted-ink);
+  margin-bottom: 1.25rem;
+}
+
+.site-booking__form .form-label {
+  font-weight: 600;
+  color: var(--Navy-color);
+}
+
+.site-booking__done {
+  margin-top: 0.5rem;
+}
+
+.site-booking__done h3 {
+  font-size: 1.2rem;
+  color: var(--Navy-color);
+  margin-bottom: 0.5rem;
+}
+
+/* bookings table: the visitor's own list and the owner's page */
+.bookings-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 820px;
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 0.8rem 0.9rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid #e7edf6;
+}
+
+.bookings-table thead th {
+  background: var(--section-color);
+  color: var(--Navy-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bookings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bookings-ref {
+  font-weight: 700;
+  color: var(--Navy-color);
+  white-space: nowrap;
+}
+
+.bookings-name {
+  display: block;
+  font-weight: 600;
+}
+
+.bookings-link {
+  display: block;
+  color: var(--Orange-ink);
+  text-decoration: none;
+}
+
+.bookings-link:hover {
+  text-decoration: underline;
+}
+
+.bookings-time {
+  color: var(--Muted-ink);
+}
+
+.bookings-num {
+  text-align: center;
+}
+
+.bookings-notes {
+  max-width: 16rem;
+  color: var(--Muted-ink);
+}
+
+.bookings-empty {
+  color: var(--Muted-ink);
+  padding: 1rem 0;
+}
+
+.status-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.status-pill--pending {
+  background: #fff4e0;
+  color: #8a5300;
+}
+
+.status-pill--confirmed {
+  background: #e6f6ea;
+  color: #1c6b32;
+}
+
+.status-pill--cancelled {
+  background: #fdecec;
+  color: #8a1f1f;
+}
+
+.status-select {
+  max-width: 9.5rem;
+}
+
+/* the owner's bar above the table */
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.admin-count {
+  margin: 0;
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.admin-search {
+  max-width: 22rem;
+}
+
+/* my account */
+.account-card {
+  max-width: 560px;
+}
+
+.account-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+}
+
+.account-list dt {
+  color: var(--Muted-ink);
+  font-weight: 600;
+}
+
+.account-list dd {
+  margin: 0;
+  color: var(--Navy-color);
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.account-bookings {
+  margin-top: 2rem;
+}
+
+.account-bookings h2 {
+  font-size: 1.25rem;
+  color: var(--Navy-color);
+  margin-bottom: 1rem;
+}
+
+/* dark theme */
+.dark-mode .notice--warn {
+  background: #2a1f0c;
+  color: #ffd9a3;
+}
+
+.dark-mode .form-alert {
+  background: #2a1414;
+  color: #ffc9c9;
+}
+
+.dark-mode .site-booking__form .form-label,
+.dark-mode .site-booking__done h3,
+.dark-mode .admin-count,
+.dark-mode .account-list dd,
+.dark-mode .account-bookings h2,
+.dark-mode .bookings-ref {
+  color: #e6e6e6;
+}
+
+.dark-mode .bookings-table-wrap {
+  background: #141414;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .bookings-table thead th {
+  background: #1b1b1b;
+  color: #e6e6e6;
+}
+
+.dark-mode .bookings-table th,
+.dark-mode .bookings-table td {
+  border-bottom-color: #2a2a2a;
+}
+
+.dark-mode .bookings-link {
+  color: #ffb347;
+}
+
+.dark-mode .toast-item {
+  background: #f4f4f4;
+  color: #111;
+}
