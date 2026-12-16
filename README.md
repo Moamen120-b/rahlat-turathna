@@ -23,8 +23,8 @@ Unknown paths are served by GitHub Pages' own default 404 page.
 
 - `CSS/` — `style.css`, `auth.css`, `booking.css`, plus bundled Bootstrap and Font Awesome
 - `JS/` — `main.js`, `sites.js`, `site.js`, `booking.js`, `auth.js`, `contact.js`, `favorites.js`, `image-placeholders.js`
-- `JS/config.js` — the two Supabase settings; `JS/backend.js` — the accounts, favourites and bookings layer; `JS/vendor/supabase.js` — the Supabase client library
-- `supabase/schema.sql` — the tables and access rules to run once in Supabase
+- `JS/config.js` — the two Supabase settings; `JS/backend.js` — the accounts, favourites and bookings layer; `JS/supabase-client.js` — the Supabase client library
+- `supabase-schema.sql` — the tables and access rules to run once in Supabase
 - `img/` — logos, landmark photos and site photos
 - `fonts/` — self-hosted Cairo and Roboto web fonts (licences included)
 
