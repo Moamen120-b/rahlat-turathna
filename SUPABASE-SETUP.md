@@ -19,7 +19,7 @@ are ready to take real accounts and bookings.
 ## 2. Create the tables and the rules
 
 1. In the project, open **SQL Editor** and choose **New query**.
-2. Paste the whole of [`supabase/schema.sql`](supabase/schema.sql) and press
+2. Paste the whole of [`supabase-schema.sql`](supabase-schema.sql) and press
    **Run**.
 3. You should see "Success. No rows returned". The tables `profiles`,
    `favorites` and `bookings` now exist, with the rules that keep one visitor's
