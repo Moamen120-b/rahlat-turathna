@@ -22,8 +22,8 @@ are ready to take real accounts and bookings.
 2. Paste the whole of [`supabase-schema.sql`](supabase-schema.sql) and press
    **Run**.
 3. You should see "Success. No rows returned". The tables `profiles`,
-   `favorites` and `bookings` now exist, with the rules that keep one visitor's
-   rows away from another's.
+   `favorites`, `bookings`, `messages` and `admin_emails` now exist, with the
+   rules that keep one visitor's rows away from another's.
 
 ## 3. Put the two settings in the site
 
@@ -62,18 +62,32 @@ Without this step the confirmation links in the sign-up email point at
 - **Off**: a new account is signed in straight away, with no email at all.
   Simpler to test, but anyone can sign up with an address they do not own.
 
-## 6. Make yourself the owner
+## 6. Put yourself on the dashboard allowlist
+
+The dashboard is opened by email address, from the `admin_emails` table. Nobody
+else can read any of it, whatever page they open.
 
 1. Sign up on the site with the account you want to own it.
 2. In **SQL Editor**, run this with your own address:
 
    ```sql
-   update public.profiles set is_admin = true where email = 'you@example.com';
+   insert into public.admin_emails (email, note)
+   values ('you@example.com', 'Owner')
+   on conflict (email) do nothing;
    ```
 
-3. Sign out and in again. `admin.html` now lists every booking, and only that
-   account can see them: the rules in the database refuse everyone else,
-   whatever page they open.
+3. Sign out and in again, then open `admin.html`.
+
+To let a second person in later, add their address the same way. To take access
+away, delete the row: `delete from public.admin_emails where email = '...';`
+
+The dashboard has five sections: **Overview** (bookings today and this week,
+what is waiting for an answer, confirmed bookings, registered accounts, new
+messages, and the sites people book and save most), **Bookings** (filter by
+status, site and visit dates, confirm or cancel in place), **Accounts** (every
+account, when it signed up, how many bookings it has), **Favourites** (which
+sites get saved most) and **Messages** (what visitors send from the contact
+page, marked done when answered).
 
 ## 7. Check it works
 
@@ -84,6 +98,8 @@ Without this step the confirmation links in the sign-up email point at
    `admin.html` with the status **Awaiting confirmation**.
 4. On `admin.html`, change that booking to **Confirmed**; the visitor sees the
    new status under **My account**.
+5. Send a message from `contact.html` and find it under **Messages** on the
+   dashboard.
 
 ## Notes
 
@@ -95,3 +111,6 @@ Without this step the confirmation links in the sign-up email point at
   `admin.html`.
 - **Deleting an account** in Supabase deletes that visitor's favourites and
   bookings with it.
+- **Contact messages** are stored in the `messages` table, so they are waiting
+  for you on the dashboard instead of only in your mail app. Anyone may send
+  one; only the allowlist may read them.
