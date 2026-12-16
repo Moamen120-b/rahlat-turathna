@@ -24,6 +24,6 @@
    ========================================================================== */
 
 window.RAHLAT_CONFIG = {
-  SUPABASE_URL: "PASTE_YOUR_SUPABASE_PROJECT_URL",
-  SUPABASE_ANON_KEY: "PASTE_YOUR_SUPABASE_ANON_KEY"
+  SUPABASE_URL: "https://wyzbgxgyonttkajteumu.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5emJneGd5b250dGthanRldW11Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjUyNjcsImV4cCI6MjExMzAwMTI2N30.dA6Uod64DmwRIVchBJ1cgD30B-aei9znYy3BkEteX6k"
 };
