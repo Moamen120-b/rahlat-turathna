@@ -126,7 +126,7 @@
         </span>
       </label>
 
-        <a class="btn btn-secondary rounded-pill main-btn nav-login" href="login.html" data-translate="Login">Login</a>
+        <a class="btn btn-secondary rounded-pill main-btn nav-login" href="login.html" data-translate="Login" data-nav-account>Login</a>
       </div>
     </div>
   </nav>
@@ -154,6 +154,8 @@
             <h2 class="booking-card-title" data-translate="BookingDetailsTitle">Booking details</h2>
 
             <form id="bookingForm" novalidate>
+              <div class="notice notice--warn" id="bookingNotice" hidden></div>
+              <div class="form-alert" id="bookingFormError" role="alert" hidden></div>
               <div class="mb-4">
                 <label class="form-label" for="site" data-translate="FormSiteLabel">Heritage site or trip</label>
                 <select class="form-select" id="site" name="site">
@@ -167,6 +169,13 @@
                 <label class="form-label" for="date" data-translate="FormDateLabel">Visit date</label>
                 <input type="date" class="form-control" id="date" name="date">
                 <div class="field-error" data-error-for="date"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label" for="time" data-translate="FormTimeLabel">Visit time</label>
+                <input type="time" class="form-control" id="time" name="time">
+                <div class="form-hint" data-translate="FormTimeHint">The time you would like to arrive.</div>
+                <div class="field-error" data-error-for="time"></div>
               </div>
 
               <div class="mb-4">
@@ -197,10 +206,17 @@
                 <div class="field-error" data-error-for="email"></div>
               </div>
 
+              <div class="mb-4">
+                <label class="form-label" for="notes" data-translate="FormNotesLabel">Notes (optional)</label>
+                <textarea class="form-control" id="notes" name="notes" rows="3" maxlength="500"></textarea>
+                <div class="form-hint" data-translate="FormNotesHint">Anything we should know: a school group, a wheelchair, a guide.</div>
+                <div class="field-error" data-error-for="notes"></div>
+              </div>
+
               <button type="submit" class="btn btn-primary rounded-pill main-btn w-100 py-2">
                 <span data-translate="FormSubmit">Confirm booking</span>
               </button>
-              <p class="form-note" data-translate="FormNote">Demo page: your details stay in this page and are not sent anywhere.</p>
+              <p class="form-note" data-translate="BookingNote">We confirm every booking by phone or email. Nothing is charged on this page.</p>
             </form>
           </div>
         </div>
@@ -217,6 +233,10 @@
               <li>
                 <span data-translate="SummaryDate">Date</span>
                 <strong id="sumDate">—</strong>
+              </li>
+              <li>
+                <span data-translate="FormTimeLabel">Visit time</span>
+                <strong id="sumTime">—</strong>
               </li>
               <li>
                 <span data-translate="SummaryVisitors">Visitors</span>
@@ -239,8 +259,8 @@
         <div class="col-12 d-none" id="bookingSuccess">
           <div class="booking-card booking-success" tabindex="-1">
             <div class="success-icon"><i class="fa-solid fa-check"></i></div>
-            <h2 data-translate="SuccessTitle">Your booking request is ready</h2>
-            <p class="lead-text" data-translate="SuccessLead">Check your details below.</p>
+            <h2 data-translate="SuccessTitle">Your booking is saved</h2>
+            <p class="lead-text" data-translate="SuccessLead">We have your request. Keep the reference below; we will confirm by phone or email.</p>
             <div class="booking-reference">
               <span data-translate="SuccessRef">Booking reference</span>
               <strong id="succRef" class="bidi-ltr">—</strong>
@@ -253,6 +273,10 @@
               <li>
                 <span data-translate="SummaryDate">Date</span>
                 <strong id="succDate">—</strong>
+              </li>
+              <li>
+                <span data-translate="FormTimeLabel">Visit time</span>
+                <strong id="succTime">—</strong>
               </li>
               <li>
                 <span data-translate="SummaryVisitors">Visitors</span>
@@ -335,6 +359,8 @@
   <script src="JS/js/all.min.js"></script>
   <script src="JS/sites.js"></script>
   <script src="JS/image-placeholders.js"></script>
+  <script src="JS/config.js"></script>
+  <script src="JS/backend.js"></script>
   <script src="JS/main.js"></script>
   <script src="JS/booking.js"></script>
 </body>

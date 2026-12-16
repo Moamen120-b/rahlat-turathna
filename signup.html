@@ -126,7 +126,7 @@
         </span>
       </label>
 
-        <a class="btn btn-secondary rounded-pill main-btn nav-login" href="login.html" data-translate="Login">Login</a>
+        <a class="btn btn-secondary rounded-pill main-btn nav-login" href="login.html" data-translate="Login" data-nav-account>Login</a>
       </div>
     </div>
   </nav>
@@ -157,6 +157,8 @@
           </div>
 
           <form id="signupForm" novalidate>
+            <div class="notice notice--warn" id="signupNotice" hidden></div>
+            <div class="form-alert" id="signupFormError" role="alert" hidden></div>
             <div class="mb-3">
               <label class="form-label" for="signupName" data-translate="FormNameLabel">Full name</label>
               <input type="text" class="form-control" id="signupName" name="fullName" autocomplete="name"
@@ -225,11 +227,11 @@
           </p>
         </div>
 
-        <!-- demo created state -->
+        <!-- the created state -->
         <div class="auth-card auth-success d-none" id="signupSuccess" tabindex="-1">
           <div class="auth-success-icon"><i class="fa-solid fa-check"></i></div>
-          <h2 data-translate="SignupSuccessTitle">Your account is ready (demo)</h2>
-          <p class="auth-lead" data-translate="SignupSuccessLead">Nothing was sent anywhere, because this page has no server yet.</p>
+          <h2 data-translate="SignupSuccessTitle" id="signupSuccessTitle">Your account is ready</h2>
+          <p class="auth-lead" data-translate="SignupSuccessLead" id="signupSuccessLead">You are signed in.</p>
           <ul class="auth-summary">
             <li>
               <span data-translate="FormNameLabel">Full name</span>
@@ -244,7 +246,7 @@
               <strong id="signupSuccessPhone" class="bidi-ltr">&mdash;</strong>
             </li>
           </ul>
-          <p class="auth-demo" data-translate="SignupSuccessDemo">Demo mode: no account exists yet, so no one will contact you from this page.</p>
+          <p class="auth-demo" data-translate="SignupSuccessDemo" id="signupSuccessDemo">You can change your details later from your account page.</p>
           <div class="auth-actions">
             <a class="btn btn-primary rounded-pill main-btn px-4" href="login.html" id="signupGoLogin">
               <span data-translate="SignupGoLogin">Continue to sign in</span>
@@ -309,6 +311,8 @@
   <script src="JS/js/bootstrap.bundle.min.js"></script>
   <script src="JS/js/all.min.js"></script>
   <script src="JS/image-placeholders.js"></script>
+  <script src="JS/config.js"></script>
+  <script src="JS/backend.js"></script>
   <script src="JS/main.js"></script>
   <script src="JS/auth.js"></script>
 </body>

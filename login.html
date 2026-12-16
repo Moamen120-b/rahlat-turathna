@@ -126,7 +126,7 @@
         </span>
       </label>
 
-        <a class="btn btn-secondary rounded-pill main-btn nav-login" href="login.html" data-translate="Login">Login</a>
+        <a class="btn btn-secondary rounded-pill main-btn nav-login" href="login.html" data-translate="Login" data-nav-account>Login</a>
       </div>
     </div>
   </nav>
@@ -157,6 +157,8 @@
           </div>
 
           <form id="loginForm" novalidate>
+            <div class="notice notice--warn" id="loginNotice" hidden></div>
+            <div class="form-alert" id="loginFormError" role="alert" hidden></div>
             <div class="mb-3">
               <label class="form-label" for="loginEmail" data-translate="FormEmailLabel">Email address</label>
               <input type="email" class="form-control" id="loginEmail" name="email" autocomplete="email"
@@ -194,18 +196,18 @@
           </p>
         </div>
 
-        <!-- demo signed-in state -->
+        <!-- the signed-in state -->
         <div class="auth-card auth-success d-none" id="loginSuccess" tabindex="-1">
           <div class="auth-success-icon"><i class="fa-solid fa-check"></i></div>
-          <h2 data-translate="LoginSuccessTitle">You are signed in (demo)</h2>
-          <p class="auth-lead" data-translate="LoginSuccessLead">This page has no server yet, so nothing was sent. Your details stayed in this browser tab.</p>
+          <h2 data-translate="LoginSuccessTitle">You are signed in</h2>
+          <p class="auth-lead" data-translate="LoginSuccessLead">Your favourites and bookings are saved to your account now, on every device.</p>
           <ul class="auth-summary">
             <li>
               <span data-translate="LoginSignedInAs">Signed in as</span>
               <strong id="loginSuccessEmail" class="bidi-ltr">&mdash;</strong>
             </li>
           </ul>
-          <p class="auth-demo" data-translate="LoginSuccessDemo">Demo mode: no account exists yet, so no one will contact you from this page.</p>
+          <p class="auth-demo" data-translate="LoginSuccessDemo">Sign out when you are on a shared computer.</p>
           <div class="auth-actions">
             <a class="btn btn-primary rounded-pill main-btn px-4" href="index.html">
               <span data-translate="AuthGoHome">Back to the site</span>
@@ -270,6 +272,8 @@
   <script src="JS/js/bootstrap.bundle.min.js"></script>
   <script src="JS/js/all.min.js"></script>
   <script src="JS/image-placeholders.js"></script>
+  <script src="JS/config.js"></script>
+  <script src="JS/backend.js"></script>
   <script src="JS/main.js"></script>
   <script src="JS/auth.js"></script>
 </body>
