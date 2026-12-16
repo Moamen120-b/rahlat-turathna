@@ -1,6 +1,9 @@
-/* Login and signup pages: language and theme restore, show/hide password,
-   validation and the demo submit states.
-   No network calls: everything stays in this page. */
+/* Login and signup pages: real accounts on Supabase, with the same fields,
+   validation, languages, themes and design as before.
+
+   When JS/config.js is still on its placeholders there is no backend to talk
+   to, so the form says so plainly and the button does nothing: nothing fails
+   quietly. */
 
 (function () {
   "use strict";
@@ -10,6 +13,11 @@
   var REMEMBER_KEY = "rememberedEmail";
   var MIN_PASSWORD = 8;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+  var backend = window.RahlatBackend || null;
+  var busy = false;
+  var loginSubmit = document.querySelector("#loginForm button[type=\"submit\"]");
+  var signupSubmit = document.querySelector("#signupForm button[type=\"submit\"]");
 
   function readStore(key) {
     try {
@@ -64,6 +72,10 @@
   if (readStore(THEME_KEY) === "dark") {
     body.classList.add("dark-mode");
     paintThemeIcon(true);
+  }
+
+  function configured() {
+    return Boolean(backend && backend.configured);
   }
 
   /* show / hide password */
@@ -176,6 +188,80 @@
     });
   }
 
+  /* the message above the form: the backend is off, or the server answered
+     with something that belongs to no single field */
+  function formMessage(node, text) {
+    if (!node) {
+      return;
+    }
+    node.textContent = text || "";
+    node.hidden = !text;
+  }
+
+  function paintOffNotice(node, button) {
+    if (!node) {
+      return;
+    }
+    if (configured()) {
+      node.hidden = true;
+      node.textContent = "";
+      if (button && !busy) {
+        button.disabled = false;
+      }
+      return;
+    }
+    node.hidden = false;
+    node.textContent = "";
+    var strong = document.createElement("strong");
+    strong.textContent = t("AuthOffTitle");
+    node.appendChild(strong);
+    node.appendChild(document.createTextNode(" " + t("AuthOffText")));
+    /* nothing to send the form to: the button says so by being off */
+    if (button) {
+      button.disabled = true;
+    }
+  }
+
+  /* the button keeps its own label in data-busy-key while the request runs */
+  function setBusy(button, key) {
+    busy = Boolean(key);
+    if (!button) {
+      return;
+    }
+    button.disabled = Boolean(key);
+    var label = button.querySelector("span");
+    if (!label) {
+      return;
+    }
+    if (key) {
+      label.textContent = t(key);
+      label.setAttribute("data-busy-key", key);
+    } else {
+      label.removeAttribute("data-busy-key");
+      label.textContent = t(label.getAttribute("data-translate") || "LoginSubmit");
+    }
+  }
+
+  /* the page to return to after signing in, when it is one of our own pages */
+  function nextTarget() {
+    var raw = "";
+    try {
+      raw = (new URLSearchParams(window.location.search).get("next") || "").trim();
+    } catch (error) {
+      raw = "";
+    }
+    if (!raw) {
+      return "";
+    }
+    if (raw.indexOf("//") !== -1 || raw.indexOf(":") !== -1) {
+      return "";
+    }
+    if (!/^[A-Za-z0-9._-]+\.html(\?[^#]*)?$/.test(raw)) {
+      return "";
+    }
+    return raw;
+  }
+
   function refreshTexts() {
     document.querySelectorAll(".field-error").forEach(function (node) {
       var key = node.getAttribute("data-error-key");
@@ -184,10 +270,16 @@
     document.querySelectorAll("[data-translate-aria]").forEach(function (node) {
       node.setAttribute("aria-label", t(node.getAttribute("data-translate-aria")));
     });
+    document.querySelectorAll("[data-busy-key]").forEach(function (node) {
+      node.textContent = t(node.getAttribute("data-busy-key"));
+    });
+    paintOffNotice(document.getElementById("loginNotice"), loginSubmit);
+    paintOffNotice(document.getElementById("signupNotice"), signupSubmit);
     toggles.forEach(paintToggle);
   }
 
-  /* login page */
+  /* ---------- login ---------- */
+
   function setupLogin() {
     var form = document.getElementById("loginForm");
     var emailField = document.getElementById("loginEmail");
@@ -197,6 +289,9 @@
     var success = document.getElementById("loginSuccess");
     var successEmail = document.getElementById("loginSuccessEmail");
     var signOut = document.getElementById("loginSignOut");
+    var notice = document.getElementById("loginNotice");
+    var message = document.getElementById("loginFormError");
+    var submit = form.querySelector('button[type="submit"]');
 
     var fields = {
       email: emailField,
@@ -239,8 +334,8 @@
       return errors;
     }
 
-    function showSuccess() {
-      successEmail.textContent = emailField.value.trim();
+    function showSuccess(email) {
+      successEmail.textContent = email || "—";
       panel.classList.add("d-none");
       success.classList.remove("d-none");
       success.focus({ preventScroll: true });
@@ -249,6 +344,7 @@
 
     function backToForm() {
       clearErrors(fields);
+      formMessage(message, "");
       passwordField.value = "";
       success.classList.add("d-none");
       panel.classList.remove("d-none");
@@ -257,29 +353,88 @@
     }
 
     watchFields(fields, validate);
+    paintOffNotice(notice, submit);
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (busy) {
+        return;
+      }
       clearErrors(fields);
+      formMessage(message, "");
+
       var errors = validate();
       if (errors.length) {
         reportErrors(errors, fields);
         return;
       }
-      if (remember && remember.checked) {
-        writeStore(REMEMBER_KEY, emailField.value.trim());
-      } else {
-        dropStore(REMEMBER_KEY);
+
+      if (!configured()) {
+        paintOffNotice(notice, submit);
+        notice.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
       }
-      showSuccess();
+
+      var email = emailField.value.trim();
+      setBusy(submit, "SigningIn");
+
+      backend.signIn(email, passwordField.value).then(function (res) {
+        setBusy(submit, null);
+        if (!res || !res.ok) {
+          var key = (res && res.error) || "ErrGeneric";
+          if (key === "ErrAuthCredentials" || key === "ErrAuthEmailNotConfirmed") {
+            markInvalid("password", key);
+            passwordField.focus({ preventScroll: true });
+          } else {
+            formMessage(message, t(key));
+          }
+          return;
+        }
+
+        if (remember && remember.checked) {
+          writeStore(REMEMBER_KEY, email);
+        } else {
+          dropStore(REMEMBER_KEY);
+        }
+
+        var next = nextTarget();
+        if (next) {
+          window.location.replace(next);
+          return;
+        }
+
+        showSuccess(res.user && res.user.email ? res.user.email : email);
+      });
     });
 
     if (signOut) {
-      signOut.addEventListener("click", backToForm);
+      signOut.addEventListener("click", function () {
+        if (backend) {
+          backend.signOut();
+        }
+        backToForm();
+      });
+    }
+
+    /* someone who is already signed in sees the signed-in card, and a return
+       link takes them straight back to the page they came from */
+    if (backend) {
+      backend.onChange(function (state) {
+        if (!state.signedIn) {
+          return;
+        }
+        var next = nextTarget();
+        if (next) {
+          window.location.replace(next);
+          return;
+        }
+        showSuccess(state.user && state.user.email ? state.user.email : "");
+      });
     }
   }
 
-  /* signup page */
+  /* ---------- signup ---------- */
+
   function setupSignup() {
     var form = document.getElementById("signupForm");
     var nameField = document.getElementById("signupName");
@@ -290,11 +445,17 @@
     var agreeField = document.getElementById("signupAgree");
     var panel = document.getElementById("signupPanel");
     var success = document.getElementById("signupSuccess");
+    var successTitle = document.getElementById("signupSuccessTitle");
+    var successLead = document.getElementById("signupSuccessLead");
+    var successDemo = document.getElementById("signupSuccessDemo");
     var successName = document.getElementById("signupSuccessName");
     var successEmail = document.getElementById("signupSuccessEmail");
     var successPhone = document.getElementById("signupSuccessPhone");
     var goLogin = document.getElementById("signupGoLogin");
     var startOver = document.getElementById("signupStartOver");
+    var notice = document.getElementById("signupNotice");
+    var message = document.getElementById("signupFormError");
+    var submit = form.querySelector('button[type="submit"]');
 
     var fields = {
       name: nameField,
@@ -354,12 +515,26 @@
       return errors;
     }
 
-    function showSuccess() {
-      successName.textContent = nameField.value.trim();
-      successEmail.textContent = emailField.value.trim();
-      successPhone.textContent = phoneField.value.trim();
+    /* the card says one of two things: the account is ready and signed in, or
+       the account waits for the confirmation email. The data-translate keys
+       change with it, so a language switch keeps the right words. */
+    function paintCard(titleKey, leadKey) {
+      if (successTitle) {
+        successTitle.setAttribute("data-translate", titleKey);
+        successTitle.textContent = t(titleKey);
+      }
+      if (successLead) {
+        successLead.setAttribute("data-translate", leadKey);
+        successLead.textContent = t(leadKey);
+      }
+    }
+
+    function showCard(email, name, phone) {
+      successName.textContent = name;
+      successEmail.textContent = email;
+      successPhone.textContent = phone;
       if (goLogin) {
-        goLogin.setAttribute("href", "login.html?email=" + encodeURIComponent(emailField.value.trim()));
+        goLogin.setAttribute("href", "login.html?email=" + encodeURIComponent(email));
       }
       panel.classList.add("d-none");
       success.classList.remove("d-none");
@@ -367,9 +542,34 @@
       success.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function showReady(email) {
+      paintCard("SignupSuccessTitle", "SignupSuccessLead");
+      if (successDemo) {
+        successDemo.hidden = false;
+      }
+      if (goLogin) {
+        goLogin.setAttribute("data-translate", "SignupGoLogin");
+        goLogin.textContent = t("SignupGoLogin");
+      }
+      showCard(email, nameField.value.trim(), phoneField.value.trim());
+    }
+
+    function showConfirm(email) {
+      paintCard("SignupConfirmTitle", "SignupConfirmLead");
+      if (successDemo) {
+        successDemo.hidden = true;
+      }
+      if (goLogin) {
+        goLogin.setAttribute("data-translate", "SignupConfirmGoLogin");
+        goLogin.textContent = t("SignupConfirmGoLogin");
+      }
+      showCard(email, nameField.value.trim(), phoneField.value.trim());
+    }
+
     function resetForm() {
       form.reset();
       clearErrors(fields);
+      formMessage(message, "");
       if (goLogin) {
         goLogin.setAttribute("href", "login.html");
       }
@@ -380,16 +580,58 @@
     }
 
     watchFields(fields, validate);
+    paintOffNotice(notice, submit);
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (busy) {
+        return;
+      }
       clearErrors(fields);
+      formMessage(message, "");
+
       var errors = validate();
       if (errors.length) {
         reportErrors(errors, fields);
         return;
       }
-      showSuccess();
+
+      if (!configured()) {
+        paintOffNotice(notice, submit);
+        notice.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      var email = emailField.value.trim();
+      setBusy(submit, "CreatingAccount");
+
+      backend.signUp({
+        name: nameField.value.trim(),
+        email: email,
+        phone: phoneField.value.trim(),
+        password: passwordField.value
+      }).then(function (res) {
+        setBusy(submit, null);
+        if (!res || !res.ok) {
+          var key = (res && res.error) || "ErrGeneric";
+          if (key === "ErrAuthExists" || key === "ErrEmailInvalid") {
+            markInvalid("email", key);
+            emailField.focus({ preventScroll: true });
+          } else if (key === "ErrPasswordWeak") {
+            markInvalid("password", key);
+            passwordField.focus({ preventScroll: true });
+          } else {
+            formMessage(message, t(key));
+          }
+          return;
+        }
+
+        if (res.needConfirm) {
+          showConfirm(email);
+        } else {
+          showReady(email);
+        }
+      });
     });
 
     if (startOver) {

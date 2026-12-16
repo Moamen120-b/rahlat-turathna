@@ -61,12 +61,12 @@ const translate = {
     SaveToFavorites: "Save to favorites",
     RemoveFromFavorites: "Remove from favorites",
     FavoritesTitle: "Your favorites",
-    FavoritesLead: "The heritage sites you saved in this browser.",
+    FavoritesLead: "The heritage sites you saved.",
     FavoritesEmptyTitle: "No saved sites yet",
-    FavoritesEmptyText: "Tap the heart on any site to keep it here. Saved sites stay in this browser only.",
+    FavoritesEmptyText: "Tap the heart on any site to keep it here. Sign in and your saved sites follow you on every device.",
     FavoritesCount: "{count} saved",
     FavoritesClear: "Remove all",
-    FavoritesNote: "Favorites are kept in this browser only. Clearing your browser data removes them.",
+    FavoritesNote: "Signed in, your favourites are saved to your account. Signed out, they stay in this browser only.",
     GalleryPrev: "Previous photo",
     GalleryNext: "Next photo",
     GalleryPhoto: "Show photo {n}",
@@ -163,12 +163,12 @@ const translate = {
     PasswordLabel: "Password",
     LoginRemember: "Remember me",
     LoginSubmit: "Sign in",
-    LoginNote: "Demo page: your details stay in this page and are not sent anywhere.",
+    LoginNote: "We use your email and password only to sign you in. Nothing is shared with anyone else.",
     LoginNoAccount: "New to Rahlat Turathna?",
     LoginCreateLink: "Create an account",
-    LoginSuccessTitle: "You are signed in (demo)",
-    LoginSuccessLead: "This page has no server yet, so nothing was sent. Your details stayed in this browser tab.",
-    LoginSuccessDemo: "Demo mode: no account exists yet, so no one will contact you from this page.",
+    LoginSuccessTitle: "You are signed in",
+    LoginSuccessLead: "Your favourites and bookings are saved to your account now, on every device.",
+    LoginSuccessDemo: "Sign out when you are on a shared computer.",
     LoginSignedInAs: "Signed in as",
     AuthGoHome: "Back to the site",
     AuthSignOut: "Sign out",
@@ -182,12 +182,12 @@ const translate = {
     ConfirmPasswordLabel: "Confirm password",
     SignupAgree: "I agree to the terms of use.",
     SignupSubmit: "Create account",
-    SignupNote: "Demo page: your details stay in this page and are not sent anywhere.",
+    SignupNote: "We use your email and phone only for your account and the bookings you make.",
     SignupHaveAccount: "Already have an account?",
     SignupLoginLink: "Sign in",
-    SignupSuccessTitle: "Your account is ready (demo)",
-    SignupSuccessLead: "Nothing was sent anywhere, because this page has no server yet.",
-    SignupSuccessDemo: "Demo mode: no account exists yet, so no one will contact you from this page.",
+    SignupSuccessTitle: "Your account is ready",
+    SignupSuccessLead: "You are signed in. Your favourites and bookings follow you on every device.",
+    SignupSuccessDemo: "You can change your details later from your account page.",
     SignupGoLogin: "Continue to sign in",
     SignupStartOver: "Create another account",
     ErrPasswordRequired: "Please enter your password.",
@@ -211,7 +211,80 @@ const translate = {
     ErrSubjectRequired: "Please add a subject.",
     ErrSubjectShort: "Please add a subject of at least 3 characters.",
     ErrMessageRequired: "Please write your message.",
-    ErrMessageShort: "Please write a little more, at least 10 characters."
+    ErrMessageShort: "Please write a little more, at least 10 characters.",
+    /* accounts, bookings and the admin page */
+    MyAccount: "My account",
+    AuthOffTitle: "Accounts are not switched on yet",
+    AuthOffText: "The site's database has not been connected yet, so sign-in and sign-up are unavailable. Browsing the sites, search and the contact form all work.",
+    AuthOffBooking: "Booking is not switched on yet. Send us a message from the contact page and we will arrange your visit by hand.",
+    ErrAuthCredentials: "Wrong email or password.",
+    ErrAuthEmailNotConfirmed: "Confirm your email first: open the link we sent you.",
+    ErrAuthExists: "An account with this email already exists. Sign in instead.",
+    ErrAuthRate: "Too many attempts. Wait a minute and try again.",
+    ErrNetwork: "We could not reach the server. Check your connection and try again.",
+    ErrGeneric: "Something went wrong. Please try again.",
+    ErrNotAllowed: "You are not allowed to do that.",
+    ErrNotSignedIn: "Sign in first.",
+    ErrBookingSave: "We could not save your booking. Please try again.",
+    SigningIn: "Signing in...",
+    CreatingAccount: "Creating your account...",
+    SavingBooking: "Saving...",
+    SignupConfirmTitle: "Check your email",
+    SignupConfirmLead: "We sent a confirmation link to your email address. Open it, then sign in.",
+    SignupConfirmGoLogin: "Go to sign in",
+    BookingSignInRequired: "Sign in to finish this booking. It takes a minute, and your booking is then saved to your account.",
+    BookingSignInLink: "Sign in or create an account",
+    FormTimeLabel: "Visit time",
+    FormTimeHint: "The time you would like to arrive.",
+    ErrTimeRequired: "Please choose a time.",
+    FormPartySizeLabel: "Number of visitors",
+    FormNotesLabel: "Notes (optional)",
+    FormNotesHint: "Anything we should know: a school group, a wheelchair, a guide.",
+    ErrNotesLong: "Please keep your notes under 500 characters.",
+    BookingNote: "Every booking is a request: we answer by phone or email to confirm it. Nothing is paid on this page.",
+    SuccessTitle: "Your booking is saved",
+    SuccessLead: "We have your request. Keep the reference below: your visit is confirmed once we answer you by phone or email.",
+    SuccessSaved: "Saved to your account.",
+    SuccessNotSaved: "Saved on this page only: we could not reach the server.",
+    SiteBookingTitle: "Book a visit to this site",
+    SiteBookingLead: "Tell us when you are coming and how many of you there are. We confirm every booking by phone or email.",
+    SiteBookingSubmit: "Request this visit",
+    SiteBookingDoneTitle: "Your booking is saved",
+    SiteBookingDoneText: "This is a request: your visit is confirmed once we answer you by phone or email.",
+    SiteBookingAnother: "Book another visit",
+    FavoritesSyncNote: "Sign in to keep your favourites on every device.",
+    FavSaveFailed: "We could not save that favourite. Check your connection and try again.",
+    AccountSignOut: "Sign out",
+    AccountHeroTitle: "My account",
+    AccountHeroText: "Your details, your bookings and the sites you saved.",
+    AccountDetails: "Your details",
+    AccountNameLabel: "Name",
+    AccountEmailLabel: "Email",
+    AccountPhoneLabel: "Phone",
+    AccountMyBookings: "My bookings",
+    AccountNoBookings: "You have no bookings yet.",
+    AccountNotSignedIn: "Sign in to see your bookings.",
+    AdminHeroTitle: "Bookings",
+    AdminHeroText: "Every booking made on the site, newest first.",
+    AdminOnly: "This page is for the site owner. Sign in with the owner's account to see the bookings.",
+    AdminNotAdmin: "This account is not the site owner, so it cannot see every booking.",
+    AdminCount: "{count} bookings",
+    AdminEmpty: "No bookings yet.",
+    AdminSearchPlaceholder: "Search by name, phone, reference or site",
+    AdminStatus: "Status",
+    AdminReference: "Reference",
+    AdminCreated: "Requested",
+    AdminVisit: "Visit",
+    AdminParty: "Visitors",
+    AdminContact: "Contact",
+    AdminNotes: "Notes",
+    AdminTotal: "Total",
+    AdminSite: "Site",
+    StatusPending: "Awaiting confirmation",
+    StatusConfirmed: "Confirmed",
+    StatusCancelled: "Cancelled",
+    AdminStatusChanged: "Status updated.",
+    AdminLoadFailed: "We could not load the bookings."
   },
   ar: {
     Home: "الصفحة الرئيسية",
@@ -271,12 +344,12 @@ const translate = {
     SaveToFavorites: "أضف للمفضلة",
     RemoveFromFavorites: "احذف من المفضلة",
     FavoritesTitle: "مفضلتك",
-    FavoritesLead: "المواقع التراثية اللي حفظتها في المتصفح ده.",
+    FavoritesLead: "المواقع التراثية اللي حفظتها.",
     FavoritesEmptyTitle: "مفيش مواقع محفوظة لسه",
-    FavoritesEmptyText: "دوس على القلب في أي موقع عشان تحفظه هنا. المحفوظات بتفضل في المتصفح ده بس.",
+    FavoritesEmptyText: "دوس على القلب في أي موقع عشان تحفظه هنا. سجّل الدخول والمحفوظات هتمشي معاك على أي جهاز.",
     FavoritesCount: "{count} في المفضلة",
     FavoritesClear: "احذف الكل",
-    FavoritesNote: "المفضلة محفوظة في المتصفح ده بس. لو مسحت بيانات المتصفح هتتمسح.",
+    FavoritesNote: "لو مسجّل الدخول، مفضلاتك محفوظة في حسابك. ولو مش مسجّل، بتفضل في المتصفح ده بس.",
     GalleryPrev: "الصورة السابقة",
     GalleryNext: "الصورة التالية",
     GalleryPhoto: "اعرض الصورة {n}",
@@ -373,12 +446,12 @@ const translate = {
     PasswordLabel: "كلمة المرور",
     LoginRemember: "تذكرني",
     LoginSubmit: "دخول",
-    LoginNote: "صفحة تجريبية: بياناتك تبقى في هذه الصفحة ولا تُرسل إلى أي مكان.",
+    LoginNote: "بنستخدم بريدك وكلمة المرور عشان تدخل بس، ومش بنشاركهم مع حد.",
     LoginNoAccount: "ليس لديك حساب؟",
     LoginCreateLink: "أنشئ حسابًا",
-    LoginSuccessTitle: "تم تسجيل الدخول (تجريبي)",
-    LoginSuccessLead: "هذه الصفحة ليس لها سيرفر بعد، فلم يُرسل شيء. بياناتك بقيت في هذا المتصفح.",
-    LoginSuccessDemo: "وضع تجريبي: لا يوجد حساب فعلي، فلن يتواصل معك أحد من هذه الصفحة.",
+    LoginSuccessTitle: "تم تسجيل الدخول",
+    LoginSuccessLead: "مفضلاتك وحجوزاتك بقت محفوظة في حسابك، على أي جهاز.",
+    LoginSuccessDemo: "سجّل الخروج لو بتستخدم جهاز مشترك.",
     LoginSignedInAs: "مسجّل الدخول باسم",
     AuthGoHome: "رجوع للموقع",
     AuthSignOut: "تسجيل الخروج",
@@ -392,12 +465,12 @@ const translate = {
     ConfirmPasswordLabel: "تأكيد كلمة المرور",
     SignupAgree: "أوافق على شروط الاستخدام.",
     SignupSubmit: "إنشاء الحساب",
-    SignupNote: "صفحة تجريبية: بياناتك تبقى في هذه الصفحة ولا تُرسل إلى أي مكان.",
+    SignupNote: "بنستخدم بريدك وتليفونك لحسابك وللحجوزات اللي بتعملها بس.",
     SignupHaveAccount: "عندك حساب بالفعل؟",
     SignupLoginLink: "تسجيل الدخول",
-    SignupSuccessTitle: "حسابك جاهز (تجريبي)",
-    SignupSuccessLead: "لم يُرسل شيء إلى أي مكان، فالصفحة ليس لها سيرفر بعد.",
-    SignupSuccessDemo: "وضع تجريبي: لا يوجد حساب فعلي، فلن يتواصل معك أحد من هذه الصفحة.",
+    SignupSuccessTitle: "حسابك جاهز",
+    SignupSuccessLead: "أنت مسجّل الدخول. مفضلاتك وحجوزاتك هتمشي معاك على أي جهاز.",
+    SignupSuccessDemo: "تقدر تعدّل بياناتك بعد كده من صفحة حسابك.",
     SignupGoLogin: "المتابعة لتسجيل الدخول",
     SignupStartOver: "إنشاء حساب آخر",
     ErrPasswordRequired: "من فضلك اكتب كلمة المرور.",
@@ -421,7 +494,80 @@ const translate = {
     ErrSubjectRequired: "من فضلك اكتب الموضوع.",
     ErrSubjectShort: "من فضلك اكتب موضوعًا من ٣ أحرف على الأقل.",
     ErrMessageRequired: "من فضلك اكتب رسالتك.",
-    ErrMessageShort: "من فضلك اكتب تفاصيل أكثر، ١٠ أحرف على الأقل."
+    ErrMessageShort: "من فضلك اكتب تفاصيل أكثر، ١٠ أحرف على الأقل.",
+    /* accounts, bookings and the admin page */
+    MyAccount: "حسابي",
+    AuthOffTitle: "الحسابات لسه مش مفعّلة",
+    AuthOffText: "قاعدة بيانات الموقع لسه مش موصولة، فالتسجيل والدخول مش شغالين دلوقتي. تصفح المواقع والبحث وصفحة التواصل شغالين عادي.",
+    AuthOffBooking: "الحجز لسه مش مفعّل. ابعت لنا رسالة من صفحة التواصل ونرتب الزيارة معاك.",
+    ErrAuthCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    ErrAuthEmailNotConfirmed: "أكّد بريدك الأول: افتح اللينك اللي بعتناه.",
+    ErrAuthExists: "فيه حساب بالبريد ده بالفعل. سجّل الدخول بدل كده.",
+    ErrAuthRate: "محاولات كثيرة في وقت قصير. استنى دقيقة وحاول تاني.",
+    ErrNetwork: "مقدرناش نوصل للسيرفر. اتأكد من الإنترنت وحاول تاني.",
+    ErrGeneric: "حصلت مشكلة. حاول تاني.",
+    ErrNotAllowed: "مش مسموح لك تعمل ده.",
+    ErrNotSignedIn: "سجّل الدخول الأول.",
+    ErrBookingSave: "مقدرناش نحفظ الحجز. حاول تاني.",
+    SigningIn: "بنسجّل الدخول...",
+    CreatingAccount: "بنعمل الحساب...",
+    SavingBooking: "بنحفظ...",
+    SignupConfirmTitle: "شوف بريدك",
+    SignupConfirmLead: "بعتنا لينك تأكيد على بريدك الإلكتروني. افتحه وبعدين سجّل الدخول.",
+    SignupConfirmGoLogin: "روح لتسجيل الدخول",
+    BookingSignInRequired: "سجّل الدخول عشان تكمّل الحجز. الموضوع دقيقة، وحجزك هيتحفظ في حسابك.",
+    BookingSignInLink: "سجّل الدخول أو اعمل حساب",
+    FormTimeLabel: "وقت الزيارة",
+    FormTimeHint: "الوقت اللي تحب توصل فيه.",
+    ErrTimeRequired: "من فضلك اختر الوقت.",
+    FormPartySizeLabel: "عدد الزوار",
+    FormNotesLabel: "ملاحظات (اختياري)",
+    FormNotesHint: "أي حاجة تخصنا نعرفها: مجموعة مدرسية، كرسي متحرك، مرشد.",
+    ErrNotesLong: "من فضلك خلي الملاحظات أقل من ٥٠٠ حرف.",
+    BookingNote: "كل حجز هنا طلب: بنرد عليك بالتليفون أو البريد للتأكيد. ومفيش أي مبلغ بيتحصّل من الصفحة دي.",
+    SuccessTitle: "حجزك محفوظ",
+    SuccessLead: "وصلنا طلبك. خلي رقم الحجز اللي تحت معاك: الزيارة بتتأكد لما نرد عليك بالتليفون أو البريد.",
+    SuccessSaved: "محفوظ في حسابك.",
+    SuccessNotSaved: "محفوظ في الصفحة دي بس: مقدرناش نوصل للسيرفر.",
+    SiteBookingTitle: "احجز زيارة للموقع ده",
+    SiteBookingLead: "قولنا هتيجي إمتى وكام فرد. بنأكد كل حجز بالتليفون أو البريد.",
+    SiteBookingSubmit: "اطلب الزيارة",
+    SiteBookingDoneTitle: "حجزك محفوظ",
+    SiteBookingDoneText: "ده طلب حجز: الزيارة بتتأكد لما نرد عليك بالتليفون أو البريد.",
+    SiteBookingAnother: "احجز زيارة تانية",
+    FavoritesSyncNote: "سجّل الدخول عشان مفضلاتك تفضل معاك على أي جهاز.",
+    FavSaveFailed: "مقدرناش نحفظ المفضلة. اتأكد من الإنترنت وحاول تاني.",
+    AccountSignOut: "تسجيل خروج",
+    AccountHeroTitle: "حسابي",
+    AccountHeroText: "بياناتك وحجوزاتك والمواقع اللي حفظتها.",
+    AccountDetails: "بياناتك",
+    AccountNameLabel: "الاسم",
+    AccountEmailLabel: "البريد الإلكتروني",
+    AccountPhoneLabel: "رقم التليفون",
+    AccountMyBookings: "حجوزاتي",
+    AccountNoBookings: "مفيش حجوزات لحد الآن.",
+    AccountNotSignedIn: "سجّل الدخول عشان تشوف حجوزاتك.",
+    AdminHeroTitle: "الحجوزات",
+    AdminHeroText: "كل الحجوزات اللي اتقدمت على الموقع، الأحدث الأول.",
+    AdminOnly: "الصفحة دي لصاحب الموقع. سجّل الدخول بحساب المالك عشان تشوف الحجوزات.",
+    AdminNotAdmin: "الحساب ده مش حساب صاحب الموقع، فمش بيقدر يشوف كل الحجوزات.",
+    AdminCount: "{count} حجز",
+    AdminEmpty: "مفيش حجوزات لحد الآن.",
+    AdminSearchPlaceholder: "ابحث بالاسم أو التليفون أو رقم الحجز أو الموقع",
+    AdminStatus: "الحالة",
+    AdminReference: "رقم الحجز",
+    AdminCreated: "تاريخ الطلب",
+    AdminVisit: "الزيارة",
+    AdminParty: "الزوار",
+    AdminContact: "التواصل",
+    AdminNotes: "ملاحظات",
+    AdminTotal: "الإجمالي",
+    AdminSite: "الموقع",
+    StatusPending: "في انتظار التأكيد",
+    StatusConfirmed: "مؤكد",
+    StatusCancelled: "ملغي",
+    AdminStatusChanged: "تم تحديث الحالة.",
+    AdminLoadFailed: "مقدرناش نحمّل الحجوزات."
   }
 };
 
@@ -465,6 +611,18 @@ function t(key) {
   }
   return key;
 }
+
+/* the other scripts on the page (auth, booking, the data layer) read the
+   dictionary through this, so a message never comes out in the wrong language */
+window.RahlatI18n = {
+  t: t,
+  lang: function () {
+    return currentLang;
+  },
+  dict: function () {
+    return translate[currentLang] || {};
+  }
+};
 
 function escapeHtml(value) {
   return String(value)
@@ -515,55 +673,117 @@ function applyPlaceholders(scope) {
 /* JS/site.js and JS/favorites.js build photos of their own */
 window.RahlatImages = { apply: applyPlaceholders, placeholderFor: placeholderFor };
 
-/* ---------- favorites, kept in this browser ---------- */
+/* ---------- favorites ----------
+   Signed out, favourites live in this browser. Signed in, they live in the
+   account, so the same list follows the visitor from one device to the next.
+   The browser copy stays as the guest list and as a fast first paint. */
 
 var FAV_KEY = "rahlat:favorites";
+var FAV_CACHE_PREFIX = "rahlat:favorites:";
+var backend = window.RahlatBackend || null;
+var accountUser = null;
+var favList = [];
 
-function readFavorites() {
+function cleanList(list) {
+  if (!Array.isArray(list)) {
+    return [];
+  }
+  return list.filter(function (slug) {
+    return typeof slug === "string" && slug;
+  });
+}
+
+function readList(key) {
+  if (!key) {
+    return [];
+  }
   try {
-    var raw = localStorage.getItem(FAV_KEY);
-    var list = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(list)) {
-      return [];
-    }
-    return list.filter(function (slug) {
-      return typeof slug === "string" && slug;
-    });
+    return cleanList(JSON.parse(localStorage.getItem(key) || "[]"));
   } catch (error) {
     return [];
   }
 }
 
-function writeFavorites(list) {
+function writeList(key, list) {
+  if (!key) {
+    return false;
+  }
   try {
-    localStorage.setItem(FAV_KEY, JSON.stringify(list));
+    localStorage.setItem(key, JSON.stringify(list));
     return true;
   } catch (error) {
     return false;
   }
 }
 
+function cacheKey() {
+  return accountUser ? FAV_CACHE_PREFIX + accountUser.id : "";
+}
+
+function rememberFavorites() {
+  writeList(accountUser ? cacheKey() : FAV_KEY, favList);
+}
+
+function paintFavorites(slug) {
+  document.dispatchEvent(new CustomEvent("rahlat:favorites", {
+    detail: { slug: slug || "", list: favList.slice() }
+  }));
+}
+
 function isFavorite(slug) {
-  return readFavorites().indexOf(slug) !== -1;
+  return favList.indexOf(slug) !== -1;
 }
 
 /* saving a site is one click both ways: on saves it, off removes it */
 function setFavorite(slug, on) {
-  var list = readFavorites();
+  var list = favList.slice();
   var at = list.indexOf(slug);
+  var changed = false;
+
   if (on && at === -1) {
     list.push(slug);
+    changed = true;
   } else if (!on && at !== -1) {
     list.splice(at, 1);
+    changed = true;
   }
-  writeFavorites(list);
-  document.dispatchEvent(new CustomEvent("rahlat:favorites", { detail: { slug: slug, list: list } }));
-  return list;
+
+  favList = list;
+  rememberFavorites();
+  paintFavorites(slug);
+
+  if (!changed || !accountUser || !backend) {
+    return favList;
+  }
+
+  /* the account copy is written in the background; if it cannot be reached
+     the heart goes back to what is really saved and the visitor is told */
+  var call = on ? backend.favourites.add(slug) : backend.favourites.remove(slug);
+  call.then(function (res) {
+    if (!res || res.ok) {
+      return;
+    }
+    var back = favList.slice();
+    var at2 = back.indexOf(slug);
+    if (on && at2 !== -1) {
+      back.splice(at2, 1);
+    } else if (!on && at2 === -1) {
+      back.push(slug);
+    }
+    favList = back;
+    rememberFavorites();
+    paintFavorites(slug);
+    toast(t("FavSaveFailed"));
+  });
+
+  return favList;
 }
 
 /* site.html and favorites.html read the same store through this */
 window.RahlatFavorites = {
-  list: readFavorites,
+  list: function () {
+    return favList.slice();
+  },
   has: isFavorite,
   set: setFavorite,
   toggle: function (slug) {
@@ -577,7 +797,7 @@ function favLabel(slug) {
 
 /* the small number next to the Favorites link in the bar */
 function updateFavCount() {
-  var count = readFavorites().length;
+  var count = favList.length;
   document.querySelectorAll("[data-fav-count]").forEach(function (badge) {
     badge.textContent = String(count);
     badge.hidden = count === 0;
@@ -586,6 +806,111 @@ function updateFavCount() {
     link.setAttribute("aria-label", t("Favorites") + " (" + count + ")");
   });
 }
+
+/* ---------- the account: the bar button, the account's favourites and the
+   small message strip ---------- */
+
+/* a short message at the bottom of the page, for the things the visitor needs
+   to know right away: a save that failed, a status that changed */
+function toast(message) {
+  if (!message) {
+    return;
+  }
+  var host = document.getElementById("rahlatToast");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "rahlatToast";
+    host.className = "toast-host";
+    host.setAttribute("role", "status");
+    host.setAttribute("aria-live", "polite");
+    document.body.appendChild(host);
+  }
+  var item = document.createElement("p");
+  item.className = "toast-item";
+  item.textContent = message;
+  host.appendChild(item);
+  window.setTimeout(function () {
+    item.classList.add("toast-item--out");
+    window.setTimeout(function () {
+      item.remove();
+    }, 400);
+  }, 5000);
+}
+
+window.RahlatToast = toast;
+
+/* signed in, the bar button opens the account page instead of the sign-in
+   page; the label is painted here because it changes with the session */
+function paintAccountNav() {
+  document.querySelectorAll("[data-nav-account]").forEach(function (link) {
+    if (accountUser) {
+      link.setAttribute("href", "account.html");
+      link.removeAttribute("data-translate");
+      link.textContent = t("MyAccount");
+      link.classList.add("is-account");
+    } else {
+      link.setAttribute("href", "login.html");
+      link.setAttribute("data-translate", "Login");
+      link.textContent = t("Login");
+      link.classList.remove("is-account");
+    }
+  });
+}
+
+/* the favourites of the account: the guest hearts are moved into the account
+   the first time it signs in here, then the account list is the truth */
+function pullAccountFavorites() {
+  var guest = readList(FAV_KEY);
+  var chain = Promise.resolve();
+
+  if (guest.length) {
+    chain = chain.then(function () {
+      return backend.favourites.addMany(guest);
+    }).then(function (res) {
+      if (res && res.ok) {
+        writeList(FAV_KEY, []);
+      }
+    });
+  }
+
+  return chain.then(function () {
+    return backend.favourites.list();
+  }).then(function (res) {
+    if (!res || !res.ok) {
+      return;
+    }
+    favList = cleanList(res.data);
+    rememberFavorites();
+    paintFavorites();
+  });
+}
+
+function onAccount(snapshot) {
+  var user = snapshot && snapshot.user ? snapshot.user : null;
+  var before = accountUser ? accountUser.id : "";
+  var now = user ? user.id : "";
+  accountUser = user;
+
+  if (before !== now) {
+    favList = readList(now ? cacheKey() : FAV_KEY);
+    paintFavorites();
+    if (now) {
+      pullAccountFavorites();
+    }
+  }
+
+  paintAccountNav();
+}
+
+favList = readList(FAV_KEY);
+paintFavorites();
+paintAccountNav();
+
+if (backend) {
+  backend.onChange(onAccount);
+}
+
+document.addEventListener("rahlat:lang", paintAccountNav);
 
 /* ---------- heritage site cards, built from JS/sites.js ---------- */
 

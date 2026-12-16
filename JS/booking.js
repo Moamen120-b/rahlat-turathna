@@ -1,15 +1,25 @@
 /* Booking page logic: language and theme restore, ticket prices from JS/sites.js,
    party size, the live total, validation and the confirmation screen.
-   No network calls: everything stays in this page. */
+   A confirmed booking is written to the account's bookings table through
+   JS/backend.js. With the backend not configured yet, the form says so and
+   sends nothing. */
 
 (function () {
   "use strict";
 
   var LANG_KEY = "lang";
   var THEME_KEY = "theme";
-  var BOOKINGS_KEY = "rahlat:bookings";
   var MIN_PEOPLE = 1;
   var MAX_PEOPLE = 10;
+  var MAX_NOTES = 500;
+
+  var backend = window.RahlatBackend || null;
+  var signedIn = false;
+  var busy = false;
+
+  function configured() {
+    return Boolean(backend && backend.configured);
+  }
 
   function readStore(key) {
     try {
@@ -71,13 +81,22 @@
   var succEmail = document.getElementById("succEmail");
   var successSaved = document.getElementById("successSaved");
   var bookAgain = document.getElementById("bookAgain");
+  var timeField = document.getElementById("time");
+  var notesField = document.getElementById("notes");
+  var sumTime = document.getElementById("sumTime");
+  var succTime = document.getElementById("succTime");
+  var notice = document.getElementById("bookingNotice");
+  var message = document.getElementById("bookingFormError");
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
 
   var fields = {
     site: siteField,
     date: dateField,
+    time: timeField,
     name: nameField,
     phone: phoneField,
-    email: emailField
+    email: emailField,
+    notes: notesField
   };
 
   /* the chosen site, its price table, the chosen ticket category and how many
@@ -393,6 +412,14 @@
       errors.push(["date", "ErrDatePast"]);
     }
 
+    if (!timeField.value) {
+      errors.push(["time", "ErrTimeRequired"]);
+    }
+
+    if (notesField.value.trim().length > MAX_NOTES) {
+      errors.push(["notes", "ErrNotesLong"]);
+    }
+
     if (selected && (people < MIN_PEOPLE || people > MAX_PEOPLE)) {
       errors.push(["tickets", "ErrPartyRange"]);
     }
@@ -495,6 +522,9 @@
   function renderSummary() {
     sumSite.textContent = chosenSiteName();
     sumDate.textContent = formatDate(dateField.value);
+    if (sumTime) {
+      sumTime.textContent = timeField.value || "—";
+    }
     sumVisitors.textContent = visitorsText();
     sumPrices.textContent = pricesText();
     var total = grandTotal();
@@ -527,25 +557,32 @@
     return "RT-" + stamp + "-" + code;
   }
 
-  /* the page has no server, so the booking is kept in this browser only */
-  function saveBooking(record) {
-    try {
-      var stored = localStorage.getItem(BOOKINGS_KEY);
-      var all = stored ? JSON.parse(stored) : [];
-      if (!Array.isArray(all)) {
-        all = [];
-      }
-      all.push(record);
-      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(all));
-      return true;
-    } catch (error) {
-      return false;
-    }
+  /* the booking itself is written to the account's bookings table */
+  function saveBooking(reference) {
+    return backend.bookings.create({
+      reference: reference,
+      site_slug: selected ? selected.slug : "",
+      site_name: chosenSiteName(),
+      visit_date: dateField.value,
+      visit_time: timeField.value || null,
+      party_size: partySize(),
+      full_name: nameField.value.trim(),
+      phone: phoneField.value.trim(),
+      email: emailField.value.trim(),
+      notes: notesField.value.trim() || null,
+      ticket_category: priceTable(selected) ? category : null,
+      ticket_counts: priceTable(selected) ? counts : null,
+      total_amount: grandTotal(),
+      currency: priceTable(selected) ? priceTable(selected).currency.en : null
+    });
   }
 
   function fillSuccess(reference) {
     succSite.textContent = chosenSiteName();
     succDate.textContent = formatDate(dateField.value);
+    if (succTime) {
+      succTime.textContent = timeField.value || "—";
+    }
     succVisitors.textContent = visitorsText();
     var total = grandTotal();
     succTotal.textContent = total === null ? t("PriceNotListed") : money(total);
@@ -557,25 +594,11 @@
 
   var currentReference = "";
 
-  function showSuccess() {
-    currentReference = makeReference(dateField.value);
-    var saved = saveBooking({
-      reference: currentReference,
-      site: selected ? selected.slug : "",
-      siteName: chosenSiteName(),
-      date: dateField.value,
-      category: category,
-      counts: counts,
-      total: grandTotal(),
-      currency: priceTable(selected) ? priceTable(selected).currency.en : null,
-      name: nameField.value.trim(),
-      phone: phoneField.value.trim(),
-      email: emailField.value.trim(),
-      createdAt: new Date().toISOString()
-    });
+  function showSuccess(reference) {
+    currentReference = reference;
     fillSuccess(currentReference);
     if (successSaved) {
-      successSaved.textContent = saved ? t("SuccessSaved") : t("SuccessNotSaved");
+      successSaved.textContent = t("SuccessSaved");
     }
     formCard.classList.add("d-none");
     summaryCard.classList.add("d-none");
@@ -585,11 +608,76 @@
     successCard.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  /* the strip above the form: the backend is off, or the visitor has to sign
+     in before a booking can belong to an account */
+  function paintNotice() {
+    if (!notice) {
+      return;
+    }
+    notice.textContent = "";
+
+    if (!configured()) {
+      notice.hidden = false;
+      notice.textContent = t("AuthOffBooking");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+      return;
+    }
+
+    if (!signedIn) {
+      notice.hidden = false;
+      notice.appendChild(document.createTextNode(t("BookingSignInRequired") + " "));
+      var link = document.createElement("a");
+      link.href = "login.html?next=" + encodeURIComponent(nextPage());
+      link.setAttribute("data-translate", "BookingSignInLink");
+      link.textContent = t("BookingSignInLink");
+      notice.appendChild(link);
+      return;
+    }
+
+    notice.hidden = true;
+  }
+
+  /* where to come back to after signing in */
+  function nextPage() {
+    var slug = siteField && siteField.value ? siteField.value : "";
+    return slug ? "booking.html?site=" + encodeURIComponent(slug) : "booking.html";
+  }
+
+  function formMessage(text) {
+    if (!message) {
+      return;
+    }
+    message.textContent = text || "";
+    message.hidden = !text;
+  }
+
+  function setBusy(on) {
+    busy = Boolean(on);
+    if (!submitBtn) {
+      return;
+    }
+    submitBtn.disabled = Boolean(on);
+    var label = submitBtn.querySelector("span");
+    if (!label) {
+      return;
+    }
+    if (on) {
+      label.textContent = t("SavingBooking");
+      label.setAttribute("data-busy-key", "SavingBooking");
+    } else {
+      label.removeAttribute("data-busy-key");
+      label.textContent = t(label.getAttribute("data-translate") || "FormSubmit");
+    }
+  }
+
   function resetForm() {
     form.reset();
     currentReference = "";
     selectSite(siteField.value);
     clearErrors();
+    formMessage("");
     successCard.classList.add("d-none");
     formCard.classList.remove("d-none");
     summaryCard.classList.remove("d-none");
@@ -620,7 +708,12 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (busy) {
+      return;
+    }
     clearErrors();
+    formMessage("");
+
     var errors = validate();
     if (errors.length) {
       errors.forEach(function (pair) {
@@ -633,7 +726,25 @@
       }
       return;
     }
-    showSuccess();
+
+    if (!configured() || !signedIn) {
+      paintNotice();
+      if (notice) {
+        notice.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
+    var reference = makeReference(dateField.value);
+    setBusy(true);
+    saveBooking(reference).then(function (res) {
+      setBusy(false);
+      if (!res || !res.ok) {
+        formMessage(t((res && res.error) || "ErrBookingSave"));
+        return;
+      }
+      showSuccess(res.data && res.data.reference ? res.data.reference : reference);
+    });
   });
 
   if (bookAgain) {
@@ -649,8 +760,12 @@
     document.querySelectorAll("[data-translate-aria]").forEach(function (node) {
       node.setAttribute("aria-label", t(node.getAttribute("data-translate-aria")));
     });
+    document.querySelectorAll("[data-busy-key]").forEach(function (node) {
+      node.textContent = t(node.getAttribute("data-busy-key"));
+    });
     renderFarePanel();
     renderSummary();
+    paintNotice();
     if (!successCard.classList.contains("d-none")) {
       fillSuccess(currentReference);
     }
@@ -691,4 +806,17 @@
 
   dateField.min = todayISO();
   refreshTexts();
+
+  /* who is signed in decides whether a booking can be saved at all */
+  if (backend) {
+    backend.onChange(function (state) {
+      var was = signedIn;
+      signedIn = Boolean(state.signedIn);
+      if (signedIn && !was && nameField && !nameField.value) {
+        nameField.value = backend.displayName();
+      }
+      paintNotice();
+    });
+  }
+  paintNotice();
 })();
