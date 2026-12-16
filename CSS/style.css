@@ -4066,6 +4066,16 @@ body.lightbox-open .to-top {
   margin-top: 0.5rem;
 }
 
+.site-booking__done .booking-reference {
+  display: inline-flex;
+  margin-bottom: 1rem;
+}
+
+.site-booking__done > button {
+  display: block;
+  margin-top: 0.25rem;
+}
+
 .site-booking__done h3 {
   font-size: 1.2rem;
   color: var(--Navy-color);
