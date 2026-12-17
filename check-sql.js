@@ -1,3 +1,3 @@
 const m = window.monaco.editor.getModels()[0];
-m.setValue("select id, public, file_size_limit from storage.buckets where id = 'photos';\nselect policyname from pg_policies where policyname like 'photos%' or policyname like 'site_photos%' order by policyname;\nselect count(*) as rows_now from public.site_photos;\n");
+m.setValue("select coalesce(string_agg(name, ', ' order by name), '(none)') as files from storage.objects where bucket_id = 'photos';\n");
 return m.getValue().length;

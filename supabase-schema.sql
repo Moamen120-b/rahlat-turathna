@@ -840,6 +840,11 @@ on conflict (id) do update
       file_size_limit = 5242880,
       allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp'];
 
+-- a photo is served from its public address without a policy, but the upload,
+-- the replace and the delete each check the object first, and that check is a
+-- read: without this policy an upload fails with a row-level security error.
+-- The price is that anyone can list the names in the bucket, and the names hold
+-- nothing but the site's own slug and a timestamp.
 drop policy if exists "photos read by anyone" on storage.objects;
 create policy "photos read by anyone" on storage.objects
   for select to anon, authenticated
