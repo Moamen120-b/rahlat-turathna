@@ -134,13 +134,34 @@ For the emailed link to land on the live site, two values in the dashboard must 
 
 If the link opens a `localhost` page instead, the Site URL is still on its default.
 
-### How many reset emails the site can send
+### How many account emails the site can send
 
-On the free plan Supabase sends the account emails with its own mail service, and
-**Authentication -> Rate Limits -> emails per hour** is fixed at 2. So a sign-up
-confirmation and a password reset share two messages an hour for the whole project.
-Past that, the site tells the visitor to try again in an hour.
+The account emails no longer go through Supabase's own mail service, so the
+2-an-hour cap is gone. They are sent from the owner's Gmail account, with the sender
+name on the message.
 
-To lift the limit, add your own SMTP server under **Authentication -> Emails -> SMTP
-Settings** (any mailbox or a service such as Resend, Brevo or Mailgun works), then
-raise **emails per hour** in Rate Limits. Nothing in the site's code changes.
+- **Authentication -> Emails -> SMTP Settings** is switched on:
+  - Sender email address `momenshapan120@gmail.com`
+  - Sender name `Rahlat Turathna`
+  - Host `smtp.gmail.com`, port `465`
+  - Username `momenshapan120@gmail.com`
+  - Password: a Google **App Password**, not the Gmail password
+- **Authentication -> Rate Limits -> emails per hour** is `30`.
+
+The app password is made at <https://myaccount.google.com/apppasswords>. That page
+only works when 2-Step Verification is turned on for the Google account, so turn it
+on first if the page says app passwords are not available. Give it a name you
+recognise, such as "Supabase Rahlat Turathna", and paste the 16-character password
+into the SMTP settings. Three things worth knowing:
+
+- Changing the Google account password cancels every app password, and the account
+  emails stop until a new one is pasted in. Check that first if sign-ups and resets
+  go quiet.
+- An app password also lets mail apps read the mailbox, not only send from it. Cancel
+  it on the same page when it is no longer wanted.
+- Gmail has its own daily sending limit, which is why the limit here is 30 an hour
+  and not higher.
+
+If you later get a domain of your own, a sending service such as Resend, Brevo or
+Mailgun can send as `no-reply@` that domain and the limit can go higher. Nothing in
+the site's code changes either way.
