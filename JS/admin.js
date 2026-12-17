@@ -1291,6 +1291,14 @@
     };
   }
 
+  /* the address of a file in the photos bucket, or "" for a link, one of the
+     built-in pictures, or anything else: only a file of ours is ours to delete */
+  function bucketPath(photoValue) {
+    var marker = "/storage/v1/object/public/photos/";
+    var at = String(photoValue || "").indexOf(marker);
+    return at === -1 ? "" : String(photoValue).slice(at + marker.length);
+  }
+
   function reloadTours() {
     return Promise.all([backend.tours.listAll(), backend.tours.listAllSessions()]).then(function (results) {
       state.tours = results[0] && results[0].ok ? results[0].data || [] : state.tours;
@@ -1388,11 +1396,21 @@
         return;
       }
       tourBusy = true;
+      var before = record.id
+        ? state.tours.filter(function (row) {
+            return row.id === record.id;
+          })[0]
+        : null;
       backend.tours.save(record).then(function (res) {
         tourBusy = false;
         if (!res || !res.ok) {
           window.RahlatToast(t("AdminTourSaveFailed") + " " + t((res && res.error) || "ErrGeneric"));
           return;
+        }
+        /* a photo of his own that this one replaces is deleted with it */
+        var oldPath = before ? bucketPath(before.photo_url) : "";
+        if (oldPath && oldPath !== bucketPath(record.photo_url)) {
+          backend.photos.delete(oldPath);
         }
         window.RahlatToast(t("AdminTourSaved"));
         reloadTours().then(function () {
@@ -1428,11 +1446,18 @@
         return;
       }
       remove.disabled = true;
+      var gone = state.tours.filter(function (row) {
+        return row.id === tourId;
+      })[0];
       backend.tours.remove(tourId).then(function (res) {
         remove.disabled = false;
         if (!res || !res.ok) {
           window.RahlatToast(t((res && res.error) || "ErrGeneric"));
           return;
+        }
+        var photoPath = gone ? bucketPath(gone.photo_url) : "";
+        if (photoPath) {
+          backend.photos.delete(photoPath);
         }
         if (editingId === tourId) {
           closeEditor();
