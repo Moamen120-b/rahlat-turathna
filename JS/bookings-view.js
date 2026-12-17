@@ -162,11 +162,13 @@
       return "<tr data-booking-row=\"" + escapeHtml(row.id) + "\" data-search=\"" +
         escapeHtml([
           row.reference, row.full_name, row.phone, row.email, row.site_name, row.site_slug,
-          row.notes, row.status
+          row.tour_title, row.notes, row.status
         ].join(" ").toLowerCase()) + "\">" +
         '<td class="bidi-ltr bookings-ref">' + escapeHtml(row.reference || "—") + "</td>" +
         "<td>" + visit + "</td>" +
-        "<td>" + escapeHtml(row.site_name || row.site_slug || "—") + "</td>" +
+        "<td>" + (row.kind === "tour"
+          ? '<span class="kind-pill">' + escapeHtml(t("AdminKindTour")) + "</span>"
+          : "") + escapeHtml(row.tour_title || row.site_name || row.site_slug || "—") + "</td>" +
         '<td class="bookings-num">' + escapeHtml(row.party_size || "") + "</td>" +
         "<td>" + contact + "</td>" +
         (admin ? "<td>" + escapeHtml(formatStamp(row.created_at)) + "</td>" : "") +

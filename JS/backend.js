@@ -243,6 +243,20 @@
       code === "email_address_invalid") {
       return "ErrEmailInvalid";
     }
+    /* the tour booking function speaks plainly, so its own words are enough
+       to tell a visitor what happened */
+    if (text.indexOf("not enough seats") !== -1) {
+      return "ErrTourFull";
+    }
+    if (text.indexOf("session closed") !== -1 || text.indexOf("session started") !== -1) {
+      return "ErrSessionClosed";
+    }
+    if (text.indexOf("session not found") !== -1) {
+      return "ErrSessionGone";
+    }
+    if (text.indexOf("not signed in") !== -1) {
+      return "ErrNotSignedIn";
+    }
     if (text.indexOf("row-level security") !== -1 || code === "42501") {
       return "ErrNotAllowed";
     }
@@ -676,6 +690,262 @@
     });
   }
 
+  /* ---------- tours ---------- */
+
+  /* the tours on offer, newest first. A draft or an archived tour is not in
+     this list: the database hands the owner every tour and the public only
+     the published ones. */
+  function listTours() {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c
+        .from("tours")
+        .select("*")
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .limit(200)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data || [] };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function getTour(slug) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c
+        .from("tours")
+        .select("*")
+        .eq("slug", slug)
+        .maybeSingle()
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          if (!res.data) {
+            return { ok: false, error: "ErrTourGone" };
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* the sessions a visitor may book: still open, still in the future. The
+     database applies the same rule, so this only narrows the read. */
+  function listSessions(tourId) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c
+        .from("tour_sessions")
+        .select("id, tour_id, starts_at, seats_total, seats_taken, status, meeting_point_en, meeting_point_ar, note")
+        .eq("tour_id", tourId)
+        .eq("status", "open")
+        .gt("starts_at", new Date().toISOString())
+        .order("starts_at", { ascending: true })
+        .limit(60)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data || [] };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* every session that can still be booked, across all tours: the tours page
+     needs one date and one seat count per card, and this is one read for all
+     of them */
+  function listUpcomingSessions() {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c
+        .from("tour_sessions")
+        .select("id, tour_id, starts_at, seats_total, seats_taken, status")
+        .eq("status", "open")
+        .gt("starts_at", new Date().toISOString())
+        .order("starts_at", { ascending: true })
+        .limit(500)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data || [] };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* every tour the owner has, drafts included */
+  function listAllTours() {
+    return adminSelect("tours", "*", "created_at", false, 200);
+  }
+
+  function listAllSessions() {
+    return adminSelect("tour_sessions", "*", "starts_at", true, 1000);
+  }
+
+  function tourRow(record) {
+    return {
+      slug: record.slug,
+      title_en: record.title_en,
+      title_ar: record.title_ar || null,
+      summary_en: record.summary_en || null,
+      summary_ar: record.summary_ar || null,
+      description_en: record.description_en || null,
+      description_ar: record.description_ar || null,
+      site_slugs: record.site_slugs || [],
+      duration_minutes: record.duration_minutes === null || record.duration_minutes === undefined ||
+        record.duration_minutes === "" ? null : Number(record.duration_minutes),
+      price_per_person: record.price_per_person === "" || record.price_per_person === null ||
+        record.price_per_person === undefined ? 0 : Number(record.price_per_person),
+      currency: record.currency || "EGP",
+      meeting_point_en: record.meeting_point_en || null,
+      meeting_point_ar: record.meeting_point_ar || null,
+      included_en: record.included_en || null,
+      included_ar: record.included_ar || null,
+      photo_url: record.photo_url || null,
+      status: record.status || "published"
+    };
+  }
+
+  function saveTour(record) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      var row = tourRow(record);
+      var query = record.id
+        ? c.from("tours").update(row).eq("id", record.id)
+        : c.from("tours").insert(row);
+      return query
+        .select("*")
+        .single()
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function deleteTour(id) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("tours")
+        .delete()
+        .eq("id", id)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function saveSession(record) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      var row = {
+        tour_id: record.tour_id,
+        starts_at: record.starts_at,
+        seats_total: Number(record.seats_total),
+        status: record.status || "open",
+        meeting_point_en: record.meeting_point_en || null,
+        meeting_point_ar: record.meeting_point_ar || null,
+        note: record.note || null
+      };
+      var query = record.id
+        ? c.from("tour_sessions").update(row).eq("id", record.id)
+        : c.from("tour_sessions").insert(row);
+      return query
+        .select("*")
+        .single()
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function deleteSession(id) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("tour_sessions")
+        .delete()
+        .eq("id", id)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* the one write a visitor makes: the database takes the seats and writes the
+     booking together, so two people cannot book the same last seat */
+  function bookSession(payload) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      if (!userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .rpc("book_tour_session", {
+          p_session_id: payload.session_id,
+          p_party_size: payload.party_size,
+          p_full_name: payload.full_name,
+          p_phone: payload.phone,
+          p_email: payload.email || (state.user ? state.user.email : null),
+          p_notes: payload.notes || null,
+          p_reference: payload.reference || null
+        })
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          var row = Array.isArray(res.data) ? res.data[0] : res.data;
+          if (!row) {
+            return { ok: false, error: "ErrBookingSave" };
+          }
+          return { ok: true, data: row };
+        })
+        .catch(networkFail);
+    });
+  }
+
   /* ---------- the public surface ---------- */
 
   var api = {
@@ -749,6 +1019,20 @@
       send: sendMessage,
       list: listMessages,
       setHandled: setMessageHandled
+    },
+
+    tours: {
+      list: listTours,
+      get: getTour,
+      sessions: listSessions,
+      upcomingSessions: listUpcomingSessions,
+      book: bookSession,
+      listAll: listAllTours,
+      save: saveTour,
+      remove: deleteTour,
+      listAllSessions: listAllSessions,
+      saveSession: saveSession,
+      removeSession: deleteSession
     },
 
     admin: {

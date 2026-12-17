@@ -22,6 +22,8 @@
     profiles: [],
     favourites: [],
     messages: [],
+    tours: [],
+    sessions: [],
     loading: false
   };
 
@@ -406,6 +408,8 @@
       renderFavourites();
     } else if (state.tab === "messages") {
       renderMessages();
+    } else if (state.tab === "tours") {
+      renderTours();
     }
     renderOverview();
   }
@@ -425,13 +429,17 @@
       backend.bookings.listAll(),
       backend.admin.listProfiles(),
       backend.admin.listFavorites(),
-      backend.messages.list()
+      backend.messages.list(),
+      backend.tours.listAll(),
+      backend.tours.listAllSessions()
     ]).then(function (results) {
       state.loading = false;
       var bookings = results[0];
       var profiles = results[1];
       var favourites = results[2];
       var messages = results[3];
+      var tours = results[4];
+      var sessions = results[5];
 
       if (!bookings || !bookings.ok) {
         say(t("AdminLoadFailed"), false);
@@ -443,6 +451,8 @@
       state.profiles = profiles && profiles.ok ? profiles.data || [] : [];
       state.favourites = favourites && favourites.ok ? favourites.data || [] : [];
       state.messages = messages && messages.ok ? messages.data || [] : [];
+      state.tours = tours && tours.ok ? tours.data || [] : [];
+      state.sessions = sessions && sessions.ok ? sessions.data || [] : [];
 
       fillSiteFilter();
       app.hidden = false;
@@ -555,8 +565,548 @@
   document.addEventListener("rahlat:lang", function () {
     if (!app.hidden) {
       render();
+      fillTourSites();
+      renderTourSessions();
+      if (tourEls.editor && !tourEls.editor.hidden) {
+        tourEls.editorTitle.textContent = t(editingId ? "AdminTourEdit" : "AdminTourNew");
+      }
     }
   });
+
+  /* ---------- tours ---------- */
+
+  /* The owner's tours and their dates. Everything here writes through the
+     rules in supabase-schema.sql, which hand the write to an address on the
+     allowlist; the page only decides what the form looks like. */
+
+  var tourEls = {
+    count: document.getElementById("adminTourCount"),
+    list: document.getElementById("adminTours"),
+    editor: document.getElementById("tourEditor"),
+    editorTitle: document.getElementById("tourEditorTitle"),
+    form: document.getElementById("tourEditorForm"),
+    sessionsBlock: document.getElementById("tourSessionsBlock"),
+    sessions: document.getElementById("tourSessionList"),
+    openFirst: document.getElementById("tourOpenFirst"),
+    newBtn: document.getElementById("adminTourNew"),
+    cancel: document.getElementById("tourCancel"),
+    siteSelect: document.getElementById("tSites"),
+    photoList: document.getElementById("tourPhotoList"),
+    sDate: document.getElementById("sDate"),
+    sTime: document.getElementById("sTime"),
+    sSeats: document.getElementById("sSeats"),
+    sAdd: document.getElementById("sAdd")
+  };
+
+  var tourForm = {
+    id: document.getElementById("tId"),
+    titleEn: document.getElementById("tTitleEn"),
+    titleAr: document.getElementById("tTitleAr"),
+    slug: document.getElementById("tSlug"),
+    status: document.getElementById("tStatus"),
+    summaryEn: document.getElementById("tSummaryEn"),
+    summaryAr: document.getElementById("tSummaryAr"),
+    descEn: document.getElementById("tDescEn"),
+    descAr: document.getElementById("tDescAr"),
+    duration: document.getElementById("tDuration"),
+    price: document.getElementById("tPrice"),
+    currency: document.getElementById("tCurrency"),
+    meetEn: document.getElementById("tMeetEn"),
+    meetAr: document.getElementById("tMeetAr"),
+    inclEn: document.getElementById("tInclEn"),
+    inclAr: document.getElementById("tInclAr"),
+    photo: document.getElementById("tPhoto")
+  };
+
+  var editingId = null;
+  var tourBusy = false;
+
+  function tourTitle(row) {
+    if (!row) {
+      return "";
+    }
+    var ar = lang() === "ar" ? row.title_ar : "";
+    return String(ar || row.title_en || row.slug || "");
+  }
+
+  function pickText(row, field) {
+    if (!row) {
+      return "";
+    }
+    var ar = lang() === "ar" ? row[field + "_ar"] : "";
+    return String(ar || row[field + "_en"] || "");
+  }
+
+  function stamp(iso, withTime) {
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) {
+      return String(iso || "");
+    }
+    try {
+      var options = { weekday: "short", day: "numeric", month: "short", year: "numeric" };
+      if (withTime) {
+        options.hour = "2-digit";
+        options.minute = "2-digit";
+      }
+      return date.toLocaleString(locale(), options);
+    } catch (error) {
+      return String(iso);
+    }
+  }
+
+  function money(amount, code) {
+    var number;
+    try {
+      number = Number(amount).toLocaleString(locale(), { maximumFractionDigits: 2 });
+    } catch (error) {
+      number = String(amount);
+    }
+    return code ? number + " " + code : number;
+  }
+
+  function todayISO() {
+    var now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" +
+      String(now.getDate()).padStart(2, "0");
+  }
+
+  function statusKeyOf(status) {
+    if (status === "draft") {
+      return "AdminTourStatusDraft";
+    }
+    if (status === "archived") {
+      return "AdminTourStatusArchived";
+    }
+    return "AdminTourStatusPublished";
+  }
+
+  function sessionsOf(tourId) {
+    return state.sessions
+      .filter(function (row) {
+        return row.tour_id === tourId;
+      })
+      .sort(function (a, b) {
+        return String(a.starts_at).localeCompare(String(b.starts_at));
+      });
+  }
+
+  function upcomingCount(tourId) {
+    var now = Date.now();
+    return sessionsOf(tourId).filter(function (row) {
+      return row.status === "open" && new Date(row.starts_at).getTime() > now;
+    }).length;
+  }
+
+  function bookingsOf(sessionId) {
+    return state.bookings.filter(function (row) {
+      return row.tour_session_id === sessionId;
+    });
+  }
+
+  function renderTours() {
+    if (!tourEls.list) {
+      return;
+    }
+
+    if (tourEls.count) {
+      tourEls.count.textContent = t("AdminTabTours") + ": " + state.tours.length;
+    }
+
+    if (!state.tours.length) {
+      tourEls.list.innerHTML = '<p class="bookings-empty">' + escapeHtml(t("AdminTourNone")) + "</p>";
+      return;
+    }
+
+    tourEls.list.innerHTML = state.tours.map(function (row) {
+      var open = upcomingCount(row.id);
+      var meta = '<span class="status-pill status-pill--' +
+        (row.status === "published" ? "confirmed" : "pending") + '">' +
+        escapeHtml(t(statusKeyOf(row.status))) + "</span>" +
+        "<span>" + escapeHtml(money(row.price_per_person, row.currency)) + "</span>" +
+        "<span>" + escapeHtml(open ? t("AdminTourUpcoming").replace("{count}", String(open)) : t("AdminTourNoUpcoming")) +
+        "</span>" +
+        (row.duration_minutes ? "<span>" + escapeHtml(t("TourDurationShort").replace("{count}", String(row.duration_minutes))) + "</span>" : "");
+
+      var thumb = row.photo_url
+        ? '<img src="' + escapeHtml(row.photo_url) + '" alt="" loading="lazy">'
+        : '<i class="fa-solid fa-route" aria-hidden="true"></i>';
+
+      return '<article class="admin-tour-row" data-tour-id="' + escapeHtml(row.id) + '">' +
+        '<span class="admin-tour-row__thumb">' + thumb + "</span>" +
+        '<div class="admin-tour-row__main">' +
+          '<h3 class="admin-tour-row__title">' + escapeHtml(tourTitle(row)) + "</h3>" +
+          '<div class="admin-tour-row__meta">' + meta + "</div>" +
+        "</div>" +
+        '<div class="admin-tour-row__actions">' +
+          '<button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" data-tour-edit="' +
+            escapeHtml(row.id) + '">' + escapeHtml(t("AdminTourEdit")) + "</button>" +
+          '<button type="button" class="btn btn-outline-danger rounded-pill btn-sm" data-tour-delete="' +
+            escapeHtml(row.id) + '">' + escapeHtml(t("AdminTourDelete")) + "</button>" +
+        "</div>" +
+      "</article>";
+    }).join("");
+  }
+
+  function fillTourSites() {
+    if (!tourEls.siteSelect) {
+      return;
+    }
+    var chosen = Array.prototype.map.call(tourEls.siteSelect.selectedOptions || [], function (option) {
+      return option.value;
+    });
+    var sites = Array.isArray(window.SITES) ? window.SITES : [];
+    tourEls.siteSelect.innerHTML = sites.map(function (site) {
+      var name = site.name[lang()] || site.name.en;
+      return '<option value="' + escapeHtml(site.slug) + '"' +
+        (chosen.indexOf(site.slug) !== -1 ? " selected" : "") + ">" + escapeHtml(name) + "</option>";
+    }).join("");
+  }
+
+  function fillPhotoList() {
+    if (!tourEls.photoList) {
+      return;
+    }
+    var sites = Array.isArray(window.SITES) ? window.SITES : [];
+    var seen = {};
+    var options = [];
+    sites.forEach(function (site) {
+      var paths = [site.image];
+      (site.photos || []).forEach(function (photo) {
+        paths.push(photo.src);
+      });
+      paths.forEach(function (src) {
+        if (!src || seen[src]) {
+          return;
+        }
+        seen[src] = true;
+        options.push('<option value="' + escapeHtml(src) + '"></option>');
+      });
+    });
+    tourEls.photoList.innerHTML = options.join("");
+  }
+
+  function openEditor(tour) {
+    if (!tourEls.editor) {
+      return;
+    }
+    editingId = tour ? tour.id : null;
+    fillTourSites();
+    fillPhotoList();
+
+    tourForm.id.value = tour ? tour.id : "";
+    tourForm.titleEn.value = tour ? tour.title_en || "" : "";
+    tourForm.titleAr.value = tour ? tour.title_ar || "" : "";
+    tourForm.slug.value = tour ? tour.slug || "" : "";
+    tourForm.status.value = tour ? tour.status || "published" : "published";
+    tourForm.summaryEn.value = tour ? tour.summary_en || "" : "";
+    tourForm.summaryAr.value = tour ? tour.summary_ar || "" : "";
+    tourForm.descEn.value = tour ? tour.description_en || "" : "";
+    tourForm.descAr.value = tour ? tour.description_ar || "" : "";
+    tourForm.duration.value = tour && tour.duration_minutes ? String(tour.duration_minutes) : "180";
+    tourForm.price.value = tour ? String(tour.price_per_person === null ? 0 : tour.price_per_person) : "450";
+    tourForm.currency.value = tour ? tour.currency || "EGP" : "EGP";
+    tourForm.meetEn.value = tour ? tour.meeting_point_en || "" : "";
+    tourForm.meetAr.value = tour ? tour.meeting_point_ar || "" : "";
+    tourForm.inclEn.value = tour ? tour.included_en || "" : "";
+    tourForm.inclAr.value = tour ? tour.included_ar || "" : "";
+    tourForm.photo.value = tour ? tour.photo_url || "" : "";
+
+    Array.prototype.forEach.call(tourEls.siteSelect.options, function (option) {
+      option.selected = Boolean(tour && Array.isArray(tour.site_slugs) && tour.site_slugs.indexOf(option.value) !== -1);
+    });
+
+    tourEls.editorTitle.textContent = t(tour ? "AdminTourEdit" : "AdminTourNew");
+    tourEls.editor.hidden = false;
+    tourEls.sessionsBlock.hidden = !tour;
+    tourEls.openFirst.hidden = Boolean(tour);
+    if (tourEls.sDate) {
+      tourEls.sDate.min = todayISO();
+      if (!tourEls.sDate.value) {
+        tourEls.sDate.value = todayISO();
+      }
+    }
+    renderTourSessions();
+    tourEls.editor.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function closeEditor() {
+    editingId = null;
+    if (tourEls.editor) {
+      tourEls.editor.hidden = true;
+    }
+  }
+
+  function renderTourSessions() {
+    if (!tourEls.sessions) {
+      return;
+    }
+    if (!editingId) {
+      tourEls.sessions.innerHTML = "";
+      return;
+    }
+
+    var rows = sessionsOf(editingId);
+    if (!rows.length) {
+      tourEls.sessions.innerHTML = '<p class="bookings-empty">' + escapeHtml(t("AdminTourNoUpcoming")) + "</p>";
+      return;
+    }
+
+    tourEls.sessions.innerHTML = rows.map(function (row) {
+      var booked = bookingsOf(row.id);
+      var seats = booked.reduce(function (sum, item) {
+        return sum + (Number(item.party_size) || 0);
+      }, 0);
+      var full = row.seats_taken >= row.seats_total;
+      var pill = '<span class="status-pill status-pill--' +
+        (row.status === "open" ? "confirmed" : "cancelled") + '">' +
+        escapeHtml(t(row.status === "open" ? "AdminTourSessionStatusOpen" : "AdminTourSessionClosed")) + "</span>";
+
+      var bookingsHtml = booked.length
+        ? '<ul class="session-admin__bookings">' + booked.map(function (item) {
+            return "<li>" +
+              "<span>" + escapeHtml(item.full_name || "") + "</span>" +
+              '<span class="bidi-ltr">' + escapeHtml(item.reference || "") + "</span>" +
+              "<span>" + escapeHtml(String(item.party_size || "")) + "</span>" +
+              '<span class="bidi-ltr">' + escapeHtml(item.phone || "") + "</span>" +
+              '<span class="status-pill status-pill--' + escapeHtml(item.status || "pending") + '">' +
+                escapeHtml(t(RahlatBookingsView.statusKey(item.status))) + "</span>" +
+            "</li>";
+          }).join("") + "</ul>"
+        : '<p class="tour-field__hint">' + escapeHtml(t("AdminTourNoBookings")) + "</p>";
+
+      return '<div class="session-admin" data-session-id="' + escapeHtml(row.id) + '">' +
+        '<div class="session-admin__head">' +
+          '<span class="session-admin__when">' + escapeHtml(stamp(row.starts_at, true)) + "</span>" +
+          '<span class="session-admin__seats">' +
+            escapeHtml(t("AdminTourSessionBooked").replace("{taken}", String(row.seats_taken)).replace("{total}", String(row.seats_total))) +
+            (full ? " · " + escapeHtml(t("AdminTourSessionFull")) : "") +
+          "</span>" +
+          pill +
+          '<span class="session-admin__actions">' +
+            '<button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" data-session-toggle="' +
+              escapeHtml(row.id) + '">' +
+              escapeHtml(t(row.status === "open" ? "AdminTourSessionClosed" : "AdminTourSessionOpen")) + "</button>" +
+            '<button type="button" class="btn btn-outline-danger rounded-pill btn-sm" data-session-delete="' +
+              escapeHtml(row.id) + '">' + escapeHtml(t("AdminTourSessionDelete")) + "</button>" +
+          "</span>" +
+        "</div>" +
+        "<details" + (booked.length ? "" : " hidden") + ">" +
+          "<summary>" + escapeHtml(t("AdminTourBookings")) + " (" + booked.length + ")</summary>" +
+          bookingsHtml +
+        "</details>" +
+      "</div>";
+    }).join("");
+  }
+
+  function collectTour() {
+    var slugs = Array.prototype.map.call(tourEls.siteSelect.selectedOptions || [], function (option) {
+      return option.value;
+    });
+    return {
+      id: tourForm.id.value || null,
+      title_en: tourForm.titleEn.value.trim(),
+      title_ar: tourForm.titleAr.value.trim(),
+      slug: tourForm.slug.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, ""),
+      status: tourForm.status.value,
+      summary_en: tourForm.summaryEn.value.trim(),
+      summary_ar: tourForm.summaryAr.value.trim(),
+      description_en: tourForm.descEn.value.trim(),
+      description_ar: tourForm.descAr.value.trim(),
+      duration_minutes: tourForm.duration.value,
+      price_per_person: tourForm.price.value,
+      currency: tourForm.currency.value.trim().toUpperCase() || "EGP",
+      meeting_point_en: tourForm.meetEn.value.trim(),
+      meeting_point_ar: tourForm.meetAr.value.trim(),
+      included_en: tourForm.inclEn.value.trim(),
+      included_ar: tourForm.inclAr.value.trim(),
+      photo_url: tourForm.photo.value.trim(),
+      site_slugs: slugs
+    };
+  }
+
+  function reloadTours() {
+    return Promise.all([backend.tours.listAll(), backend.tours.listAllSessions()]).then(function (results) {
+      state.tours = results[0] && results[0].ok ? results[0].data || [] : state.tours;
+      state.sessions = results[1] && results[1].ok ? results[1].data || [] : state.sessions;
+      renderTours();
+      renderTourSessions();
+    });
+  }
+
+  if (tourEls.newBtn) {
+    tourEls.newBtn.addEventListener("click", function () {
+      openEditor(null);
+    });
+  }
+
+  if (tourEls.cancel) {
+    tourEls.cancel.addEventListener("click", closeEditor);
+  }
+
+  if (tourEls.form) {
+    tourEls.form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (tourBusy) {
+        return;
+      }
+      var record = collectTour();
+      if (!record.title_en || !record.slug) {
+        window.RahlatToast(t("AdminTourRequired"));
+        return;
+      }
+      tourBusy = true;
+      backend.tours.save(record).then(function (res) {
+        tourBusy = false;
+        if (!res || !res.ok) {
+          window.RahlatToast(t("AdminTourSaveFailed") + " " + t((res && res.error) || "ErrGeneric"));
+          return;
+        }
+        window.RahlatToast(t("AdminTourSaved"));
+        reloadTours().then(function () {
+          var saved = (res.data && res.data.id) || record.id;
+          var match = state.tours.filter(function (row) {
+            return row.id === saved;
+          })[0];
+          openEditor(match || res.data || null);
+        });
+      });
+    });
+  }
+
+  if (tourEls.list) {
+    tourEls.list.addEventListener("click", function (event) {
+      var edit = event.target.closest ? event.target.closest("[data-tour-edit]") : null;
+      if (edit) {
+        var id = edit.getAttribute("data-tour-edit");
+        var match = state.tours.filter(function (row) {
+          return row.id === id;
+        })[0];
+        if (match) {
+          openEditor(match);
+        }
+        return;
+      }
+      var remove = event.target.closest ? event.target.closest("[data-tour-delete]") : null;
+      if (!remove) {
+        return;
+      }
+      var tourId = remove.getAttribute("data-tour-delete");
+      if (!window.confirm(t("AdminTourDeleteConfirm"))) {
+        return;
+      }
+      remove.disabled = true;
+      backend.tours.remove(tourId).then(function (res) {
+        remove.disabled = false;
+        if (!res || !res.ok) {
+          window.RahlatToast(t((res && res.error) || "ErrGeneric"));
+          return;
+        }
+        if (editingId === tourId) {
+          closeEditor();
+        }
+        window.RahlatToast(t("AdminTourDeleted"));
+        reloadTours();
+      });
+    });
+  }
+
+  if (tourEls.sessions) {
+    tourEls.sessions.addEventListener("click", function (event) {
+      var toggle = event.target.closest ? event.target.closest("[data-session-toggle]") : null;
+      if (toggle) {
+        var id = toggle.getAttribute("data-session-toggle");
+        var row = state.sessions.filter(function (item) {
+          return item.id === id;
+        })[0];
+        if (!row) {
+          return;
+        }
+        toggle.disabled = true;
+        backend.tours.saveSession({
+          id: row.id,
+          tour_id: row.tour_id,
+          starts_at: row.starts_at,
+          seats_total: row.seats_total,
+          status: row.status === "open" ? "closed" : "open",
+          meeting_point_en: row.meeting_point_en,
+          meeting_point_ar: row.meeting_point_ar,
+          note: row.note
+        }).then(function (res) {
+          toggle.disabled = false;
+          if (!res || !res.ok) {
+            window.RahlatToast(t((res && res.error) || "ErrGeneric"));
+            return;
+          }
+          window.RahlatToast(t("AdminTourSessionSaved"));
+          reloadTours();
+        });
+        return;
+      }
+
+      var remove = event.target.closest ? event.target.closest("[data-session-delete]") : null;
+      if (!remove) {
+        return;
+      }
+      var sessionId = remove.getAttribute("data-session-delete");
+      if (!window.confirm(t("AdminTourSessionDeleteConfirm"))) {
+        return;
+      }
+      remove.disabled = true;
+      backend.tours.removeSession(sessionId).then(function (res) {
+        remove.disabled = false;
+        if (!res || !res.ok) {
+          window.RahlatToast(t((res && res.error) || "ErrGeneric"));
+          return;
+        }
+        window.RahlatToast(t("AdminTourSessionGone"));
+        reloadTours();
+      });
+    });
+  }
+
+  if (tourEls.sAdd) {
+    tourEls.sAdd.addEventListener("click", function () {
+      if (!editingId) {
+        window.RahlatToast(t("AdminTourOpenFirst"));
+        return;
+      }
+      var date = tourEls.sDate.value;
+      var time = tourEls.sTime.value || "09:00";
+      var seats = Number(tourEls.sSeats.value);
+      if (!date) {
+        window.RahlatToast(t("ErrDateRequired"));
+        return;
+      }
+      if (!isFinite(seats) || seats < 1 || seats > 200) {
+        window.RahlatToast(t("AdminTourSessionSeatsHint"));
+        return;
+      }
+      var parts = date.split("-");
+      var clock = time.split(":");
+      var when = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]),
+        Number(clock[0] || 0), Number(clock[1] || 0), 0, 0);
+      if (isNaN(when.getTime())) {
+        window.RahlatToast(t("ErrDateRequired"));
+        return;
+      }
+
+      tourEls.sAdd.disabled = true;
+      backend.tours.saveSession({
+        tour_id: editingId,
+        starts_at: when.toISOString(),
+        seats_total: Math.floor(seats),
+        status: "open"
+      }).then(function (res) {
+        tourEls.sAdd.disabled = false;
+        if (!res || !res.ok) {
+          window.RahlatToast(t((res && res.error) || "ErrGeneric"));
+          return;
+        }
+        window.RahlatToast(t("AdminTourSessionSaved"));
+        reloadTours();
+      });
+    });
+  }
 
   /* ---------- who may see it ---------- */
 

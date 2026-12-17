@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="CSS/css/bootstrap.min.css">
   <link rel="stylesheet" href="CSS/css/all.min.css">
   <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/tours.css">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="img/Logo-1.png">
 </head>
@@ -72,6 +73,12 @@
               <a class="nav-link" href="index.html#sites">
                 <i class="fa-solid fa-map-location-dot nav-link__icon" aria-hidden="true"></i>
                 <span class="nav-link__label" data-translate="ExploreSites">Explore Sites</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tours.html">
+                <i class="fa-solid fa-route nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="NavTours">Tours</span>
               </a>
             </li>
             <li class="nav-item">
@@ -157,6 +164,10 @@
                 <i class="fa-solid fa-ticket" aria-hidden="true"></i>
                 <span data-translate="AdminTabBookings">Bookings</span>
               </button>
+              <button type="button" class="admin-tab" data-tab="tours" role="tab" aria-selected="false">
+                <i class="fa-solid fa-route" aria-hidden="true"></i>
+                <span data-translate="AdminTabTours">Tours</span>
+              </button>
               <button type="button" class="admin-tab" data-tab="users" role="tab" aria-selected="false">
                 <i class="fa-solid fa-users" aria-hidden="true"></i>
                 <span data-translate="AdminTabUsers">Accounts</span>
@@ -229,6 +240,153 @@
             <div id="adminList"></div>
           </section>
 
+          <section class="admin-panel" data-panel="tours" hidden>
+            <div class="admin-tours-head">
+              <p class="admin-count" id="adminTourCount"></p>
+              <button type="button" class="btn btn-primary rounded-pill btn-sm" id="adminTourNew">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span data-translate="AdminTourNew">New tour</span>
+              </button>
+            </div>
+
+            <div id="adminTours"></div>
+
+            <div class="tour-editor" id="tourEditor" hidden>
+              <h2 id="tourEditorTitle" data-translate="AdminTourNew">New tour</h2>
+
+              <form id="tourEditorForm" novalidate>
+                <input type="hidden" id="tId">
+
+                <div class="tour-form">
+                  <div class="tour-field">
+                    <label for="tTitleEn" data-translate="AdminTourTitleEn">Title (English)</label>
+                    <input type="text" class="form-control form-control-sm" id="tTitleEn" maxlength="140">
+                  </div>
+                  <div class="tour-field">
+                    <label for="tTitleAr" data-translate="AdminTourTitleAr">Title (Arabic)</label>
+                    <input type="text" class="form-control form-control-sm" id="tTitleAr" maxlength="140" dir="rtl" lang="ar">
+                  </div>
+
+                  <div class="tour-field">
+                    <label for="tSlug" data-translate="AdminTourSlug">Link name</label>
+                    <input type="text" class="form-control form-control-sm bidi-ltr" id="tSlug" maxlength="80" placeholder="muizz-street-walk">
+                    <span class="tour-field__hint" data-translate="AdminTourSlugHint">Used in the address of the tour page: letters, numbers and dashes.</span>
+                  </div>
+                  <div class="tour-field">
+                    <label for="tStatus" data-translate="AdminTourStatus">Visibility</label>
+                    <select class="form-select form-select-sm" id="tStatus">
+                      <option value="published" data-translate="AdminTourStatusPublished">On the site</option>
+                      <option value="draft" data-translate="AdminTourStatusDraft">Draft, hidden</option>
+                      <option value="archived" data-translate="AdminTourStatusArchived">Archived, hidden</option>
+                    </select>
+                  </div>
+
+                  <div class="tour-field tour-field--full">
+                    <label for="tSummaryEn" data-translate="AdminTourSummary">Short summary</label>
+                    <input type="text" class="form-control form-control-sm" id="tSummaryEn" maxlength="240">
+                    <span class="tour-field__hint" data-translate="AdminTourSummaryHint">One or two lines. Shown on the tours page.</span>
+                  </div>
+                  <div class="tour-field tour-field--full">
+                    <label for="tSummaryAr" data-translate="AdminTourSummaryAr">Short summary (Arabic)</label>
+                    <input type="text" class="form-control form-control-sm" id="tSummaryAr" maxlength="240" dir="rtl" lang="ar">
+                    <span class="tour-field__hint" data-translate="AdminTourLangHint">Arabic is optional: leave it empty and the English text is shown.</span>
+                  </div>
+
+                  <div class="tour-field tour-field--full">
+                    <label for="tDescEn" data-translate="AdminTourDescription">Description</label>
+                    <textarea class="form-control form-control-sm" id="tDescEn" rows="4" maxlength="4000"></textarea>
+                  </div>
+                  <div class="tour-field tour-field--full">
+                    <label for="tDescAr" data-translate="AdminTourDescriptionAr">Description (Arabic)</label>
+                    <textarea class="form-control form-control-sm" id="tDescAr" rows="4" maxlength="4000" dir="rtl" lang="ar"></textarea>
+                  </div>
+
+                  <div class="tour-field tour-field--full">
+                    <label for="tSites" data-translate="AdminTourSites">Sites on the tour</label>
+                    <select class="form-select form-select-sm" id="tSites" multiple size="6"></select>
+                    <span class="tour-field__hint" data-translate="AdminTourSitesHint">Choose one or more sites. They are shown on the tour page.</span>
+                  </div>
+
+                  <div class="tour-field">
+                    <label for="tDuration" data-translate="AdminTourDuration">Duration (minutes)</label>
+                    <input type="number" class="form-control form-control-sm" id="tDuration" min="15" max="1440" step="5" value="180">
+                  </div>
+                  <div class="tour-field">
+                    <label for="tPrice" data-translate="AdminTourPrice">Price per person</label>
+                    <input type="number" class="form-control form-control-sm" id="tPrice" min="0" step="1" value="450">
+                    <span class="tour-field__hint" data-translate="AdminTourPriceHint">For one person, in the currency you choose.</span>
+                  </div>
+                  <div class="tour-field">
+                    <label for="tCurrency" data-translate="AdminTourCurrency">Currency</label>
+                    <input type="text" class="form-control form-control-sm" id="tCurrency" maxlength="8" value="EGP">
+                  </div>
+
+                  <div class="tour-field">
+                    <label for="tMeetEn" data-translate="AdminTourMeeting">Meeting point</label>
+                    <input type="text" class="form-control form-control-sm" id="tMeetEn" maxlength="240">
+                  </div>
+                  <div class="tour-field">
+                    <label for="tMeetAr" data-translate="AdminTourMeetingAr">Meeting point (Arabic)</label>
+                    <input type="text" class="form-control form-control-sm" id="tMeetAr" maxlength="240" dir="rtl" lang="ar">
+                  </div>
+
+                  <div class="tour-field">
+                    <label for="tInclEn" data-translate="AdminTourIncluded">What is included</label>
+                    <textarea class="form-control form-control-sm" id="tInclEn" rows="4" maxlength="2000"></textarea>
+                    <span class="tour-field__hint" data-translate="AdminTourIncludedHint">One item per line.</span>
+                  </div>
+                  <div class="tour-field">
+                    <label for="tInclAr" data-translate="AdminTourIncludedAr">What is included (Arabic)</label>
+                    <textarea class="form-control form-control-sm" id="tInclAr" rows="4" maxlength="2000" dir="rtl" lang="ar"></textarea>
+                  </div>
+
+                  <div class="tour-field tour-field--full">
+                    <label for="tPhoto" data-translate="AdminTourPhoto">Photo</label>
+                    <input type="text" class="form-control form-control-sm bidi-ltr" id="tPhoto" list="tourPhotoList" maxlength="400" placeholder="img/Landmark-1.jpeg">
+                    <datalist id="tourPhotoList"></datalist>
+                    <span class="tour-field__hint" data-translate="AdminTourPhotoHint">Choose one of the site photos, or paste a link to your own.</span>
+                  </div>
+                </div>
+
+                <div class="tour-form__actions">
+                  <button type="submit" class="btn btn-primary rounded-pill btn-sm" id="tourSave">
+                    <span data-translate="AdminTourSave">Save the tour</span>
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" id="tourCancel" data-translate="AdminTourCancel">Cancel</button>
+                </div>
+              </form>
+
+              <div class="tour-sessions" id="tourSessionsBlock" hidden>
+                <h3 data-translate="AdminTourSessions">Dates and seats</h3>
+                <div id="tourSessionList"></div>
+
+                <div class="session-add">
+                  <div class="tour-field">
+                    <label for="sDate" data-translate="AdminTourSessionDate">Date</label>
+                    <input type="date" class="form-control form-control-sm" id="sDate">
+                  </div>
+                  <div class="tour-field">
+                    <label for="sTime" data-translate="AdminTourSessionTime">Start time</label>
+                    <input type="time" class="form-control form-control-sm" id="sTime" value="09:00">
+                  </div>
+                  <div class="tour-field">
+                    <label for="sSeats" data-translate="AdminTourSessionSeats">Seats</label>
+                    <input type="number" class="form-control form-control-sm" id="sSeats" min="1" max="200" step="1" value="12">
+                  </div>
+                  <div class="tour-field">
+                    <button type="button" class="btn btn-outline-warning rounded-pill btn-sm" id="sAdd">
+                      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                      <span data-translate="AdminTourSessionAdd">Add this date</span>
+                    </button>
+                  </div>
+                </div>
+                <p class="tour-field__hint" data-translate="AdminTourSessionSeatsHint">From 1 to 200 seats.</p>
+              </div>
+
+              <p class="tour-field__hint" id="tourOpenFirst" hidden data-translate="AdminTourOpenFirst">Save the tour first, then add its dates.</p>
+            </div>
+          </section>
+
           <section class="admin-panel" data-panel="users" hidden>
             <p class="admin-count" id="adminUserCount"></p>
             <div id="adminUsers"></div>
@@ -285,6 +443,7 @@
             <ul class="list-unstyled lh-lg">
               <li><a href="index.html" data-translate="Home">Home</a></li>
               <li><a href="index.html#sites" data-translate="ExploreSites">Explore Sites</a></li>
+              <li><a href="tours.html" data-translate="NavTours">Tours</a></li>
               <li><a href="favorites.html" data-translate="Favorites">Favorites</a></li>
               <li><a href="booking.html" data-translate="BookTickets">Book Tickets</a></li>
               <li><a href="#contact" data-translate="ContactUs">Contact Us</a></li>
