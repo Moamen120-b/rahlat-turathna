@@ -159,6 +159,51 @@ tour: edit it, change its price and dates, or delete it from the **Tours** tab.
 The seed only runs when the `tours` table is empty, so a deleted example does
 not come back.
 
+## Reviews, and approving them
+
+A visitor who is signed in can rate a heritage site or a tour from one to five
+stars and add a short comment. A review is never published on its own: it is
+written as *waiting*, and the site shows it only after the owner approves it.
+
+### Approving, hiding and deleting
+
+Open `admin.html` and choose the **Reviews** tab. The number on the tab is how
+many reviews are waiting.
+
+- **Approve** puts the review on the site with its stars, and counts it in the
+  average.
+- **Hide** takes an approved review off the site without deleting it.
+- **Delete** removes it for good.
+- The filter above the list shows only the waiting ones, only the published
+  ones, or only the hidden ones.
+
+The average and the number of reviews appear on the site page, on the tour page,
+and on the cards of the home page and the tours page. A place with no approved
+review says *No reviews yet*.
+
+### What the rules enforce
+
+- One review per visitor per place. Writing a second one edits the first.
+- A new review is always written as *waiting*: the page cannot publish one.
+  Editing your own review sends it back to the queue, so a published review
+  cannot be changed after approval without you seeing it again.
+- The author's name is copied from the visitor's profile when the review is
+  written, so a review cannot be signed with someone else's name.
+- Everyone, signed in or not, reads the approved reviews. A signed-in visitor
+  also reads back his own review while it waits.
+
+### The map, and where a tour meets
+
+Every heritage site carries its coordinates in `JS/sites.js` (`coords`), and that
+is what the map on its page and the **Directions** button use. The map is
+OpenStreetMap, with the Leaflet library served from the site itself, so there is
+no key, no account and no bill.
+
+A tour's meeting point is the two optional fields **Latitude** and **Longitude**
+in the tour editor. Leave both empty and the map shows the first site on the
+tour's route instead. To get the numbers, open the place in Google Maps, right
+click the exact spot and copy the pair: latitude first, then longitude.
+
 ## Notes
 
 - **Free plan**: 500 MB database, 50,000 monthly active users, and a project
