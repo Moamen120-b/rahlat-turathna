@@ -18,6 +18,8 @@
   var busy = false;
   var loginSubmit = document.querySelector("#loginForm button[type=\"submit\"]");
   var signupSubmit = document.querySelector("#signupForm button[type=\"submit\"]");
+  var forgotSubmit = document.querySelector("#forgotForm button[type=\"submit\"]");
+  var resetSubmit = document.querySelector("#resetForm button[type=\"submit\"]");
 
   function readStore(key) {
     try {
@@ -275,6 +277,8 @@
     });
     paintOffNotice(document.getElementById("loginNotice"), loginSubmit);
     paintOffNotice(document.getElementById("signupNotice"), signupSubmit);
+    paintOffNotice(document.getElementById("forgotNotice"), forgotSubmit);
+    paintOffNotice(document.getElementById("resetNotice"), resetSubmit);
     toggles.forEach(paintToggle);
   }
 
@@ -639,6 +643,249 @@
     }
   }
 
+
+  /* ---------- forgot password ---------- */
+
+  function setupForgot() {
+    var form = document.getElementById("forgotForm");
+    var emailField = document.getElementById("forgotEmail");
+    var panel = document.getElementById("forgotPanel");
+    var success = document.getElementById("forgotSuccess");
+    var sentTo = document.getElementById("forgotSentTo");
+    var again = document.getElementById("forgotAgain");
+    var notice = document.getElementById("forgotNotice");
+    var message = document.getElementById("forgotFormError");
+    var submit = form.querySelector('button[type="submit"]');
+
+    var fields = { email: emailField };
+    registerFields(fields);
+
+    var fromQuery = "";
+    try {
+      fromQuery = (new URLSearchParams(window.location.search).get("email") || "").trim();
+    } catch (error) {
+      fromQuery = "";
+    }
+    if (fromQuery) {
+      emailField.value = fromQuery;
+    }
+
+    function validate() {
+      var errors = [];
+      var email = emailField.value.trim();
+      if (!email) {
+        errors.push(["email", "ErrEmailRequired"]);
+      } else if (!EMAIL_RE.test(email)) {
+        errors.push(["email", "ErrEmailInvalid"]);
+      }
+      return errors;
+    }
+
+    function showSent(email) {
+      if (sentTo) {
+        sentTo.textContent = email;
+      }
+      panel.classList.add("d-none");
+      success.classList.remove("d-none");
+      success.focus({ preventScroll: true });
+      success.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function backToForm() {
+      clearErrors(fields);
+      formMessage(message, "");
+      success.classList.add("d-none");
+      panel.classList.remove("d-none");
+      emailField.focus({ preventScroll: true });
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    watchFields(fields, validate);
+    paintOffNotice(notice, submit);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (busy) {
+        return;
+      }
+      clearErrors(fields);
+      formMessage(message, "");
+
+      var errors = validate();
+      if (errors.length) {
+        reportErrors(errors, fields);
+        return;
+      }
+
+      if (!configured()) {
+        paintOffNotice(notice, submit);
+        notice.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      var email = emailField.value.trim();
+      setBusy(submit, "ForgotSending");
+
+      backend.resetPassword(email).then(function (res) {
+        setBusy(submit, null);
+        if (!res || !res.ok) {
+          var key = (res && res.error) || "ErrGeneric";
+          /* the project sends a couple of emails an hour on its own mail
+             service, so say that plainly instead of "wait a minute" */
+          if (key === "ErrAuthRate") {
+            key = "ErrEmailRate";
+          }
+          formMessage(message, t(key));
+          return;
+        }
+        showSent(email);
+      });
+    });
+
+    if (again) {
+      again.addEventListener("click", backToForm);
+    }
+  }
+
+  /* ---------- set a new password ---------- */
+
+  function setupReset() {
+    var form = document.getElementById("resetForm");
+    var panel = document.getElementById("resetPanel");
+    var waiting = document.getElementById("resetWaiting");
+    var done = document.getElementById("resetDone");
+    var passwordField = document.getElementById("resetPassword");
+    var confirmField = document.getElementById("resetPassword2");
+    var notice = document.getElementById("resetNotice");
+    var message = document.getElementById("resetFormError");
+    var submit = form.querySelector('button[type="submit"]');
+
+    var fields = {
+      password: passwordField,
+      password2: confirmField
+    };
+    registerFields(fields);
+
+    function validate() {
+      var errors = [];
+      var value = passwordField.value;
+      if (!value) {
+        errors.push(["password", "ErrPasswordRequired"]);
+      } else if (value.length < MIN_PASSWORD) {
+        errors.push(["password", "ErrPasswordShort"]);
+      }
+      if (!confirmField.value) {
+        errors.push(["password2", "ErrPasswordRequired"]);
+      } else if (confirmField.value !== value) {
+        errors.push(["password2", "ErrPasswordMismatch"]);
+      }
+      return errors;
+    }
+
+    function showForm() {
+      if (!panel.hidden) {
+        return;
+      }
+      waiting.hidden = true;
+      done.classList.add("d-none");
+      panel.hidden = false;
+      paintOffNotice(notice, submit);
+      passwordField.focus({ preventScroll: true });
+    }
+
+    function showWaiting() {
+      panel.hidden = true;
+      done.classList.add("d-none");
+      waiting.hidden = false;
+      waiting.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function showDone() {
+      panel.hidden = true;
+      waiting.hidden = true;
+      done.classList.remove("d-none");
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* a used or expired link comes back with an error in the address */
+    var badLink = /[#&?]error=/.test(window.location.hash) || /[?&]error=/.test(window.location.search);
+
+    if (!configured()) {
+      showWaiting();
+      paintOffNotice(notice, submit);
+      return;
+    }
+
+    if (badLink) {
+      showWaiting();
+      return;
+    }
+
+    /* the link signs the visitor in, so a session means the page may ask for
+       the new password; without one, point them back to the email */
+    if (backend.user && backend.user()) {
+      showForm();
+    } else {
+      var stop = backend.onChange(function (stateNow) {
+        if (stateNow && stateNow.signedIn) {
+          if (stop) {
+            stop();
+          }
+          showForm();
+        }
+      });
+      window.setTimeout(function () {
+        if (panel.hidden && done.classList.contains("d-none")) {
+          showWaiting();
+        }
+      }, 6000);
+    }
+
+    watchFields(fields, validate);
+    paintOffNotice(notice, submit);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (busy) {
+        return;
+      }
+      clearErrors(fields);
+      formMessage(message, "");
+
+      var errors = validate();
+      if (errors.length) {
+        reportErrors(errors, fields);
+        return;
+      }
+
+      setBusy(submit, "ResetSaving");
+
+      backend.updatePassword(passwordField.value).then(function (res) {
+        setBusy(submit, null);
+        if (!res || !res.ok) {
+          var key = (res && res.error) || "ErrGeneric";
+          if (key === "ErrPasswordWeak") {
+            markInvalid("password", key);
+            passwordField.focus({ preventScroll: true });
+          } else {
+            formMessage(message, t(key));
+          }
+          return;
+        }
+        /* the code in the address is spent: drop it so a refresh cannot reuse it */
+        try {
+          window.history.replaceState(null, "", window.location.pathname);
+        } catch (error) {
+          /* the address bar is not ours to tidy, nothing breaks */
+        }
+        passwordField.value = "";
+        confirmField.value = "";
+        showDone();
+      });
+    });
+  }
+
   /* main.js switches the language for the whole page and fires this event,
      so the labels this page paints itself follow the switch too */
   document.addEventListener("rahlat:lang", function (event) {
@@ -652,6 +899,12 @@
   }
   if (document.getElementById("signupForm")) {
     setupSignup();
+  }
+  if (document.getElementById("forgotForm")) {
+    setupForgot();
+  }
+  if (document.getElementById("resetForm")) {
+    setupReset();
   }
 
   refreshTexts();
