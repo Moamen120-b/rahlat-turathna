@@ -1,0 +1,126 @@
+/* Where a place is: the small OpenStreetMap map on a site page and on a tour
+   page. Colours come from the palette in CSS/style.css, so the map sits inside
+   the page in both themes. */
+
+.place-map {
+  position: relative;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #dfe6f2;
+  border: 1px solid #e1e8ef;
+  /* the map's own layers sit above the page, so the card keeps a stacking
+     context of its own and nothing slides over it */
+  z-index: 0;
+}
+
+.place-map--compact {
+  height: 240px;
+}
+
+.place-map--failed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.place-map__note {
+  margin: 0;
+  color: var(--Muted-ink);
+  font-size: 0.95rem;
+}
+
+#mapCard .place-map {
+  height: 380px;
+  border-radius: 12px;
+}
+
+.tour-map {
+  height: 260px;
+}
+
+.place-map .leaflet-container {
+  font-family: inherit;
+  background: #dfe6f2;
+}
+
+.place-map .leaflet-control-attribution {
+  font-size: 10px;
+}
+
+.place-map .leaflet-popup-content {
+  margin: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.place-map .leaflet-control-zoom a {
+  color: var(--Navy-color);
+}
+
+/* the tiles are a light drawing; in the dark theme they are toned down so the
+   map reads as part of the page instead of glowing out of it */
+.dark-mode .place-map {
+  background: #1b1f26;
+  border-color: #333;
+}
+
+.dark-mode .place-map .leaflet-container {
+  background: #1b1f26;
+}
+
+.dark-mode .place-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+}
+
+.dark-mode .place-map .leaflet-control-attribution {
+  background: rgba(21, 24, 29, 0.85);
+  color: #c3ccd9;
+}
+
+.dark-mode .place-map .leaflet-control-attribution a {
+  color: #9fc4ff;
+}
+
+.dark-mode .place-map .leaflet-control-zoom a {
+  background: #1b1f26;
+  color: #eef2f8;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.dark-mode .place-map .leaflet-control-zoom a:hover {
+  background: #232830;
+}
+
+.dark-mode .place-map .leaflet-popup-content-wrapper,
+.dark-mode .place-map .leaflet-popup-tip {
+  background: #1b1f26;
+  color: #eef2f8;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.site-map-directions {
+  margin-top: 0.9rem;
+}
+
+.tour-map-block {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.tour-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tour-map-actions .btn {
+  flex: 1 1 12rem;
+}
+
+@media (max-width: 575.98px) {
+  #mapCard .place-map {
+    height: 260px;
+  }
+}

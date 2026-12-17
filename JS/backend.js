@@ -798,6 +798,14 @@
     return adminSelect("tour_sessions", "*", "starts_at", true, 1000);
   }
 
+  function numberOrNull(value) {
+    if (value === null || value === undefined || String(value).trim() === "") {
+      return null;
+    }
+    var number = Number(value);
+    return isFinite(number) ? number : null;
+  }
+
   function tourRow(record) {
     return {
       slug: record.slug,
@@ -815,6 +823,8 @@
       currency: record.currency || "EGP",
       meeting_point_en: record.meeting_point_en || null,
       meeting_point_ar: record.meeting_point_ar || null,
+      meeting_lat: numberOrNull(record.meeting_lat),
+      meeting_lng: numberOrNull(record.meeting_lng),
       included_en: record.included_en || null,
       included_ar: record.included_ar || null,
       photo_url: record.photo_url || null,
@@ -946,6 +956,163 @@
     });
   }
 
+  /* ---------- reviews ---------- */
+
+  /* a review is about one heritage site or one tour, never both */
+  function reviewKey(record) {
+    return record && record.tour_id
+      ? { column: "tour_id", value: record.tour_id }
+      : { column: "site_slug", value: record && record.site_slug };
+  }
+
+  /* the reviews a page shows: the approved ones, plus the visitor's own even
+     while it waits for approval. The rules in the database decide, so a
+     signed-out visitor simply gets the approved ones. */
+  function listReviews(record) {
+    return requireClient().then(function (c) {
+      var key = reviewKey(record);
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      if (!key.value) {
+        return { ok: false, error: "ErrGeneric" };
+      }
+      return c
+        .from("reviews")
+        .select("id, user_id, site_slug, tour_id, rating, comment, author_name, status, created_at")
+        .eq(key.column, key.value)
+        .order("created_at", { ascending: false })
+        .limit(200)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data || [] };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* the average and the count of the approved reviews, for every site and
+     tour at once: the cards and the pages all read this */
+  function reviewSummary() {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c
+        .rpc("review_summary")
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data || [] };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* writing one: a new review goes in, an edit of his own review updates it.
+     Either way the database puts it back in the owner's queue. */
+  function saveReview(record) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      if (!userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      var rating = Number(record.rating);
+      if (!isFinite(rating) || rating < 1 || rating > 5) {
+        return { ok: false, error: "ErrReviewRating" };
+      }
+      var comment = String(record.comment || "").trim();
+      if (comment.length > 600) {
+        return { ok: false, error: "ErrReviewComment" };
+      }
+
+      if (record.id) {
+        return c
+          .from("reviews")
+          .update({ rating: Math.round(rating), comment: comment || null })
+          .eq("id", record.id)
+          .select("id, rating, comment, status, author_name, created_at")
+          .single()
+          .then(function (res) {
+            if (res.error) {
+              return fail(res.error);
+            }
+            return { ok: true, data: res.data };
+          })
+          .catch(networkFail);
+      }
+
+      var key = reviewKey(record);
+      var row = { rating: Math.round(rating), comment: comment || null, user_id: userId() };
+      row[key.column] = key.value;
+      return c
+        .from("reviews")
+        .insert(row)
+        .select("id, rating, comment, status, author_name, created_at")
+        .single()
+        .then(function (res) {
+          if (res.error) {
+            if (String(res.error.code || "") === "23505") {
+              return { ok: false, error: "ErrReviewExists" };
+            }
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* the dashboard: every review, whatever its status */
+  function listAllReviews() {
+    return adminSelect("reviews", "*", "created_at", false, 500);
+  }
+
+  function setReviewStatus(id, status) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("reviews")
+        .update({ status: status })
+        .eq("id", id)
+        .select("id, status")
+        .single()
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function deleteReview(id) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("reviews")
+        .delete()
+        .eq("id", id)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
   /* ---------- the public surface ---------- */
 
   var api = {
@@ -1033,6 +1200,15 @@
       listAllSessions: listAllSessions,
       saveSession: saveSession,
       removeSession: deleteSession
+    },
+
+    reviews: {
+      list: listReviews,
+      summary: reviewSummary,
+      save: saveReview,
+      listAll: listAllReviews,
+      setStatus: setReviewStatus,
+      remove: deleteReview
     },
 
     admin: {

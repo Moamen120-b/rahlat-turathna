@@ -28,6 +28,11 @@
     included: document.getElementById("tourIncluded"),
     sitesBlock: document.getElementById("tourSitesBlock"),
     sites: document.getElementById("tourSites"),
+    mapBlock: document.getElementById("tourMapBlock"),
+    map: document.getElementById("tourMap"),
+    directions: document.getElementById("tourDirections"),
+    rating: document.getElementById("tourRating"),
+    reviews: document.getElementById("tourReviews"),
     facts: document.getElementById("tourFacts"),
     sessions: document.getElementById("sessionList"),
     sessionEmpty: document.getElementById("sessionEmpty"),
@@ -411,9 +416,81 @@
     paintSessions();
     paintPartyBounds();
     paintNotice();
+    paintMap();
+    paintRating();
+    mountReviews();
     if (window.applyPlaceholders) {
       window.applyPlaceholders(app);
     }
+  }
+
+  /* ---------- where the group meets ----------
+     the coordinates the owner set for the tour, or the first site on its
+     route when he left them empty. OpenStreetMap tiles, so no key and no bill. */
+
+  function meetingCoords() {
+    if (!tour) {
+      return null;
+    }
+    var lat = Number(tour.meeting_lat);
+    var lng = Number(tour.meeting_lng);
+    if (window.RahlatMap && window.RahlatMap.usable(lat, lng)) {
+      return { lat: lat, lng: lng };
+    }
+    var slugs = Array.isArray(tour.site_slugs) ? tour.site_slugs : [];
+    var sites = Array.isArray(window.SITES) ? window.SITES : [];
+    for (var i = 0; i < slugs.length; i += 1) {
+      for (var j = 0; j < sites.length; j += 1) {
+        var coords = sites[j].coords;
+        if (sites[j].slug === slugs[i] && coords && window.RahlatMap.usable(coords.lat, coords.lng)) {
+          return { lat: coords.lat, lng: coords.lng };
+        }
+      }
+    }
+    return null;
+  }
+
+  function paintMap() {
+    if (!els.mapBlock || !tour) {
+      return;
+    }
+    var coords = meetingCoords();
+    if (!coords) {
+      els.mapBlock.hidden = true;
+      return;
+    }
+    els.mapBlock.hidden = false;
+    var meeting = pick(tour, "meeting_point");
+    if (els.directions) {
+      els.directions.href = window.RahlatMap.directions(coords.lat, coords.lng);
+      els.directions.setAttribute("aria-label", t("GetDirections") + (meeting ? ": " + meeting : ""));
+    }
+    window.RahlatMap.show(els.map, {
+      lat: coords.lat,
+      lng: coords.lng,
+      label: meeting || pick(tour, "title"),
+      zoom: 16
+    });
+  }
+
+  /* ---------- the reviews of this tour ---------- */
+
+  var reviewsMounted = false;
+
+  function paintRating() {
+    if (!els.rating || !window.RahlatReviews || !tour) {
+      return;
+    }
+    els.rating.textContent = window.RahlatReviews.ratingLine("tour", tour.id) || t("ReviewNone");
+    els.rating.hidden = false;
+  }
+
+  function mountReviews() {
+    if (reviewsMounted || !els.reviews || !window.RahlatReviews || !tour) {
+      return;
+    }
+    reviewsMounted = true;
+    window.RahlatReviews.mount({ host: els.reviews, kind: "tour", tour_id: tour.id });
   }
 
   /* ---------- the form ---------- */

@@ -97,11 +97,41 @@ const translate = {
     HoursLastEntry: "Last entry",
     HoursSource: "Source",
     HoursChecked: "checked",
-    MapNote: "Map from Google Maps.",
+    MapNote: "Map from OpenStreetMap.",
     MapOpenLarge: "Open a larger map",
     OpenInMaps: "Open in Google Maps",
     BackToSites: "All heritage sites",
     MapTitle: "Map of the site",
+    GetDirections: "Directions",
+    MapUnavailable: "The map could not load here. Use the link below instead.",
+    TourMapTitle: "Where we meet",
+    ReviewTitle: "Reviews",
+    ReviewNone: "No reviews yet",
+    ReviewOne: "1 review",
+    ReviewCount: "{count} reviews",
+    ReviewAverage: "{rating} out of 5, from {count}",
+    ReviewOutOf: "{rating} of 5",
+    ReviewWrite: "Write a review",
+    ReviewYourRating: "Your rating",
+    ReviewStarsOf: "{count} out of 5 stars",
+    ReviewCommentLabel: "Your comment (optional)",
+    ReviewCommentHint: "A line or two about your visit. Up to 600 characters.",
+    ReviewSubmit: "Send my review",
+    ReviewUpdate: "Update my review",
+    ReviewYourReview: "Your review",
+    ReviewYours: "Yours",
+    ReviewVisitor: "Visitor",
+    ReviewWaiting: "Waiting for approval",
+    ReviewHidden: "Hidden",
+    ReviewSignInPrompt: "Sign in to leave a review.",
+    ReviewSignInAction: "Sign in",
+    ReviewEmpty: "No reviews yet. Be the first to say what you thought.",
+    ReviewsLoading: "Loading the reviews…",
+    ReviewThanks: "Thank you. Your review is waiting for the owner to approve it.",
+    ReviewEditNote: "Changing your review sends it back for approval.",
+    ErrReviewRating: "Choose a rating from 1 to 5 stars.",
+    ErrReviewComment: "Keep the comment to 600 characters or fewer.",
+    ErrReviewExists: "You have already reviewed this. Edit your review above instead.",
     SiteNotFound: "Site not found",
     SiteNotFoundText: "This page needs one of the sites from the list. Go back to the sites page and choose one.",
     PhotoCredit: "Photo",
@@ -297,6 +327,26 @@ const translate = {
     AdminTabUsers: "Accounts",
     AdminTabFavourites: "Favourites",
     AdminTabMessages: "Messages",
+    AdminTabReviews: "Reviews",
+    AdminReviewNone: "No reviews have been written yet.",
+    AdminReviewApprove: "Approve",
+    AdminReviewHide: "Hide",
+    AdminReviewDelete: "Delete",
+    AdminReviewDeleteConfirm: "Delete this review for good?",
+    AdminReviewApproved: "The review is on the site now.",
+    AdminReviewHiddenMsg: "The review is hidden.",
+    AdminReviewDeleted: "The review is gone.",
+    AdminReviewFilterPending: "Waiting",
+    AdminReviewFilterApproved: "On the site",
+    AdminReviewFilterHidden: "Hidden",
+    AdminReviewOnSite: "On",
+    StatusReviewPending: "Waiting",
+    StatusReviewApproved: "On the site",
+    StatusReviewHidden: "Hidden",
+    AdminTourMapTitle: "Meeting point on the map",
+    AdminTourLat: "Latitude",
+    AdminTourLng: "Longitude",
+    AdminTourCoordsHint: "Optional. Leave both empty and the map shows the first site on the tour.",
     AdminRefresh: "Refresh",
     AdminStatToday: "Bookings today",
     AdminStatWeek: "Bookings this week",
@@ -557,11 +607,41 @@ const translate = {
     HoursLastEntry: "آخر دخول",
     HoursSource: "المصدر",
     HoursChecked: "آخر تحديث",
-    MapNote: "الخريطة من خرائط جوجل.",
+    MapNote: "الخريطة من OpenStreetMap.",
     MapOpenLarge: "افتح خريطة أكبر",
     OpenInMaps: "افتح في خرائط جوجل",
     BackToSites: "كل المواقع التراثية",
     MapTitle: "خريطة الموقع",
+    GetDirections: "الاتجاهات",
+    MapUnavailable: "الخريطة مش راضية تتحمل هنا. استخدم اللينك اللي تحت.",
+    TourMapTitle: "مكان التجمع",
+    ReviewTitle: "التقييمات",
+    ReviewNone: "لسه مفيش تقييمات",
+    ReviewOne: "تقييم واحد",
+    ReviewCount: "{count} تقييم",
+    ReviewAverage: "{rating} من ٥، من {count}",
+    ReviewOutOf: "{rating} من ٥",
+    ReviewWrite: "اكتب تقييمك",
+    ReviewYourRating: "تقييمك",
+    ReviewStarsOf: "{count} من ٥ نجوم",
+    ReviewCommentLabel: "تعليقك (اختياري)",
+    ReviewCommentHint: "سطر أو اتنين عن زيارتك. لحد ٦٠٠ حرف.",
+    ReviewSubmit: "ابعت التقييم",
+    ReviewUpdate: "عدّل تقييمي",
+    ReviewYourReview: "تقييمك",
+    ReviewYours: "تقييمك",
+    ReviewVisitor: "زائر",
+    ReviewWaiting: "مستني الموافقة",
+    ReviewHidden: "مخفي",
+    ReviewSignInPrompt: "سجّل دخول عشان تكتب تقييم.",
+    ReviewSignInAction: "تسجيل الدخول",
+    ReviewEmpty: "لسه مفيش تقييمات. كن أول واحد يقول رأيه.",
+    ReviewsLoading: "بيحمّل التقييمات…",
+    ReviewThanks: "شكرًا. تقييمك مستني موافقة صاحب الموقع.",
+    ReviewEditNote: "لو عدّلت تقييمك، بيرجع للمراجعة تاني.",
+    ErrReviewRating: "اختار تقييم من نجمة لخمس نجوم.",
+    ErrReviewComment: "خلي التعليق ٦٠٠ حرف أو أقل.",
+    ErrReviewExists: "انت قيّمت المكان ده قبل كده. عدّل تقييمك من الفورم اللي فوق.",
     SiteNotFound: "الموقع غير موجود",
     SiteNotFoundText: "الصفحة دي محتاجة موقع من القائمة. ارجع لصفحة المواقع واختار واحد.",
     PhotoCredit: "الصورة",
@@ -757,6 +837,26 @@ const translate = {
     AdminTabUsers: "الحسابات",
     AdminTabFavourites: "المفضلة",
     AdminTabMessages: "الرسائل",
+    AdminTabReviews: "التقييمات",
+    AdminReviewNone: "لسه محدش كتب تقييم.",
+    AdminReviewApprove: "موافقة",
+    AdminReviewHide: "إخفاء",
+    AdminReviewDelete: "حذف",
+    AdminReviewDeleteConfirm: "تحذف التقييم ده نهائي؟",
+    AdminReviewApproved: "التقييم بقى على الموقع.",
+    AdminReviewHiddenMsg: "التقييم اتخفي.",
+    AdminReviewDeleted: "التقييم اتحذف.",
+    AdminReviewFilterPending: "مستني",
+    AdminReviewFilterApproved: "على الموقع",
+    AdminReviewFilterHidden: "مخفي",
+    AdminReviewOnSite: "على",
+    StatusReviewPending: "مستني",
+    StatusReviewApproved: "على الموقع",
+    StatusReviewHidden: "مخفي",
+    AdminTourMapTitle: "نقطة التجمع على الخريطة",
+    AdminTourLat: "خط العرض",
+    AdminTourLng: "خط الطول",
+    AdminTourCoordsHint: "اختياري. لو سبتهم فاضيين، الخريطة بتعرض أول موقع في الجولة.",
     AdminRefresh: "تحديث",
     AdminStatToday: "حجوزات النهاردة",
     AdminStatWeek: "حجوزات آخر ٧ أيام",
@@ -1313,6 +1413,7 @@ function siteCardHtml(site) {
             '</button>' +
           '</div>' +
           '<p class="card-meta">' + meta + '</p>' +
+          '<span class="card-rating" data-rating-site="' + escapeHtml(site.slug) + '" hidden></span>' +
           '<h4><a class="card-title-link" href="' + url + '">' + name + '</a></h4>' +
           '<div class="card-desc"><p>' + summary + '</p></div>' +
         '</div>' +
@@ -1324,6 +1425,23 @@ function siteCardHtml(site) {
       '</article>' +
     '</div>';
 }
+
+/* the average on a card comes from the reviews the owner has approved; the
+   block itself lives in JS/reviews.js, which announces the numbers when they
+   arrive, so this only has to fill them in */
+function paintCardRatings() {
+  var reviews = window.RahlatReviews;
+  if (!reviews) {
+    return;
+  }
+  document.querySelectorAll("[data-rating-site]").forEach(function (node) {
+    var line = reviews.ratingLine("site", node.getAttribute("data-rating-site"));
+    node.textContent = line;
+    node.hidden = !line;
+  });
+}
+
+document.addEventListener("rahlat:reviews-summary", paintCardRatings);
 
 function renderSiteCards(list) {
   var grid = document.getElementById("siteGrid");
@@ -1337,6 +1455,7 @@ function renderSiteCards(list) {
   });
   grid.innerHTML = html;
   applyPlaceholders(grid);
+  paintCardRatings();
   updateFavCount();
   /* a search rebuilds the grid on every keystroke, so those cards are shown
      straight away; the fade-up belongs to the first pass down the page */
@@ -1427,6 +1546,7 @@ function featuredCardHtml(site) {
       '</div>' +
       '<div class="featured-body">' +
         '<p class="featured-kicker">' + meta + '</p>' +
+        '<span class="card-rating" data-rating-site="' + escapeHtml(site.slug) + '" hidden></span>' +
         '<h3><a href="' + url + '">' + name + '</a></h3>' +
         '<p class="featured-text">' + summary + '</p>' +
         '<a class="featured-link" href="' + url + '">' + escapeHtml(t("Readmore")) +

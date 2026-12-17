@@ -1,0 +1,401 @@
+/* Reviews: the stars, the average, the form and the list, on a heritage site
+   page and on a tour page, plus the small line the cards carry. Colours come
+   from the palette in CSS/style.css, so both themes match the rest of the
+   site. */
+
+/* ---------- the line on a card ---------- */
+
+.card-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--Orange-ink);
+  letter-spacing: 0.01em;
+}
+
+.dark-mode .card-rating {
+  color: #ffc167;
+}
+
+/* ---------- the block on a page ---------- */
+
+.review-block {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.review-head h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.review-score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 600;
+  color: var(--Muted-ink);
+}
+
+.review-stars {
+  display: inline-flex;
+  gap: 0.12em;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.review-star {
+  color: #d3dbe6;
+}
+
+.review-star.is-on {
+  color: var(--Orange-color);
+}
+
+.review-form-host {
+  border-top: 1px solid #e8eef5;
+  padding-top: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.review-invite {
+  margin: 0;
+  color: var(--Muted-ink);
+}
+
+.review-invite a {
+  color: var(--Orange-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.review-invite a:hover,
+.review-invite a:focus {
+  text-decoration: underline;
+}
+
+.review-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.review-form__title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.review-rating {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.review-star-btn {
+  border: 0;
+  background: none;
+  padding: 0.1rem 0.15rem;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: #d3dbe6;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.review-star-btn:hover,
+.review-star-btn:focus-visible {
+  transform: translateY(-1px);
+  color: #f6b95a;
+}
+
+.review-star-btn.is-on {
+  color: var(--Orange-color);
+}
+
+.review-comment .form-label {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.review-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-form__note {
+  font-size: 0.85rem;
+  color: var(--Muted-ink);
+}
+
+.review-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.review-row {
+  border: 1px solid #e8eef5;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: #fbfdff;
+}
+
+.review-row--mine {
+  border-color: rgba(248, 132, 9, 0.5);
+  background: #fff8ee;
+}
+
+.review-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.review-row__who {
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.review-row__when {
+  margin-inline-start: auto;
+  font-size: 0.8rem;
+  color: var(--Muted-ink);
+}
+
+.review-row__stars {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
+}
+
+.review-row__of {
+  font-size: 0.8rem;
+  color: var(--Muted-ink);
+}
+
+.review-row__text {
+  margin: 0;
+  color: #33415c;
+  line-height: 1.65;
+}
+
+.review-pill {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: #eef3f9;
+  color: var(--Muted-ink);
+}
+
+.review-pill--mine {
+  background: rgba(248, 132, 9, 0.16);
+  color: var(--Orange-ink);
+}
+
+.review-pill--pending {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+
+.review-pill--hidden {
+  background: #f3e9e9;
+  color: #8a2f2f;
+}
+
+.review-empty,
+.review-loading {
+  margin: 0;
+  color: var(--Muted-ink);
+}
+
+/* ---------- the dark theme ---------- */
+
+.dark-mode .review-block {
+  background: #15181d;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.dark-mode .review-head h2,
+.dark-mode .review-row__who,
+.dark-mode .review-form__title {
+  color: #eef2f8;
+}
+
+.dark-mode .review-score,
+.dark-mode .review-row__when,
+.dark-mode .review-row__of,
+.dark-mode .review-empty,
+.dark-mode .review-loading,
+.dark-mode .review-form__note,
+.dark-mode .review-invite {
+  color: #9aa7bd;
+}
+
+.dark-mode .review-form-host {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .review-row {
+  background: #1b1f26;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .review-row--mine {
+  border-color: rgba(248, 132, 9, 0.6);
+  background: #221c12;
+}
+
+.dark-mode .review-row__text {
+  color: #c3ccd9;
+}
+
+.dark-mode .review-star {
+  color: #3a4250;
+}
+
+.dark-mode .review-star.is-on {
+  color: var(--Orange-color);
+}
+
+.dark-mode .review-star-btn {
+  color: #3a4250;
+}
+
+.dark-mode .review-star-btn.is-on {
+  color: var(--Orange-color);
+}
+
+.dark-mode .review-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: #c3ccd9;
+}
+
+.dark-mode .review-pill--pending {
+  background: rgba(248, 132, 9, 0.18);
+  color: #ffc167;
+}
+
+.dark-mode .review-pill--hidden {
+  background: rgba(220, 90, 90, 0.18);
+  color: #f2a9a9;
+}
+
+.dark-mode .review-invite a {
+  color: #ffc167;
+}
+
+/* ---------- the dashboard's Reviews tab ---------- */
+
+.admin-review {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: start;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e8eef5;
+  border-radius: 12px;
+  background: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.admin-review__main {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-review__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+}
+
+.admin-review__target {
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.admin-review__meta {
+  font-size: 0.8rem;
+  color: var(--Muted-ink);
+}
+
+.admin-review__text {
+  margin: 0;
+  color: #33415c;
+  line-height: 1.6;
+}
+
+.admin-review__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.dark-mode .admin-review {
+  background: #15181d;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .admin-review__target {
+  color: #eef2f8;
+}
+
+.dark-mode .admin-review__text {
+  color: #c3ccd9;
+}
+
+.dark-mode .admin-review__meta {
+  color: #9aa7bd;
+}
+
+@media (max-width: 767.98px) {
+  .admin-review {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-review__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- the average in the hero of a site or a tour ---------- */
+
+.site-hero-rating {
+  margin: 0.6rem 0 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.site-hero .site-hero-rating,
+.fav-hero .site-hero-rating {
+  color: #ffd9a3;
+}
+
+.dark-mode .site-hero .site-hero-rating,
+.dark-mode .fav-hero .site-hero-rating {
+  color: #ffd9a3;
+}

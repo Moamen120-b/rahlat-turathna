@@ -24,6 +24,7 @@
     messages: [],
     tours: [],
     sessions: [],
+    reviews: [],
     loading: false
   };
 
@@ -46,7 +47,11 @@
     to: document.getElementById("adminTo"),
     clear: document.getElementById("adminClear"),
     refresh: document.getElementById("adminRefresh"),
-    msgFilter: document.getElementById("adminMsgFilter")
+    msgFilter: document.getElementById("adminMsgFilter"),
+    revCount: document.getElementById("adminRevCount"),
+    reviews: document.getElementById("adminReviews"),
+    revFilter: document.getElementById("adminRevFilter"),
+    revBadge: document.getElementById("adminRevBadge")
   };
 
   function lang() {
@@ -382,6 +387,174 @@
     }).join("");
   }
 
+  /* ---------- reviews ----------
+     A new review is written as 'pending' and stays off the site until it is
+     approved here. Approving, hiding and deleting are the three things the
+     owner does; the numbers on the cards follow by themselves. */
+
+  function reviewStatusKey(status) {
+    if (status === "approved") {
+      return "StatusReviewApproved";
+    }
+    return status === "hidden" ? "StatusReviewHidden" : "StatusReviewPending";
+  }
+
+  function reviewTargetName(row) {
+    if (row.tour_id) {
+      var tour = state.tours.filter(function (item) {
+        return item.id === row.tour_id;
+      })[0];
+      return tour ? tourTitle(tour) : t("AdminReviewOnTour");
+    }
+    return siteName(row.site_slug, row.site_slug || "");
+  }
+
+  function reviewStars(rating) {
+    if (window.RahlatReviews && typeof window.RahlatReviews.stars === "function") {
+      return window.RahlatReviews.stars(rating);
+    }
+    return escapeHtml(String(rating) + " / 5");
+  }
+
+  function filteredReviews() {
+    var filter = els.revFilter ? els.revFilter.value : "";
+    if (!filter) {
+      return state.reviews;
+    }
+    return state.reviews.filter(function (row) {
+      return row.status === filter;
+    });
+  }
+
+  function paintReviewBadge() {
+    var waiting = state.reviews.filter(function (row) {
+      return row.status === "pending";
+    }).length;
+    if (!els.revBadge) {
+      return;
+    }
+    els.revBadge.textContent = String(waiting);
+    els.revBadge.hidden = waiting === 0;
+  }
+
+  function renderReviews() {
+    if (!els.reviews) {
+      return;
+    }
+
+    var rows = filteredReviews();
+    if (els.revCount) {
+      els.revCount.textContent = t("AdminTabReviews") + ": " + rows.length;
+    }
+
+    if (!rows.length) {
+      els.reviews.innerHTML = '<p class="bookings-empty">' + escapeHtml(t("AdminReviewNone")) + "</p>";
+      return;
+    }
+
+    els.reviews.innerHTML = rows.map(function (row) {
+      var actions = "";
+      if (row.status !== "approved") {
+        actions += '<button type="button" class="btn btn-outline-success rounded-pill btn-sm" data-rev-approve="' +
+          escapeHtml(row.id) + '">' + escapeHtml(t("AdminReviewApprove")) + "</button>";
+      }
+      if (row.status !== "hidden") {
+        actions += '<button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" data-rev-hide="' +
+          escapeHtml(row.id) + '">' + escapeHtml(t("AdminReviewHide")) + "</button>";
+      }
+      actions += '<button type="button" class="btn btn-outline-danger rounded-pill btn-sm" data-rev-delete="' +
+        escapeHtml(row.id) + '">' + escapeHtml(t("AdminReviewDelete")) + "</button>";
+
+      var tone = row.status === "approved" ? "confirmed" : row.status === "hidden" ? "cancelled" : "pending";
+      var comment = String(row.comment || "").trim();
+
+      return '<article class="admin-review" data-review-id="' + escapeHtml(row.id) + '">' +
+        '<div class="admin-review__main">' +
+          '<div class="admin-review__top">' +
+            '<span class="admin-review__target">' + escapeHtml(reviewTargetName(row)) + "</span>" +
+            '<span class="status-pill status-pill--' + tone + '">' +
+              escapeHtml(t(reviewStatusKey(row.status))) + "</span>" +
+          "</div>" +
+          '<div class="admin-review__meta">' + reviewStars(row.rating) +
+            " &middot; " + escapeHtml(row.author_name || "") +
+            " &middot; " + escapeHtml(formatStamp(row.created_at, true)) + "</div>" +
+          (comment ? '<p class="admin-review__text">' + escapeHtml(comment) + "</p>" : "") +
+        "</div>" +
+        '<div class="admin-review__actions">' + actions + "</div>" +
+      "</article>";
+    }).join("");
+  }
+
+  function setReview(id, status, doneKey) {
+    return backend.reviews.setStatus(id, status).then(function (res) {
+      if (!res || !res.ok) {
+        window.RahlatToast(t((res && res.error) || "ErrGeneric"));
+        return;
+      }
+      state.reviews = state.reviews.map(function (row) {
+        if (row.id !== id) {
+          return row;
+        }
+        var next = {};
+        Object.keys(row).forEach(function (key) {
+          next[key] = row[key];
+        });
+        next.status = status;
+        return next;
+      });
+      window.RahlatToast(t(doneKey));
+      renderReviews();
+      paintReviewBadge();
+    });
+  }
+
+  if (els.revFilter) {
+    els.revFilter.addEventListener("change", renderReviews);
+  }
+
+  if (els.reviews) {
+    els.reviews.addEventListener("click", function (event) {
+      var target = event.target.closest ? event.target.closest("[data-rev-approve], [data-rev-hide], [data-rev-delete]") : null;
+      if (!target) {
+        return;
+      }
+      var approve = target.getAttribute("data-rev-approve");
+      var hide = target.getAttribute("data-rev-hide");
+      var remove = target.getAttribute("data-rev-delete");
+
+      target.disabled = true;
+      if (approve) {
+        setReview(approve, "approved", "AdminReviewApproved").then(function () {
+          target.disabled = false;
+        });
+        return;
+      }
+      if (hide) {
+        setReview(hide, "hidden", "AdminReviewHiddenMsg").then(function () {
+          target.disabled = false;
+        });
+        return;
+      }
+      if (!window.confirm(t("AdminReviewDeleteConfirm"))) {
+        target.disabled = false;
+        return;
+      }
+      backend.reviews.remove(remove).then(function (res) {
+        target.disabled = false;
+        if (!res || !res.ok) {
+          window.RahlatToast(t((res && res.error) || "ErrGeneric"));
+          return;
+        }
+        state.reviews = state.reviews.filter(function (row) {
+          return row.id !== remove;
+        });
+        window.RahlatToast(t("AdminReviewDeleted"));
+        renderReviews();
+        paintReviewBadge();
+      });
+    });
+  }
+
   /* ---------- tabs ---------- */
 
   function showTab(name) {
@@ -410,8 +583,11 @@
       renderMessages();
     } else if (state.tab === "tours") {
       renderTours();
+    } else if (state.tab === "reviews") {
+      renderReviews();
     }
     renderOverview();
+    paintReviewBadge();
   }
 
   /* ---------- loading ---------- */
@@ -431,7 +607,8 @@
       backend.admin.listFavorites(),
       backend.messages.list(),
       backend.tours.listAll(),
-      backend.tours.listAllSessions()
+      backend.tours.listAllSessions(),
+      backend.reviews.listAll()
     ]).then(function (results) {
       state.loading = false;
       var bookings = results[0];
@@ -440,6 +617,7 @@
       var messages = results[3];
       var tours = results[4];
       var sessions = results[5];
+      var reviews = results[6];
 
       if (!bookings || !bookings.ok) {
         say(t("AdminLoadFailed"), false);
@@ -453,6 +631,7 @@
       state.messages = messages && messages.ok ? messages.data || [] : [];
       state.tours = tours && tours.ok ? tours.data || [] : [];
       state.sessions = sessions && sessions.ok ? sessions.data || [] : [];
+      state.reviews = reviews && reviews.ok ? reviews.data || [] : [];
 
       fillSiteFilter();
       app.hidden = false;
@@ -613,6 +792,8 @@
     currency: document.getElementById("tCurrency"),
     meetEn: document.getElementById("tMeetEn"),
     meetAr: document.getElementById("tMeetAr"),
+    lat: document.getElementById("tLat"),
+    lng: document.getElementById("tLng"),
     inclEn: document.getElementById("tInclEn"),
     inclAr: document.getElementById("tInclAr"),
     photo: document.getElementById("tPhoto")
@@ -815,6 +996,10 @@
     tourForm.currency.value = tour ? tour.currency || "EGP" : "EGP";
     tourForm.meetEn.value = tour ? tour.meeting_point_en || "" : "";
     tourForm.meetAr.value = tour ? tour.meeting_point_ar || "" : "";
+    tourForm.lat.value = tour && tour.meeting_lat !== null && tour.meeting_lat !== undefined
+      ? String(tour.meeting_lat) : "";
+    tourForm.lng.value = tour && tour.meeting_lng !== null && tour.meeting_lng !== undefined
+      ? String(tour.meeting_lng) : "";
     tourForm.inclEn.value = tour ? tour.included_en || "" : "";
     tourForm.inclAr.value = tour ? tour.included_ar || "" : "";
     tourForm.photo.value = tour ? tour.photo_url || "" : "";
@@ -925,6 +1110,8 @@
       currency: tourForm.currency.value.trim().toUpperCase() || "EGP",
       meeting_point_en: tourForm.meetEn.value.trim(),
       meeting_point_ar: tourForm.meetAr.value.trim(),
+      meeting_lat: tourForm.lat && tourForm.lat.value.trim() !== "" ? Number(tourForm.lat.value) : null,
+      meeting_lng: tourForm.lng && tourForm.lng.value.trim() !== "" ? Number(tourForm.lng.value) : null,
       included_en: tourForm.inclEn.value.trim(),
       included_ar: tourForm.inclAr.value.trim(),
       photo_url: tourForm.photo.value.trim(),

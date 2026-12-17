@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="CSS/css/all.min.css">
   <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="CSS/tours.css">
+  <link rel="stylesheet" href="CSS/reviews.css">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="img/Logo-1.png">
 </head>
@@ -167,6 +168,11 @@
               <button type="button" class="admin-tab" data-tab="tours" role="tab" aria-selected="false">
                 <i class="fa-solid fa-route" aria-hidden="true"></i>
                 <span data-translate="AdminTabTours">Tours</span>
+              </button>
+              <button type="button" class="admin-tab" data-tab="reviews" role="tab" aria-selected="false">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span data-translate="AdminTabReviews">Reviews</span>
+                <span class="admin-tab__badge" id="adminRevBadge" hidden>0</span>
               </button>
               <button type="button" class="admin-tab" data-tab="users" role="tab" aria-selected="false">
                 <i class="fa-solid fa-users" aria-hidden="true"></i>
@@ -331,6 +337,20 @@
                   </div>
 
                   <div class="tour-field">
+                    <label for="tLat" data-translate="AdminTourLat">Latitude</label>
+                    <input type="number" class="form-control form-control-sm bidi-ltr" id="tLat" step="0.000001"
+                      min="-90" max="90" placeholder="30.054510">
+                  </div>
+                  <div class="tour-field">
+                    <label for="tLng" data-translate="AdminTourLng">Longitude</label>
+                    <input type="number" class="form-control form-control-sm bidi-ltr" id="tLng" step="0.000001"
+                      min="-180" max="180" placeholder="31.264342">
+                  </div>
+                  <div class="tour-field tour-field--full">
+                    <span class="tour-field__hint" data-translate="AdminTourCoordsHint">Optional. Leave both empty and the map shows the first site on the tour.</span>
+                  </div>
+
+                  <div class="tour-field">
                     <label for="tInclEn" data-translate="AdminTourIncluded">What is included</label>
                     <textarea class="form-control form-control-sm" id="tInclEn" rows="4" maxlength="2000"></textarea>
                     <span class="tour-field__hint" data-translate="AdminTourIncludedHint">One item per line.</span>
@@ -385,6 +405,22 @@
 
               <p class="tour-field__hint" id="tourOpenFirst" hidden data-translate="AdminTourOpenFirst">Save the tour first, then add its dates.</p>
             </div>
+          </section>
+
+          <section class="admin-panel" data-panel="reviews" hidden>
+            <div class="admin-filters">
+              <label class="admin-filter">
+                <span data-translate="AdminShow">Show</span>
+                <select class="form-select form-select-sm" id="adminRevFilter">
+                  <option value="" data-translate="AdminFilterAll">All</option>
+                  <option value="pending" data-translate="AdminReviewFilterPending">Waiting</option>
+                  <option value="approved" data-translate="AdminReviewFilterApproved">On the site</option>
+                  <option value="hidden" data-translate="AdminReviewFilterHidden">Hidden</option>
+                </select>
+              </label>
+            </div>
+            <p class="admin-count" id="adminRevCount"></p>
+            <div id="adminReviews"></div>
           </section>
 
           <section class="admin-panel" data-panel="users" hidden>
@@ -477,6 +513,7 @@
   <script src="JS/backend.js"></script>
   <script src="JS/image-placeholders.js"></script>
   <script src="JS/main.js"></script>
+  <script src="JS/reviews.js"></script>
   <script src="JS/sites.js"></script>
   <script src="JS/bookings-view.js"></script>
   <script src="JS/admin.js"></script>

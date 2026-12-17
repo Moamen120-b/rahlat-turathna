@@ -58,8 +58,12 @@
     location: document.getElementById("siteLocation"),
     hours: document.getElementById("siteHours"),
     mapLink: document.getElementById("siteMapLink"),
-    mapFrame: document.getElementById("siteMapFrame"),
+    map: document.getElementById("siteMap"),
+    mapCard: document.getElementById("mapCard"),
+    mapDirections: document.getElementById("siteMapDirections"),
     mapOpen: document.getElementById("siteMapOpen"),
+    rating: document.getElementById("siteRating"),
+    reviews: document.getElementById("siteReviews"),
     book: document.getElementById("siteBook"),
     fav: document.getElementById("siteFav"),
     favLabel: document.getElementById("siteFavLabel"),
@@ -121,20 +125,57 @@
     els.hours.innerHTML = html;
   }
 
-  /* Google Maps embed, built from the mapQuery of the site; the link below the
-     frame stays usable when the page is opened offline */
+  /* the map, from the coordinates in JS/sites.js: OpenStreetMap tiles, so
+     there is no key to pay for and no account to keep. The button under it
+     opens the route in the visitor's own maps app. */
   function renderMap(lang) {
-    if (!els.mapFrame) {
-      return;
+    var coords = site.coords || null;
+    var canMap = Boolean(coords) && Boolean(window.RahlatMap) &&
+      window.RahlatMap.usable(coords.lat, coords.lng);
+
+    if (els.mapCard) {
+      els.mapCard.hidden = !canMap;
     }
-    var query = site.mapQuery || site.name[lang];
-    els.mapFrame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(query) +
-      "&z=15&hl=" + lang + "&output=embed";
-    els.mapFrame.title = t("MapTitle") + ": " + site.name[lang];
     if (els.mapOpen) {
-      els.mapOpen.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+      els.mapOpen.href = "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(site.mapQuery || site.name[lang]);
       els.mapOpen.setAttribute("aria-label", t("MapOpenLarge") + ": " + site.name[lang]);
     }
+    if (!canMap) {
+      return;
+    }
+
+    if (els.mapDirections) {
+      els.mapDirections.href = window.RahlatMap.directions(coords.lat, coords.lng);
+      els.mapDirections.setAttribute("aria-label", t("GetDirections") + ": " + site.name[lang]);
+    }
+
+    window.RahlatMap.show(els.map, {
+      lat: coords.lat,
+      lng: coords.lng,
+      label: site.name[lang],
+      zoom: 16
+    });
+  }
+
+  /* ---------- the reviews of this site ---------- */
+
+  var reviewsMounted = false;
+
+  function paintRating() {
+    if (!els.rating || !window.RahlatReviews || !site) {
+      return;
+    }
+    els.rating.textContent = window.RahlatReviews.ratingLine("site", site.slug) || t("ReviewNone");
+    els.rating.hidden = false;
+  }
+
+  function mountReviews() {
+    if (reviewsMounted || !els.reviews || !window.RahlatReviews || !site) {
+      return;
+    }
+    reviewsMounted = true;
+    window.RahlatReviews.mount({ host: els.reviews, kind: "site", site_slug: site.slug });
   }
 
   /* ---------- the gallery ----------
@@ -653,6 +694,8 @@
     els.location.textContent = site.location[lang];
     renderHours(lang);
     renderMap(lang);
+    paintRating();
+    mountReviews();
 
     els.mapLink.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(site.mapQuery);
     els.mapLink.setAttribute("aria-label", t("OpenInMaps") + ": " + site.name[lang]);
@@ -685,5 +728,6 @@
   }
 
   document.addEventListener("rahlat:lang", render);
+  document.addEventListener("rahlat:reviews-summary", paintRating);
   render();
 })();

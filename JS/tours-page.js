@@ -152,6 +152,7 @@
       media +
       '<div class="tour-card__body">' +
         '<div class="tour-meta">' + chips + "</div>" +
+        '<span class="card-rating" data-rating-tour="' + escapeHtml(tour.id) + '" hidden></span>' +
         '<h2 class="tour-card__title"><a href="' + url + '">' + escapeHtml(title) + "</a></h2>" +
         (summary ? '<p class="tour-card__summary">' + escapeHtml(summary) + "</p>" : "") +
         '<div class="tour-card__foot">' +
@@ -167,6 +168,20 @@
     "</article>";
   }
 
+  /* the average of the approved reviews, filled in as soon as JS/reviews.js
+     has them: the numbers come from the database, not from this page */
+  function paintRatings() {
+    var reviews = window.RahlatReviews;
+    if (!reviews) {
+      return;
+    }
+    grid.querySelectorAll("[data-rating-tour]").forEach(function (node) {
+      var line = reviews.ratingLine("tour", node.getAttribute("data-rating-tour"));
+      node.textContent = line;
+      node.hidden = !line;
+    });
+  }
+
   function render() {
     if (!tours.length) {
       grid.innerHTML = "";
@@ -179,6 +194,7 @@
       empty.hidden = true;
     }
     grid.innerHTML = tours.map(cardHtml).join("");
+    paintRatings();
     if (window.applyPlaceholders) {
       window.applyPlaceholders(grid);
     }
@@ -224,6 +240,7 @@
   }
 
   document.addEventListener("rahlat:lang", render);
+  document.addEventListener("rahlat:reviews-summary", paintRatings);
 
   load();
 })();

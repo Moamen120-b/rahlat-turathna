@@ -631,3 +631,188 @@ where t.slug = 'muizz-street-walk'
 --    from public.tour_sessions s join public.tours t on t.id = s.tour_id
 --    order by s.starts_at;
 -- ============================================================================
+
+-- ============================================================================
+--  REVIEWS: a visitor rates a heritage site or a tour, and the owner approves
+--
+--  Run this block once, after the tables above, in the same SQL Editor.
+--  It is safe to run again later: every step checks before it changes anything.
+--
+--  What it creates:
+--    public.reviews          one row per rating, about a site or a tour
+--    public.review_summary() the average and the count of the approved ones,
+--                            in one call for every card on a page
+--
+--  A new review starts as 'pending' and stays off the site until the owner
+--  approves it in the dashboard's Reviews tab. The trigger below writes the
+--  status and the author's name itself, so a visitor cannot approve his own
+--  review or sign it with someone else's name.
+-- ============================================================================
+
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  site_slug text,
+  tour_id uuid references public.tours (id) on delete cascade,
+  rating integer not null check (rating between 1 and 5),
+  comment text check (comment is null or char_length(comment) <= 600),
+  author_name text,
+  status text not null default 'pending' check (status in ('pending', 'approved', 'hidden')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- a review is about one site or one tour, never both and never neither
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'reviews_one_target' and conrelid = 'public.reviews'::regclass
+  ) then
+    alter table public.reviews
+      add constraint reviews_one_target check ((site_slug is not null) <> (tour_id is not null));
+  end if;
+end;
+$$;
+
+-- one review per visitor per place; writing a second one edits the first
+create unique index if not exists reviews_one_per_site on public.reviews (user_id, site_slug)
+  where site_slug is not null;
+create unique index if not exists reviews_one_per_tour on public.reviews (user_id, tour_id)
+  where tour_id is not null;
+
+create index if not exists reviews_site_idx on public.reviews (site_slug, status);
+create index if not exists reviews_tour_idx on public.reviews (tour_id, status);
+create index if not exists reviews_status_idx on public.reviews (status, created_at desc);
+
+alter table public.reviews enable row level security;
+
+-- the status and the name are written here, not by the page: a new review is
+-- always pending, and a visitor who edits his own review sends it back to the
+-- queue. The owner changing only the status keeps the status he chose.
+create or replace function public.stamp_review()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.user_id := coalesce(auth.uid(), new.user_id);
+    new.status := 'pending';
+  elsif new.user_id = auth.uid() and not public.is_admin()
+    and (new.rating is distinct from old.rating
+      or coalesce(new.comment, '') is distinct from coalesce(old.comment, '')) then
+    new.status := 'pending';
+  end if;
+
+  select coalesce(nullif(btrim(p.full_name), ''), split_part(coalesce(p.email, ''), '@', 1))
+    into new.author_name
+  from public.profiles p
+  where p.id = new.user_id;
+
+  if new.author_name is null or btrim(new.author_name) = '' then
+    new.author_name := 'Visitor';
+  end if;
+
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists reviews_stamp on public.reviews;
+create trigger reviews_stamp
+  before insert or update on public.reviews
+  for each row execute function public.stamp_review();
+
+-- the approved reviews are public: a signed-out visitor reads them too. A
+-- visitor also reads back his own review, whatever its status, so the page can
+-- say that it is waiting; the owner reads every one.
+drop policy if exists "reviews read approved or own" on public.reviews;
+create policy "reviews read approved or own" on public.reviews
+  for select to anon, authenticated
+  using (status = 'approved' or user_id = auth.uid() or public.is_admin());
+
+drop policy if exists "reviews add own" on public.reviews;
+create policy "reviews add own" on public.reviews
+  for insert to authenticated
+  with check (user_id = auth.uid() and status = 'pending');
+
+drop policy if exists "reviews update own or admins" on public.reviews;
+create policy "reviews update own or admins" on public.reviews
+  for update to authenticated
+  using (user_id = auth.uid() or public.is_admin())
+  with check (user_id = auth.uid() or public.is_admin());
+
+drop policy if exists "reviews delete own or admins" on public.reviews;
+create policy "reviews delete own or admins" on public.reviews
+  for delete to authenticated
+  using (user_id = auth.uid() or public.is_admin());
+
+grant select on public.reviews to anon, authenticated;
+grant insert, update, delete on public.reviews to authenticated;
+
+-- the average and the number of reviews behind it, for every site and every
+-- tour at once: one call paints the cards, the site pages and the tour pages
+create or replace function public.review_summary()
+returns table (site_slug text, tour_id uuid, average numeric, review_count bigint)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select r.site_slug,
+         r.tour_id,
+         round(avg(r.rating)::numeric, 2) as average,
+         count(*)::bigint as review_count
+  from public.reviews r
+  where r.status = 'approved'
+  group by r.site_slug, r.tour_id;
+$$;
+
+revoke all on function public.review_summary() from public;
+grant execute on function public.review_summary() to anon, authenticated;
+
+--  To check it worked:
+--
+--    select site_slug, tour_id, rating, status from public.reviews;
+--    select * from public.review_summary();
+
+-- ============================================================================
+--  WHERE A TOUR MEETS: the meeting point on a map
+--
+--  Run this block once, in the same SQL Editor. The two columns are optional:
+--  a tour without them shows the first site on its route instead.
+-- ============================================================================
+
+alter table public.tours add column if not exists meeting_lat double precision;
+alter table public.tours add column if not exists meeting_lng double precision;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'tours_meeting_lat_check' and conrelid = 'public.tours'::regclass
+  ) then
+    alter table public.tours
+      add constraint tours_meeting_lat_check check (meeting_lat is null or meeting_lat between -90 and 90);
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'tours_meeting_lng_check' and conrelid = 'public.tours'::regclass
+  ) then
+    alter table public.tours
+      add constraint tours_meeting_lng_check check (meeting_lng is null or meeting_lng between -180 and 180);
+  end if;
+end;
+$$;
+
+-- the example tour meets at the main gate of Al-Hakim Mosque
+update public.tours
+  set meeting_lat = 30.054510, meeting_lng = 31.264342
+  where slug = 'muizz-street-walk' and meeting_lat is null and meeting_lng is null;
+
+--  To check it worked:
+--
+--    select slug, meeting_lat, meeting_lng from public.tours;
+-- ============================================================================

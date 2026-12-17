@@ -2,7 +2,13 @@
    Loaded as a normal script (not fetch) so the site also works when a page is
    opened straight from disk with file://.
    Every page reads window.SITES: the cards on index.html, the site list in the
-   booking form, and site.html?slug=<slug>. */
+   booking form, and site.html?slug=<slug>.
+
+   coords is where the site is, in decimal degrees, for the map on its page and
+   for the directions button. They are the OpenStreetMap point of the building
+   (or, for the two that OpenStreetMap has no point for, of the alley the
+   Ministry of Tourism and Antiquities gives as the address), checked on
+   December 17, 2026 against en.wikipedia.org's coordinates where it has them. */
 
 window.SITES = [
   {
@@ -26,7 +32,8 @@ window.SITES = [
         credit: { author: "Wael Mostafa", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Mosque_MG_0823.jpg" } }
     ],
     location: { en: "Al-Muizz li-Din Allah Street, Al-Jamaliya, Historic Cairo", ar: "شارع المعز لدين الله، الجمالية، القاهرة التاريخية" },
-    mapQuery: "Al-Hakim Mosque Cairo"
+    mapQuery: "Al-Hakim Mosque Cairo",
+    coords: { lat: 30.05451, lng: 31.264342 },
   },
   {
     slug: "saladin-citadel",
@@ -50,6 +57,7 @@ window.SITES = [
     ],
     location: { en: "Salah El-Din Citadel, Al-Qalaa, Cairo", ar: "قلعة صلاح الدين، القلعة، القاهرة" },
     mapQuery: "Saladin Citadel Cairo",
+    coords: { lat: 30.0293, lng: 31.261583 },
     hours: {
       checked: "2026-12-15",
       daily: true,
@@ -93,7 +101,8 @@ window.SITES = [
         credit: { author: "Djehouty", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Al-Azhar_2019-11-02l.jpg" } }
     ],
     location: { en: "Al-Azhar Street, Al-Hussein, Cairo", ar: "شارع الأزهر، الحسين، القاهرة" },
-    mapQuery: "Al-Azhar Mosque Cairo"
+    mapQuery: "Al-Azhar Mosque Cairo",
+    coords: { lat: 30.045754, lng: 31.262678 },
   },
   {
     slug: "baybars-mosque",
@@ -116,7 +125,8 @@ window.SITES = [
         credit: { author: "R Prazeres", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Al-Zahir_Baybars_Mosque_in_Cairo_DSCF4253.jpg" } }
     ],
     location: { en: "Al-Zaher Baybars Square, Abbassia, Cairo", ar: "ميدان الظاهر بيبرس، العباسية، القاهرة" },
-    mapQuery: "Mosque of Al-Zahir Baybars Cairo"
+    mapQuery: "Mosque of Al-Zahir Baybars Cairo",
+    coords: { lat: 30.062371, lng: 31.263458 },
   },
   {
     slug: "gayer-anderson-museum",
@@ -140,6 +150,7 @@ window.SITES = [
     ],
     location: { en: "Ahmed Ibn Tulun Street, Al-Sayeda Zeinab, Cairo", ar: "شارع أحمد بن طولون، السيدة زينب، القاهرة" },
     mapQuery: "Gayer-Anderson Museum Cairo",
+    coords: { lat: 30.02838, lng: 31.250726 },
     hours: {
       checked: "2026-12-15",
       daily: true,
@@ -184,6 +195,7 @@ window.SITES = [
     ],
     location: { en: "Port Said Street, Bab El-Khalq, Cairo", ar: "شارع بورسعيد، باب الخلق، القاهرة" },
     mapQuery: "Museum of Islamic Art Cairo",
+    coords: { lat: 30.044789, lng: 31.252732 },
     hours: {
       checked: "2026-12-15",
       daily: true,
@@ -227,7 +239,8 @@ window.SITES = [
         credit: { author: "Sailko", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Cairo,_wikala_di_al-ghouri_02.jpg" } }
     ],
     location: { en: "Al-Ghuriya, Al-Muizz li-Din Allah Street, Historic Cairo", ar: "الغورية، شارع المعز لدين الله، القاهرة التاريخية" },
-    mapQuery: "Wikala of Al-Ghuri Cairo"
+    mapQuery: "Wikala of Al-Ghuri Cairo",
+    coords: { lat: 30.045663, lng: 31.260868 },
   },
   {
     slug: "wasila-house",
@@ -251,6 +264,7 @@ window.SITES = [
     ],
     location: { en: "Al-Sitt Wasila Alley, Al-Darb Al-Ahmar, Cairo", ar: "زقاق الست وسيلة، الدرب الأحمر، القاهرة" },
     mapQuery: "Beit Al-Sitt Wasila Cairo",
+    coords: { lat: 30.044982, lng: 31.262645 },
     hours: {
       checked: "2026-12-15",
       daily: true,
@@ -295,6 +309,7 @@ window.SITES = [
     ],
     location: { en: "Rawda Island, Cairo", ar: "جزيرة الروضة، القاهرة" },
     mapQuery: "Nilometer Rawda Island Cairo",
+    coords: { lat: 30.006932, lng: 31.225 },
     hours: {
       checked: "2026-12-15",
       daily: false,
@@ -338,7 +353,8 @@ window.SITES = [
         credit: { author: "Roland Unger", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:EsnaWikalaGedawiInside.jpg" } }
     ],
     location: { en: "Esna, Luxor Governorate", ar: "إسنا، محافظة الأقصر" },
-    mapQuery: "Al-Jeddawi Agency Esna Luxor"
+    mapQuery: "Al-Jeddawi Agency Esna Luxor",
+    coords: { lat: 25.294024, lng: 32.556097 },
   },
   {
     slug: "qaitbay-citadel",
@@ -362,6 +378,7 @@ window.SITES = [
     ],
     location: { en: "Anfoushi, Alexandria", ar: "الأنفوشي، الإسكندرية" },
     mapQuery: "Qaitbay Citadel Alexandria",
+    coords: { lat: 31.213679, lng: 29.885413 },
     hours: {
       checked: "2026-12-15",
       daily: true,
@@ -403,6 +420,7 @@ window.SITES = [
     ],
     location: { en: "Khashqadam Alley, Al-Ghuriya, Cairo", ar: "زقاق خشقدم، الغورية، القاهرة" },
     mapQuery: "Beit Gamal al-Din Al-Ghuriya Cairo",
+    coords: { lat: 30.043836, lng: 31.261181 },
     hours: {
       checked: "2026-12-15",
       daily: true,

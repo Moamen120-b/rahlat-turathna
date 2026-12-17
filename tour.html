@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="CSS/booking.css">
   <link rel="stylesheet" href="CSS/tours.css">
+  <link rel="stylesheet" href="CSS/map.css">
+  <link rel="stylesheet" href="CSS/reviews.css">
   <link rel="icon" href="img/Logo-1.png">
 </head>
 
@@ -149,6 +151,7 @@
         </a>
         <h1 id="tourTitle">&nbsp;</h1>
         <p id="tourSummary"></p>
+        <p class="site-hero-rating" id="tourRating" hidden></p>
       </div>
     </header>
 
@@ -176,6 +179,24 @@
               <section class="tour-block" id="tourSitesBlock" hidden>
                 <h2 data-translate="TourCovers">Sites on this tour</h2>
                 <div class="tour-sites" id="tourSites"></div>
+              </section>
+
+              <section class="tour-block" id="tourMapBlock" hidden>
+                <h2 data-translate="TourMapTitle">Where we meet</h2>
+                <div class="tour-map-block">
+                  <div class="place-map place-map--compact" id="tourMap" aria-busy="true" role="region"
+                    data-translate-aria="TourMapTitle"></div>
+                  <div class="tour-map-actions">
+                    <a class="btn btn-primary rounded-pill main-btn" id="tourDirections" href="tours.html"
+                      target="_blank" rel="noopener">
+                      <i class="fa-solid fa-diamond-turn-right me-1" aria-hidden="true"></i>
+                      <span data-translate="GetDirections">Directions</span>
+                    </a>
+                  </div>
+                  <p class="site-map-note mb-0">
+                    <span data-translate="MapNote">Map from OpenStreetMap.</span>
+                  </p>
+                </div>
               </section>
             </div>
 
@@ -242,6 +263,10 @@
               </div>
             </aside>
           </div>
+
+          <!-- the reviews of this tour, written by signed-in visitors and
+               shown once the owner approves them -->
+          <div id="tourReviews"></div>
         </div>
 
         <div class="tour-missing" id="tourMissing" hidden>
@@ -315,6 +340,8 @@
   <script src="JS/image-placeholders.js"></script>
   <script src="JS/main.js"></script>
   <script src="JS/sites.js"></script>
+  <script src="JS/map.js"></script>
+  <script src="JS/reviews.js"></script>
   <script src="JS/tour-page.js"></script>
 </body>
 
