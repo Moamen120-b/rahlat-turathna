@@ -114,3 +114,33 @@ page, marked done when answered).
 - **Contact messages** are stored in the `messages` table, so they are waiting
   for you on the dashboard instead of only in your mail app. Anyone may send
   one; only the allowlist may read them.
+
+## Forgot password
+
+The site has a full way back into an account:
+
+- `login.html` carries a **Forgot your password?** link.
+- `forgot-password.html` takes the email and asks Supabase to send the reset message.
+- `reset-password.html` is where the link in that message lands; it asks for the new
+  password twice and saves it with `auth.updateUser`.
+
+For the emailed link to land on the live site, two values in the dashboard must be right:
+
+1. **Authentication -> URL Configuration -> Site URL** must be
+   `https://moamen120-b.github.io/rahlat-turathna/`.
+2. **Authentication -> URL Configuration -> Redirect URLs** must list
+   `https://moamen120-b.github.io/rahlat-turathna/**` (the wildcard covers
+   `reset-password.html`).
+
+If the link opens a `localhost` page instead, the Site URL is still on its default.
+
+### How many reset emails the site can send
+
+On the free plan Supabase sends the account emails with its own mail service, and
+**Authentication -> Rate Limits -> emails per hour** is fixed at 2. So a sign-up
+confirmation and a password reset share two messages an hour for the whole project.
+Past that, the site tells the visitor to try again in an hour.
+
+To lift the limit, add your own SMTP server under **Authentication -> Emails -> SMTP
+Settings** (any mailbox or a service such as Resend, Brevo or Mailgun works), then
+raise **emails per hour** in Rate Limits. Nothing in the site's code changes.
