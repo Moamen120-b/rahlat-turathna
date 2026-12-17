@@ -22,9 +22,11 @@ are ready to take real accounts and bookings.
 2. Paste the whole of [`supabase-schema.sql`](supabase-schema.sql) and press
    **Run**.
 3. You should see "Success. No rows returned". The tables `profiles`,
-   `favorites`, `bookings`, `messages`, `admin_emails`, `tours` and
-   `tour_sessions` now exist, with the rules that keep one visitor's rows away
-   from another's, plus the function that books a seat on a tour.
+   `favorites`, `bookings`, `messages`, `admin_emails`, `tours`,
+   `tour_sessions`, `reviews` and `site_photos` now exist, with the rules that
+   keep one visitor's rows away from another's, plus the function that books a
+   seat on a tour. The `photos` storage bucket is created too, for the pictures
+   you upload yourself.
 
    Running the same file again later is safe: every step checks before it
    changes anything, so it never wipes a tour, a booking or an account.
@@ -203,6 +205,50 @@ A tour's meeting point is the two optional fields **Latitude** and **Longitude**
 in the tour editor. Leave both empty and the map shows the first site on the
 tour's route instead. To get the numbers, open the place in Google Maps, right
 click the exact spot and copy the pair: latitude first, then longitude.
+
+## Photos you upload yourself
+
+Every heritage site has a photo of its own in `JS/sites.js`. The **Site photos**
+tab of the dashboard (`admin.html`) lets you put a picture you took in front of
+it, and the **Tours** tab takes one for a tour.
+
+### Uploading a picture for a site
+
+1. Open `admin.html` and choose the **Site photos** tab. All twelve sites are
+   listed with the photo each one shows now, and whether it is the built-in
+   picture or yours.
+2. Press **Upload a photo** on the row you want. On a phone this opens the camera
+   and the gallery; on a computer it opens the file picker.
+3. Choose the picture. It is shrunk in the browser to at most 1600 pixels on the
+   long side and turned into a JPEG of a few hundred kilobytes, then uploaded. A
+   photo straight from a phone camera is five or six megabytes, so this is what
+   keeps the free storage roomy and the pages quick.
+4. The row switches to **Your photo**, and from the next load the site page, the
+   cards on the home page and the preview when the link is shared all show it.
+
+**Back to the built-in photo** deletes the uploaded file and its row, and the
+site shows its original picture again.
+
+### Uploading a picture for a tour
+
+Open the tour in the **Tours** tab and use **Upload a photo** under the photo
+field. The address of the uploaded picture is written into the field; press
+**Save the tour** to keep it. The field still takes a link or one of the site
+photos if you prefer.
+
+### What it creates, and what the rules enforce
+
+- A storage bucket called `photos`, readable by anyone, with each file limited
+  to 5 MB and to JPG, PNG and WebP.
+- `public.site_photos`, one row per site that has your own picture: the address
+  of the file and where it sits in the bucket.
+- Only an address on the `admin_emails` allowlist may upload, replace or delete a
+  photo. Anyone may look at one, which is what a public page needs.
+- Replacing a photo deletes the file it replaced, so the bucket does not fill up
+  with pictures nothing points at.
+
+The block that does all this is at the end of `supabase-schema.sql`, under
+"PHOTOS: your own pictures". Running it again is safe.
 
 ## Notes
 

@@ -729,5 +729,17 @@
 
   document.addEventListener("rahlat:lang", render);
   document.addEventListener("rahlat:reviews-summary", paintRating);
-  render();
+
+  /* the owner's own photo, when there is one, is worth waiting a moment for:
+     the page is then painted once, with the right picture in the hero and the
+     gallery, instead of swapping it a second later */
+  var photosReady = window.RahlatPhotos && window.RahlatPhotos.ready;
+  if (photosReady && typeof photosReady.then === "function") {
+    photosReady.then(render);
+  } else {
+    render();
+  }
+
+  /* a photo that arrives after the page was painted swaps itself in */
+  document.addEventListener("rahlat:sitephotos", render);
 })();

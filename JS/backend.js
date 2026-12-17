@@ -1113,6 +1113,119 @@
     });
   }
 
+  /* ---------- photos ---------- */
+
+  /* The owner's own pictures. The file goes to the "photos" bucket and the
+     row in public.site_photos says which site shows it; the rules in
+     supabase-schema.sql hand both writes to an address on the allowlist. */
+
+  var PHOTO_BUCKET = "photos";
+
+  function photoUrl(path) {
+    if (!path) {
+      return "";
+    }
+    if (/^https?:/i.test(path)) {
+      return path;
+    }
+    return url.replace(/\/+$/, "") + "/storage/v1/object/public/" + PHOTO_BUCKET +
+      "/" + String(path).replace(/^\/+/, "");
+  }
+
+  function uploadPhoto(path, blob) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      if (!userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c.storage
+        .from(PHOTO_BUCKET)
+        .upload(path, blob, {
+          contentType: (blob && blob.type) || "image/jpeg",
+          cacheControl: "31536000",
+          upsert: true
+        })
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, path: path, url: photoUrl(path) };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function deletePhoto(path) {
+    if (!path) {
+      return Promise.resolve({ ok: true });
+    }
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c.storage
+        .from(PHOTO_BUCKET)
+        .remove([path])
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function listSitePhotos() {
+    return adminSelect("site_photos", "site_slug, photo_url, photo_path, updated_at", "updated_at", false, 50);
+  }
+
+  function saveSitePhoto(slug, photoUrlValue, path) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("site_photos")
+        .upsert({
+          site_slug: slug,
+          photo_url: photoUrlValue,
+          photo_path: path || null,
+          updated_by: userId()
+        }, { onConflict: "site_slug" })
+        .select("site_slug, photo_url, photo_path, updated_at")
+        .single()
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true, data: res.data };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  function removeSitePhoto(slug) {
+    return requireClient().then(function (c) {
+      if (!c || !userId()) {
+        return { ok: false, error: "ErrNotSignedIn" };
+      }
+      return c
+        .from("site_photos")
+        .delete()
+        .eq("site_slug", slug)
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
   /* ---------- the public surface ---------- */
 
   var api = {
@@ -1200,6 +1313,15 @@
       listAllSessions: listAllSessions,
       saveSession: saveSession,
       removeSession: deleteSession
+    },
+
+    photos: {
+      list: listSitePhotos,
+      save: saveSitePhoto,
+      remove: removeSitePhoto,
+      upload: uploadPhoto,
+      delete: deletePhoto,
+      url: photoUrl
     },
 
     reviews: {

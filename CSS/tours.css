@@ -699,3 +699,137 @@
     justify-content: flex-end;
   }
 }
+
+/* ---------- the owner's own photos ----------
+   The Site photos tab of the dashboard: one row per heritage site with the
+   picture it shows now, and the button that replaces it. The same upload sits
+   under the photo field in the tour editor. */
+
+.admin-photos-lead {
+  margin: 0 0 0.9rem;
+  max-width: 62ch;
+  color: var(--Muted-ink);
+  font-size: 0.9rem;
+}
+
+.admin-photo {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(6, 26, 63, 0.07);
+}
+
+.admin-photo__thumb {
+  width: 108px;
+  height: 78px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #dbe4ee;
+  display: grid;
+  place-items: center;
+}
+
+.admin-photo__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-photo__main {
+  min-width: 0;
+}
+
+.admin-photo__title {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  color: var(--Navy-color);
+}
+
+.admin-photo__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--Muted-ink);
+}
+
+.admin-photo__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.admin-photo__actions .btn {
+  white-space: nowrap;
+}
+
+.photo-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.photo-pick__note {
+  color: var(--Muted-ink);
+  font-size: 0.8rem;
+}
+
+.photo-pick__preview {
+  max-width: 260px;
+  margin-top: 0.55rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #dbe4ee;
+}
+
+.photo-pick__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dark-mode .admin-photo {
+  background: #15181d;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.dark-mode .admin-photo__title {
+  color: #eef2f8;
+}
+
+.dark-mode .admin-photo__meta,
+.dark-mode .admin-photos-lead,
+.dark-mode .photo-pick__note {
+  color: #c3ccd9;
+}
+
+.dark-mode .admin-photo__thumb,
+.dark-mode .photo-pick__preview {
+  background: #1b1f26;
+}
+
+@media (max-width: 767px) {
+  .admin-photo {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .admin-photo__thumb {
+    width: 84px;
+    height: 62px;
+  }
+
+  .admin-photo__actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

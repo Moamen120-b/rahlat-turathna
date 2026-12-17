@@ -174,6 +174,10 @@
                 <span data-translate="AdminTabReviews">Reviews</span>
                 <span class="admin-tab__badge" id="adminRevBadge" hidden>0</span>
               </button>
+              <button type="button" class="admin-tab" data-tab="photos" role="tab" aria-selected="false">
+                <i class="fa-solid fa-images" aria-hidden="true"></i>
+                <span data-translate="AdminTabPhotos">Site photos</span>
+              </button>
               <button type="button" class="admin-tab" data-tab="users" role="tab" aria-selected="false">
                 <i class="fa-solid fa-users" aria-hidden="true"></i>
                 <span data-translate="AdminTabUsers">Accounts</span>
@@ -364,7 +368,18 @@
                     <label for="tPhoto" data-translate="AdminTourPhoto">Photo</label>
                     <input type="text" class="form-control form-control-sm bidi-ltr" id="tPhoto" list="tourPhotoList" maxlength="400" placeholder="img/Landmark-1.jpeg">
                     <datalist id="tourPhotoList"></datalist>
-                    <span class="tour-field__hint" data-translate="AdminTourPhotoHint">Choose one of the site photos, or paste a link to your own.</span>
+                    <div class="photo-pick">
+                      <label class="btn btn-outline-warning rounded-pill btn-sm" for="tPhotoFile">
+                        <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                        <span data-translate="AdminTourPhotoUpload">Upload a photo</span>
+                      </label>
+                      <input type="file" class="visually-hidden" id="tPhotoFile" accept="image/*">
+                      <span class="photo-pick__note" id="tPhotoNote" hidden></span>
+                    </div>
+                    <div class="photo-pick__preview" id="tPhotoPreview" hidden>
+                      <img id="tPhotoImg" alt="">
+                    </div>
+                    <span class="tour-field__hint" data-translate="AdminTourPhotoHint">Upload a photo from your phone, choose one of the site photos, or paste a link to your own.</span>
                   </div>
                 </div>
 
@@ -421,6 +436,12 @@
             </div>
             <p class="admin-count" id="adminRevCount"></p>
             <div id="adminReviews"></div>
+          </section>
+
+          <section class="admin-panel" data-panel="photos" hidden>
+            <p class="admin-photos-lead" data-translate="AdminPhotosLead">Every site has a photo of its own. Upload a picture you took and it replaces the built-in one on the site, on the cards, and in the preview when the link is shared.</p>
+            <p class="admin-count" id="adminSitePhotoCount"></p>
+            <div id="adminSitePhotos"></div>
           </section>
 
           <section class="admin-panel" data-panel="users" hidden>
@@ -512,6 +533,7 @@
   <script src="JS/config.js"></script>
   <script src="JS/backend.js"></script>
   <script src="JS/image-placeholders.js"></script>
+  <script src="JS/photos.js"></script>
   <script src="JS/main.js"></script>
   <script src="JS/reviews.js"></script>
   <script src="JS/sites.js"></script>

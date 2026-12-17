@@ -25,6 +25,7 @@
     tours: [],
     sessions: [],
     reviews: [],
+    sitePhotos: [],
     loading: false
   };
 
@@ -51,7 +52,9 @@
     revCount: document.getElementById("adminRevCount"),
     reviews: document.getElementById("adminReviews"),
     revFilter: document.getElementById("adminRevFilter"),
-    revBadge: document.getElementById("adminRevBadge")
+    revBadge: document.getElementById("adminRevBadge"),
+    sitePhotos: document.getElementById("adminSitePhotos"),
+    sitePhotoCount: document.getElementById("adminSitePhotoCount")
   };
 
   function lang() {
@@ -555,6 +558,164 @@
     });
   }
 
+  /* ---------- the photos of the twelve sites ----------
+
+     Each site carries a photo in JS/sites.js. This tab lets the owner put his
+     own picture in front of it: the file is shrunk in the browser, uploaded to
+     the "photos" bucket, and remembered in public.site_photos. "Back to the
+     built-in photo" deletes both, so nothing is left behind. */
+
+  function sitePhotoRow(slug) {
+    return state.sitePhotos.filter(function (row) {
+      return row.site_slug === slug;
+    })[0] || null;
+  }
+
+  function siteBySlug(slug) {
+    var sites = Array.isArray(window.SITES) ? window.SITES : [];
+    return sites.filter(function (site) {
+      return site.slug === slug;
+    })[0] || null;
+  }
+
+  function sitePhotoHtml(site) {
+    var row = sitePhotoRow(site.slug);
+    var builtin = site.builtinImage || site.image;
+    var src = row ? row.photo_url : builtin;
+    var name = site.name ? site.name[lang()] || site.name.en : site.slug;
+
+    var meta = row
+      ? '<span class="status-pill status-pill--confirmed">' + escapeHtml(t("AdminPhotoYour")) + "</span>" +
+        "<span>" + escapeHtml(formatStamp(row.updated_at, true)) + "</span>"
+      : '<span class="status-pill status-pill--pending">' + escapeHtml(t("AdminPhotoBuiltin")) + "</span>";
+
+    return '<article class="admin-photo" data-photo-slug="' + escapeHtml(site.slug) + '">' +
+      '<span class="admin-photo__thumb"><img src="' + escapeHtml(src) + '" alt="" loading="lazy"></span>' +
+      '<div class="admin-photo__main">' +
+        '<h3 class="admin-photo__title">' + escapeHtml(name) + "</h3>" +
+        '<div class="admin-photo__meta">' + meta + "</div>" +
+      "</div>" +
+      '<div class="admin-photo__actions">' +
+        '<label class="btn btn-outline-warning rounded-pill btn-sm" for="photoFile-' + escapeHtml(site.slug) + '">' +
+          '<i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i> ' +
+          escapeHtml(t(row ? "AdminPhotoChange" : "AdminPhotoUpload")) +
+        "</label>" +
+        '<input type="file" class="visually-hidden" id="photoFile-' + escapeHtml(site.slug) + '"' +
+          ' accept="image/*" data-photo-input="' + escapeHtml(site.slug) + '">' +
+        (row
+          ? '<button type="button" class="btn btn-outline-danger rounded-pill btn-sm" data-photo-reset="' +
+            escapeHtml(site.slug) + '">' + escapeHtml(t("AdminPhotoReset")) + "</button>"
+          : "") +
+      "</div>" +
+    "</article>";
+  }
+
+  function renderSitePhotos() {
+    if (!els.sitePhotos) {
+      return;
+    }
+    var sites = Array.isArray(window.SITES) ? window.SITES : [];
+    if (els.sitePhotoCount) {
+      els.sitePhotoCount.textContent = t("AdminTabPhotos") + ": " + sites.length;
+    }
+    els.sitePhotos.innerHTML = sites.map(sitePhotoHtml).join("");
+  }
+
+  function reloadSitePhotos() {
+    return backend.photos.list().then(function (res) {
+      if (res && res.ok) {
+        state.sitePhotos = res.data || [];
+      }
+      renderSitePhotos();
+    });
+  }
+
+  function uploadSitePhoto(slug, file) {
+    var photos = window.RahlatPhotos;
+    if (!photos || !backend || !backend.photos) {
+      return;
+    }
+    var before = sitePhotoRow(slug);
+    var uploadedPath = "";
+    var saved = false;
+
+    window.RahlatToast(t("AdminPhotoWorking"));
+
+    photos.resize(file).then(function (shrunk) {
+      uploadedPath = photos.fileName("sites", slug);
+      return backend.photos.upload(uploadedPath, shrunk.blob);
+    }).then(function (res) {
+      if (!res || !res.ok) {
+        throw res || { error: "ErrGeneric" };
+      }
+      return backend.photos.save(slug, res.url, res.path).then(function (row) {
+        if (!row || !row.ok) {
+          throw row || { error: "ErrGeneric" };
+        }
+        saved = true;
+      });
+    }).then(function () {
+      /* the picture this one replaces is no longer used by any page */
+      if (before && before.photo_path && before.photo_path !== uploadedPath) {
+        backend.photos.delete(before.photo_path);
+      }
+      return reloadSitePhotos();
+    }).then(function () {
+      window.RahlatToast(t("AdminPhotoSaved"));
+    }).catch(function (error) {
+      if (uploadedPath && !saved) {
+        backend.photos.delete(uploadedPath);
+      }
+      window.RahlatToast(t((error && error.error) || "ErrGeneric"));
+    });
+  }
+
+  function resetSitePhoto(slug) {
+    var row = sitePhotoRow(slug);
+    if (!row) {
+      return Promise.resolve();
+    }
+    return backend.photos.remove(slug).then(function (res) {
+      if (!res || !res.ok) {
+        window.RahlatToast(t((res && res.error) || "ErrGeneric"));
+        return;
+      }
+      if (row.photo_path) {
+        backend.photos.delete(row.photo_path);
+      }
+      return reloadSitePhotos().then(function () {
+        window.RahlatToast(t("AdminPhotoResetDone"));
+      });
+    });
+  }
+
+  if (els.sitePhotos) {
+    els.sitePhotos.addEventListener("change", function (event) {
+      var input = event.target.closest ? event.target.closest("[data-photo-input]") : null;
+      if (!input || !input.files || !input.files.length) {
+        return;
+      }
+      var slug = input.getAttribute("data-photo-input");
+      var file = input.files[0];
+      input.value = "";
+      uploadSitePhoto(slug, file);
+    });
+
+    els.sitePhotos.addEventListener("click", function (event) {
+      var button = event.target.closest ? event.target.closest("[data-photo-reset]") : null;
+      if (!button) {
+        return;
+      }
+      if (!window.confirm(t("AdminPhotoResetConfirm"))) {
+        return;
+      }
+      button.disabled = true;
+      resetSitePhoto(button.getAttribute("data-photo-reset")).then(function () {
+        button.disabled = false;
+      });
+    });
+  }
+
   /* ---------- tabs ---------- */
 
   function showTab(name) {
@@ -585,6 +746,8 @@
       renderTours();
     } else if (state.tab === "reviews") {
       renderReviews();
+    } else if (state.tab === "photos") {
+      renderSitePhotos();
     }
     renderOverview();
     paintReviewBadge();
@@ -608,7 +771,8 @@
       backend.messages.list(),
       backend.tours.listAll(),
       backend.tours.listAllSessions(),
-      backend.reviews.listAll()
+      backend.reviews.listAll(),
+      backend.photos.list()
     ]).then(function (results) {
       state.loading = false;
       var bookings = results[0];
@@ -618,6 +782,7 @@
       var tours = results[4];
       var sessions = results[5];
       var reviews = results[6];
+      var sitePhotos = results[7];
 
       if (!bookings || !bookings.ok) {
         say(t("AdminLoadFailed"), false);
@@ -632,6 +797,7 @@
       state.tours = tours && tours.ok ? tours.data || [] : [];
       state.sessions = sessions && sessions.ok ? sessions.data || [] : [];
       state.reviews = reviews && reviews.ok ? reviews.data || [] : [];
+      state.sitePhotos = sitePhotos && sitePhotos.ok ? sitePhotos.data || [] : [];
 
       fillSiteFilter();
       app.hidden = false;
@@ -771,6 +937,10 @@
     cancel: document.getElementById("tourCancel"),
     siteSelect: document.getElementById("tSites"),
     photoList: document.getElementById("tourPhotoList"),
+    photoFile: document.getElementById("tPhotoFile"),
+    photoNote: document.getElementById("tPhotoNote"),
+    photoPreview: document.getElementById("tPhotoPreview"),
+    photoImg: document.getElementById("tPhotoImg"),
     sDate: document.getElementById("sDate"),
     sTime: document.getElementById("sTime"),
     sSeats: document.getElementById("sSeats"),
@@ -1003,6 +1173,8 @@
     tourForm.inclEn.value = tour ? tour.included_en || "" : "";
     tourForm.inclAr.value = tour ? tour.included_ar || "" : "";
     tourForm.photo.value = tour ? tour.photo_url || "" : "";
+    paintTourPhotoPreview();
+    tourPhotoNote("");
 
     Array.prototype.forEach.call(tourEls.siteSelect.options, function (option) {
       option.selected = Boolean(tour && Array.isArray(tour.site_slugs) && tour.site_slugs.indexOf(option.value) !== -1);
@@ -1132,6 +1304,72 @@
     tourEls.newBtn.addEventListener("click", function () {
       openEditor(null);
     });
+  }
+
+  /* ---------- the photo of a tour ----------
+
+     The same upload as the site photos: the picture is shrunk in the browser,
+     put in the "photos" bucket, and its address is written into the photo
+     field. Nothing is attached to the tour until the owner saves it, which is
+     what the note under the button says. */
+
+  function tourPhotoNote(text) {
+    if (!tourEls.photoNote) {
+      return;
+    }
+    tourEls.photoNote.textContent = text || "";
+    tourEls.photoNote.hidden = !text;
+  }
+
+  function paintTourPhotoPreview() {
+    if (!tourEls.photoPreview || !tourEls.photoImg) {
+      return;
+    }
+    var value = tourForm.photo ? tourForm.photo.value.trim() : "";
+    var src = "";
+    if (/^https?:/i.test(value) || value.indexOf("img/") === 0) {
+      src = value;
+    }
+    if (src) {
+      tourEls.photoImg.src = src;
+      tourEls.photoPreview.hidden = false;
+    } else {
+      tourEls.photoImg.removeAttribute("src");
+      tourEls.photoPreview.hidden = true;
+    }
+  }
+
+  if (tourEls.photoFile) {
+    tourEls.photoFile.addEventListener("change", function () {
+      var file = tourEls.photoFile.files && tourEls.photoFile.files[0];
+      tourEls.photoFile.value = "";
+      if (!file) {
+        return;
+      }
+      var photos = window.RahlatPhotos;
+      if (!photos || !backend || !backend.photos) {
+        return;
+      }
+      tourPhotoNote(t("AdminTourPhotoUploading"));
+      photos.resize(file).then(function (shrunk) {
+        var slug = tourForm.slug.value.trim() || "tour";
+        return backend.photos.upload(photos.fileName("tours", slug), shrunk.blob);
+      }).then(function (res) {
+        if (!res || !res.ok) {
+          throw res || { error: "ErrGeneric" };
+        }
+        tourForm.photo.value = res.url;
+        paintTourPhotoPreview();
+        tourPhotoNote(t("AdminTourPhotoUploaded"));
+        window.RahlatToast(t("AdminTourPhotoUploaded"));
+      }).catch(function (error) {
+        tourPhotoNote(t((error && error.error) || "ErrGeneric"));
+      });
+    });
+  }
+
+  if (tourForm.photo) {
+    tourForm.photo.addEventListener("input", paintTourPhotoPreview);
   }
 
   if (tourEls.cancel) {

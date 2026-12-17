@@ -328,6 +328,19 @@ const translate = {
     AdminTabFavourites: "Favourites",
     AdminTabMessages: "Messages",
     AdminTabReviews: "Reviews",
+    AdminTabPhotos: "Site photos",
+    AdminPhotosLead: "Every site has a photo of its own. Upload a picture you took and it replaces the built-in one on the site, on the cards, and in the preview when the link is shared.",
+    AdminPhotoYour: "Your photo",
+    AdminPhotoBuiltin: "Built-in photo",
+    AdminPhotoUpload: "Upload a photo",
+    AdminPhotoChange: "Replace the photo",
+    AdminPhotoReset: "Back to the built-in photo",
+    AdminPhotoResetConfirm: "Put the built-in photo back? The picture you uploaded is deleted.",
+    AdminPhotoWorking: "Shrinking and uploading the photo...",
+    AdminPhotoSaved: "The photo is on the site now.",
+    AdminPhotoResetDone: "The built-in photo is back.",
+    AdminPhotoBadFile: "That file is not a photo the browser can open. Try a JPG or a PNG.",
+    AdminPhotoHint: "JPG or PNG, from your phone or your computer. It is shrunk to 1600px before it goes up.",
     AdminReviewNone: "No reviews have been written yet.",
     AdminReviewApprove: "Approve",
     AdminReviewHide: "Hide",
@@ -340,6 +353,9 @@ const translate = {
     AdminReviewFilterApproved: "On the site",
     AdminReviewFilterHidden: "Hidden",
     AdminReviewOnSite: "On",
+    AdminTourPhotoUpload: "Upload a photo",
+    AdminTourPhotoUploading: "Shrinking and uploading...",
+    AdminTourPhotoUploaded: "Uploaded. Save the tour to keep it.",
     StatusReviewPending: "Waiting",
     StatusReviewApproved: "On the site",
     StatusReviewHidden: "Hidden",
@@ -470,7 +486,7 @@ const translate = {
     AdminTourIncludedHint: "One item per line.",
     AdminTourPhoto: "Photo",
     AdminTourPhotoNone: "No photo",
-    AdminTourPhotoHint: "Choose one of the site photos, or paste a link to your own.",
+    AdminTourPhotoHint: "Upload a photo from your phone, choose one of the site photos, or paste a link to your own.",
     AdminTourStatus: "Visibility",
     AdminTourStatusPublished: "On the site",
     AdminTourStatusDraft: "Draft, hidden",
@@ -838,6 +854,19 @@ const translate = {
     AdminTabFavourites: "المفضلة",
     AdminTabMessages: "الرسائل",
     AdminTabReviews: "التقييمات",
+    AdminTabPhotos: "صور المواقع",
+    AdminPhotosLead: "كل موقع له صورة. ارفع صورة انت صورتها وهي تحل محل الصورة الأصلية في صفحة الموقع والكروت وشكل اللينك لما ينتشر.",
+    AdminPhotoYour: "صورتك",
+    AdminPhotoBuiltin: "الصورة الأصلية",
+    AdminPhotoUpload: "ارفع صورة",
+    AdminPhotoChange: "غيّر الصورة",
+    AdminPhotoReset: "رجّع الصورة الأصلية",
+    AdminPhotoResetConfirm: "ترجّع الصورة الأصلية؟ الصورة اللي رفعتها هتتحذف.",
+    AdminPhotoWorking: "بصغّر الصورة وبرفعها...",
+    AdminPhotoSaved: "الصورة بقت على الموقع.",
+    AdminPhotoResetDone: "رجعت الصورة الأصلية.",
+    AdminPhotoBadFile: "الملف ده مش صورة المتصفح يقدر يفتحها. جرّب JPG أو PNG.",
+    AdminPhotoHint: "JPG أو PNG، من موبايلك أو الكمبيوتر. بتتصغّر لـ1600 بكسل قبل الرفع.",
     AdminReviewNone: "لسه محدش كتب تقييم.",
     AdminReviewApprove: "موافقة",
     AdminReviewHide: "إخفاء",
@@ -850,6 +879,9 @@ const translate = {
     AdminReviewFilterApproved: "على الموقع",
     AdminReviewFilterHidden: "مخفي",
     AdminReviewOnSite: "على",
+    AdminTourPhotoUpload: "ارفع صورة",
+    AdminTourPhotoUploading: "بصغّرها وبرفعها...",
+    AdminTourPhotoUploaded: "اترفعت. احفظ الجولة عشان تفضل.",
     StatusReviewPending: "مستني",
     StatusReviewApproved: "على الموقع",
     StatusReviewHidden: "مخفي",
@@ -979,7 +1011,7 @@ const translate = {
     AdminTourIncludedHint: "بند في كل سطر.",
     AdminTourPhoto: "الصورة",
     AdminTourPhotoNone: "من غير صورة",
-    AdminTourPhotoHint: "اختار صورة من صور المواقع، أو الصق لينك لصورة عندك.",
+    AdminTourPhotoHint: "ارفع صورة من موبايلك، أو اختار صورة من صور المواقع، أو الصق لينك لصورة عندك.",
     AdminTourStatus: "الظهور",
     AdminTourStatusPublished: "معروضة على الموقع",
     AdminTourStatusDraft: "مسودة، مخفية",
@@ -2273,15 +2305,33 @@ function initPageLoader() {
 }
 
 /* the first language pass runs before the search box exists, so the grid and
-   the two menus are filled here, once every element is in hand */
-fillFilterOptions();
-applyFilters();
-updateFavCount();
+   the two menus are filled here, once every element is in hand. The owner's
+   own photos (JS/photos.js) are asked for first, so the cards are painted once
+   with the right picture rather than twice */
+function firstPaint() {
+  fillFilterOptions();
+  applyFilters();
+  updateFavCount();
+  renderStats();
+  renderFeatured();
+  revealTargets();
+}
+
+var photosReady = window.RahlatPhotos && window.RahlatPhotos.ready;
+if (photosReady && typeof photosReady.then === "function") {
+  photosReady.then(firstPaint);
+} else {
+  firstPaint();
+}
+
+/* a photo that arrives after the page was painted swaps itself in */
+document.addEventListener("rahlat:sitephotos", function () {
+  applyFilters();
+  renderFeatured();
+});
 
 /* the homepage blocks and the fade-up, once every element is in hand */
 initReveal();
-renderStats();
-renderFeatured();
 revealTargets();
 
 /* the photos already in the page, and the two things every page carries */
