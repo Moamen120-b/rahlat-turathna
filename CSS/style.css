@@ -4606,3 +4606,20 @@ body.lightbox-open .to-top {
 .dark-mode .admin-filter {
   color: #b9b9b9;
 }
+
+/* the QR cards tab: a lead, one button and three short steps */
+.admin-qr-actions {
+  margin: 1.1rem 0 1.4rem;
+}
+
+.admin-qr-steps {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  color: var(--Muted-ink);
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+
+.dark-mode .admin-qr-steps {
+  color: #cfd6e2;
+}

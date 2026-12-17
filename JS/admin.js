@@ -54,7 +54,8 @@
     revFilter: document.getElementById("adminRevFilter"),
     revBadge: document.getElementById("adminRevBadge"),
     sitePhotos: document.getElementById("adminSitePhotos"),
-    sitePhotoCount: document.getElementById("adminSitePhotoCount")
+    sitePhotoCount: document.getElementById("adminSitePhotoCount"),
+    qrCount: document.getElementById("adminQrCount")
   };
 
   function lang() {
@@ -716,6 +717,15 @@
     });
   }
 
+  /* the cards themselves are drawn on qr-cards.html; the tab only says how
+     many there are and sends him there */
+  function renderQrCards() {
+    var sites = Array.isArray(window.SITES) ? window.SITES : [];
+    if (els.qrCount) {
+      els.qrCount.textContent = t("QrCount").replace("{count}", String(sites.length));
+    }
+  }
+
   /* ---------- tabs ---------- */
 
   function showTab(name) {
@@ -748,6 +758,8 @@
       renderReviews();
     } else if (state.tab === "photos") {
       renderSitePhotos();
+    } else if (state.tab === "qrcards") {
+      renderQrCards();
     }
     renderOverview();
     paintReviewBadge();

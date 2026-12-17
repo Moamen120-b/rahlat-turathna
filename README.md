@@ -17,6 +17,7 @@ Live site: https://moamen120-b.github.io/rahlat-turathna/
 | `contact.html` | Contact page with the email form |
 | `login.html` / `signup.html` | Account pages |
 | `account.html` | The signed-in visitor's details and bookings |
+| `qr-cards.html` | The printable QR cards: one card for each site, four to an A4 page |
 | `admin.html` | The dashboard: bookings, tours, accounts, favourites and messages, for the owner account only |
 
 Unknown paths are served by GitHub Pages' own default 404 page.
@@ -53,6 +54,18 @@ from `tour.html`, and the seats are counted in the database so a date can never
 be oversold. Tours and their dates are created from the **Tours** tab of
 `admin.html`; no code change is needed to add one. See
 [`SUPABASE-SETUP.md`](SUPABASE-SETUP.md#tours-with-dates-prices-and-seats).
+
+## QR cards
+
+Every site has a page of its own, and every card on `qr-cards.html` carries a
+code that opens that page. The codes are drawn in the browser by
+`JS/qrcode-generator.js` (MIT, by Kazuhiko Arase), so there is no service to
+call and no key to keep. The address inside a code is the address the page is
+served from: if the site moves to its own domain, print the cards again and the
+new codes carry the new address.
+
+Four cards to an A4 page, with a dashed line to cut along. Open it from the
+**QR cards** tab of `admin.html`.
 
 ## Editing
 

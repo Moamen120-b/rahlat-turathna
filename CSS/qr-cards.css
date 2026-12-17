@@ -1,0 +1,322 @@
+/* The printable QR cards.
+
+   One card for each of the twelve sites: a photo, the name in both languages,
+   and a code that opens that site's page on the visitor's phone. A card is a
+   piece of paper, so it keeps its light colours in both themes: what is on the
+   screen is what comes out of the printer.
+
+   The print rules lay four cards on an A4 page, two by two, with a dashed line
+   to cut along. */
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+.qr-sheet {
+  background-color: var(--section-color);
+  min-height: 46vh;
+}
+
+.qr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.qr-count {
+  margin: 0;
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.qr-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.qr-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--Muted-ink);
+  cursor: pointer;
+}
+
+.qr-toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--Orange-color);
+}
+
+.qr-help {
+  margin-bottom: 1.6rem;
+  font-size: 0.92rem;
+  color: var(--Muted-ink);
+}
+
+.dark-mode .qr-sheet {
+  background-color: #0d0d0d;
+}
+
+.dark-mode .qr-count {
+  color: #f0f0f0;
+}
+
+.dark-mode .qr-toggle,
+.dark-mode .qr-help {
+  color: #cfd6e2;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* the card: paper white in both themes, so the preview is the print */
+.qr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #0d1b33;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(6, 26, 63, 0.14);
+}
+
+.qr-card__photo {
+  aspect-ratio: 16 / 9;
+  background: #eef2f7;
+}
+
+.qr-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qr-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem 0.6rem;
+  text-align: center;
+}
+
+.qr-card__name {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #061a3f;
+}
+
+.qr-card__name-en {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3d4c66;
+}
+
+.qr-card__code {
+  width: min(190px, 74%);
+  margin: 0.2rem 0;
+  line-height: 0;
+}
+
+.qr-card__code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  shape-rendering: crispEdges;
+}
+
+.qr-card__scan {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #061a3f;
+}
+
+.qr-card__scan-en {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: 0.78rem;
+  color: #5c6a80;
+}
+
+.qr-card__url {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: 0.66rem;
+  color: #7a869c;
+  word-break: break-all;
+}
+
+.qr-card__foot {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem 0.55rem;
+  border-top: 1px solid #e4e9f1;
+  font-family: var(--font-arabic);
+  font-size: 0.72rem;
+  color: #5c6a80;
+}
+
+.qr-card__foot img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.qr-card__foot span {
+  white-space: nowrap;
+}
+
+.qr-card__print {
+  flex: none;
+  white-space: nowrap;
+  margin-inline-start: auto;
+  border: 1px solid #d5dde9;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  background: #f6f9fc;
+  color: #0d1b33;
+  font-family: var(--font-arabic);
+  font-size: 0.7rem;
+}
+
+.qr-card__print:hover {
+  background: #e9f1f9;
+}
+
+/* a sheet without the photos: the name and the code only */
+.qr-grid.no-photos .qr-card__photo {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .navbar,
+  .footer,
+  .fav-hero,
+  .qr-toolbar,
+  .qr-help,
+  .skip-link,
+  .page-loader,
+  .nav-scrim,
+  .back-to-top {
+    display: none !important;
+  }
+
+  .qr-sheet {
+    min-height: 0;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .qr-sheet .container {
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+
+  .qr-card {
+    height: 132mm;
+    border: 1px dashed #b9c2d0;
+    border-radius: 4mm;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .qr-card__photo {
+    aspect-ratio: auto;
+    height: 33mm;
+    flex: none;
+  }
+
+  .qr-card__body {
+    justify-content: center;
+    gap: 1.4mm;
+    padding: 3mm 4mm 0;
+  }
+
+  .qr-card__name {
+    font-size: 15pt;
+    line-height: 1.25;
+  }
+
+  .qr-card__name-en {
+    font-size: 9pt;
+  }
+
+  .qr-card__code {
+    width: 44mm;
+  }
+
+  .qr-card__scan {
+    font-size: 8.5pt;
+  }
+
+  .qr-card__scan-en {
+    font-size: 7.5pt;
+  }
+
+  .qr-card__url {
+    font-size: 6pt;
+  }
+
+  .qr-card__foot {
+    padding: 2mm 4mm;
+    font-size: 7pt;
+  }
+
+  .qr-card__print {
+    display: none !important;
+  }
+
+  /* one card on its own sheet, from the small button on the card */
+  body.printing-one .qr-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.printing-one .qr-card:not(.is-print-target) {
+    display: none !important;
+  }
+
+  body.printing-one .qr-card.is-print-target {
+    height: auto;
+    border: 0;
+  }
+}
