@@ -615,10 +615,11 @@ insert into public.tour_sessions (tour_id, starts_at, seats_total, status)
 select t.id, s.starts_at, s.seats_total, 'open'
 from public.tours t
 cross join (
+  -- the hours are Cairo hours, the way the owner reads them on the dashboard
   values
-    (date_trunc('day', now()) + interval '3 days' + interval '9 hours', 12),
-    (date_trunc('day', now()) + interval '9 days' + interval '9 hours', 12),
-    (date_trunc('day', now()) + interval '16 days' + interval '10 hours', 12)
+    ((date_trunc('day', now() at time zone 'Africa/Cairo') + interval '3 days' + interval '9 hours') at time zone 'Africa/Cairo', 12),
+    ((date_trunc('day', now() at time zone 'Africa/Cairo') + interval '9 days' + interval '9 hours') at time zone 'Africa/Cairo', 12),
+    ((date_trunc('day', now() at time zone 'Africa/Cairo') + interval '16 days' + interval '10 hours') at time zone 'Africa/Cairo', 12)
 ) as s (starts_at, seats_total)
 where t.slug = 'muizz-street-walk'
   and not exists (select 1 from public.tour_sessions x where x.tour_id = t.id);

@@ -22,8 +22,12 @@ are ready to take real accounts and bookings.
 2. Paste the whole of [`supabase-schema.sql`](supabase-schema.sql) and press
    **Run**.
 3. You should see "Success. No rows returned". The tables `profiles`,
-   `favorites`, `bookings`, `messages` and `admin_emails` now exist, with the
-   rules that keep one visitor's rows away from another's.
+   `favorites`, `bookings`, `messages`, `admin_emails`, `tours` and
+   `tour_sessions` now exist, with the rules that keep one visitor's rows away
+   from another's, plus the function that books a seat on a tour.
+
+   Running the same file again later is safe: every step checks before it
+   changes anything, so it never wipes a tour, a booking or an account.
 
 ## 3. Put the two settings in the site
 
@@ -81,13 +85,13 @@ else can read any of it, whatever page they open.
 To let a second person in later, add their address the same way. To take access
 away, delete the row: `delete from public.admin_emails where email = '...';`
 
-The dashboard has five sections: **Overview** (bookings today and this week,
+The dashboard has six sections: **Overview** (bookings today and this week,
 what is waiting for an answer, confirmed bookings, registered accounts, new
 messages, and the sites people book and save most), **Bookings** (filter by
 status, site and visit dates, confirm or cancel in place), **Accounts** (every
 account, when it signed up, how many bookings it has), **Favourites** (which
 sites get saved most) and **Messages** (what visitors send from the contact
-page, marked done when answered).
+page, marked done when answered), and **Tours**, described below.
 
 ## 7. Check it works
 
@@ -100,6 +104,60 @@ page, marked done when answered).
    new status under **My account**.
 5. Send a message from `contact.html` and find it under **Messages** on the
    dashboard.
+
+
+## Tours with dates, prices and seats
+
+The tours are the owner's own guided walks. Each one is a row in `tours`, and
+each date it runs on is a row in `tour_sessions` with its own number of seats.
+
+### Adding a tour, from the site
+
+Open `admin.html`, choose the **Tours** tab, then **New tour**:
+
+1. **Title (English)** and **Link name** are the only two required fields. The
+   link name is what appears in the address: `tour.html?slug=muizz-street-walk`.
+2. **Title (Arabic)** and the other Arabic fields are optional. Any Arabic field
+   left empty shows the English text instead, so a half-translated tour still
+   reads properly.
+3. **Sites on the tour** is the list the tour page links to. Hold Ctrl (or Cmd)
+   to choose more than one.
+4. **Price per person** is one person's share, in the currency you type.
+5. **Visibility**: *On the site* shows it, *Draft* and *Archived* keep it hidden
+   while you work on it. Only you can see a hidden tour.
+6. **Save the tour**. The **Dates and seats** part appears once the tour exists.
+
+### Adding a date, and the seats
+
+Under **Dates and seats**, pick a date, a start time and how many seats that
+date has, then **Add this date**. Each date shows how many of its seats are
+booked and who booked them, and can be closed (**Close booking**) or deleted.
+
+- A closed date disappears from the site; nobody can book it.
+- Deleting a date keeps its bookings in the **Bookings** tab, so the visitor
+  still has a record.
+- The seats are counted in the database, not in the page: a booking takes its
+  seats inside one locked transaction, so two visitors cannot both get the last
+  seat. A date that fills up shows **Fully booked** and cannot be booked.
+- Cancelling a booking in the **Bookings** tab puts its seats back on the date.
+  Confirming it again takes them once more.
+
+### What a visitor sees
+
+`tours.html` lists every published tour with its next date, its price and the
+seats left. `tour.html?slug=...` shows one tour: what it covers, what is
+included, where it meets, its dates and seats, and the form that asks for
+seats. A visitor must be signed in to book, exactly as on the site booking
+page. Nothing is charged: the booking arrives as *awaiting confirmation* and
+you answer it from the **Bookings** tab.
+
+### The example tour
+
+The SQL file seeds one tour, **Al-Muizz Street: A Walk Through Fatimid Cairo**,
+with three dates, so the pages are not empty on the first day. It is an ordinary
+tour: edit it, change its price and dates, or delete it from the **Tours** tab.
+The seed only runs when the `tours` table is empty, so a deleted example does
+not come back.
 
 ## Notes
 

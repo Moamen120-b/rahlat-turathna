@@ -654,6 +654,14 @@
     }
   }
 
+  function formatNumber(value) {
+    try {
+      return Number(value).toLocaleString(locale());
+    } catch (error) {
+      return String(value);
+    }
+  }
+
   function money(amount, code) {
     var number;
     try {
@@ -725,7 +733,7 @@
         "<span>" + escapeHtml(money(row.price_per_person, row.currency)) + "</span>" +
         "<span>" + escapeHtml(open ? t("AdminTourUpcoming").replace("{count}", String(open)) : t("AdminTourNoUpcoming")) +
         "</span>" +
-        (row.duration_minutes ? "<span>" + escapeHtml(t("TourDurationShort").replace("{count}", String(row.duration_minutes))) + "</span>" : "");
+        (row.duration_minutes ? "<span>" + escapeHtml(t("TourDurationShort").replace("{count}", formatNumber(row.duration_minutes))) + "</span>" : "");
 
       var thumb = row.photo_url
         ? '<img src="' + escapeHtml(row.photo_url) + '" alt="" loading="lazy">'
@@ -859,7 +867,7 @@
       var full = row.seats_taken >= row.seats_total;
       var pill = '<span class="status-pill status-pill--' +
         (row.status === "open" ? "confirmed" : "cancelled") + '">' +
-        escapeHtml(t(row.status === "open" ? "AdminTourSessionStatusOpen" : "AdminTourSessionClosed")) + "</span>";
+        escapeHtml(t(row.status === "open" ? "AdminTourSessionStatusOpen" : "AdminTourSessionStatusClosed")) + "</span>";
 
       var bookingsHtml = booked.length
         ? '<ul class="session-admin__bookings">' + booked.map(function (item) {

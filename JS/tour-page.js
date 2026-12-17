@@ -115,6 +115,14 @@
     return entry ? entry[lang()] : String(code || "");
   }
 
+  function formatNumber(value) {
+    try {
+      return Number(value).toLocaleString(locale());
+    } catch (error) {
+      return String(value);
+    }
+  }
+
   function formatPrice(amount, code) {
     var number;
     try {
@@ -266,7 +274,7 @@
       escapeHtml(formatPrice(tour.price_per_person, tour.currency)) + "</strong></li>");
     if (tour.duration_minutes) {
       rows.push("<li><span>" + escapeHtml(t("TourDurationLabel")) + "</span><strong>" +
-        escapeHtml(t("TourDuration").replace("{count}", String(tour.duration_minutes))) + "</strong></li>");
+        escapeHtml(t("TourDuration").replace("{count}", formatNumber(tour.duration_minutes))) + "</strong></li>");
     }
     var meeting = pick(tour, "meeting_point");
     if (meeting) {

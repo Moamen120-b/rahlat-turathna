@@ -82,6 +82,14 @@
     return String(code || "");
   }
 
+  function formatNumber(value) {
+    try {
+      return Number(value).toLocaleString(locale());
+    } catch (error) {
+      return String(value);
+    }
+  }
+
   function formatPrice(amount, code) {
     var number;
     try {
@@ -125,7 +133,7 @@
     var chips = "";
     if (tour.duration_minutes) {
       chips += '<span class="tour-chip"><i class="fa-regular fa-clock" aria-hidden="true"></i>' +
-        escapeHtml(t("TourDurationShort").replace("{count}", String(tour.duration_minutes))) + "</span>";
+        escapeHtml(t("TourDurationShort").replace("{count}", formatNumber(tour.duration_minutes))) + "</span>";
     }
     if (session) {
       chips += '<span class="tour-chip tour-chip--date"><i class="fa-regular fa-calendar" aria-hidden="true"></i>' +
