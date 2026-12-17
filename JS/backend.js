@@ -327,13 +327,41 @@
     });
   }
 
+  /* the link in the email must land on the page that asks for a new password,
+     not on the home page */
+  function resetRedirect() {
+    try {
+      return new URL("reset-password.html", window.location.href).href;
+    } catch (error) {
+      return window.location.href;
+    }
+  }
+
   function resetPassword(email) {
     return requireClient().then(function (c) {
       if (!c) {
         return { ok: false, error: "AuthOffText" };
       }
       return c.auth
-        .resetPasswordForEmail(email, { redirectTo: redirectTo() })
+        .resetPasswordForEmail(email, { redirectTo: resetRedirect() })
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* the reset page: the visitor is signed in by the link and sets a new password */
+  function updatePassword(password) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c.auth
+        .updateUser({ password: password })
         .then(function (res) {
           if (res.error) {
             return fail(res.error);
@@ -699,6 +727,7 @@
     signIn: signIn,
     signOut: signOut,
     resetPassword: resetPassword,
+    updatePassword: updatePassword,
 
     favourites: {
       list: listFavorites,
