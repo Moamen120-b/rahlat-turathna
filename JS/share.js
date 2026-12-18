@@ -59,22 +59,9 @@
     }
   }
 
-  function copyLink(button, live) {
-    var url = pageUrl();
-    function done(ok) {
-      if (!live) {
-        return;
-      }
-      live.textContent = ok ? t("ShareCopied", "Link copied") : url;
-      window.setTimeout(function () {
-        live.textContent = "";
-      }, 2500);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
-      return;
-    }
-    /* older browsers, and a page opened from a file: select the address and copy it */
+  /* older browsers, and a page opened from a file, have no clipboard object:
+     select the address in a hidden field and let the browser copy it */
+  function legacyCopy(url) {
     var field = document.createElement("textarea");
     field.value = url;
     field.setAttribute("readonly", "");
@@ -89,7 +76,28 @@
       ok = false;
     }
     document.body.removeChild(field);
-    done(ok);
+    return ok;
+  }
+
+  function copyLink(button, live) {
+    var url = pageUrl();
+    function done(ok) {
+      if (!live) {
+        return;
+      }
+      live.textContent = ok ? t("ShareCopied", "Link copied") : "";
+      window.setTimeout(function () {
+        live.textContent = "";
+      }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(
+        function () { done(true); },
+        function () { done(legacyCopy(url)); }
+      );
+      return;
+    }
+    done(legacyCopy(url));
   }
 
   function build(bar) {
