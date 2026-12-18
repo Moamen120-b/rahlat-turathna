@@ -4623,3 +4623,115 @@ body.lightbox-open .to-top {
 .dark-mode .admin-qr-steps {
   color: #cfd6e2;
 }
+
+
+/* ---------- share bar ---------- */
+/* One row of pills under a page title: WhatsApp, Facebook and copy link. It
+   sits on the navy hero of the site and tour pages and on the light section of
+   the tours list, so each pill carries its own surface and reads the same on
+   both. */
+.share-bar {
+  margin: 1.2rem 0 0;
+}
+
+.share-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.share-bar__label {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.share-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(6, 26, 63, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--Navy-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.share-bar__btn:hover,
+.share-bar__btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(6, 26, 63, 0.18);
+}
+
+.share-bar__btn:focus-visible {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: 2px;
+}
+
+.share-bar__btn svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.share-bar__btn--whatsapp {
+  color: #0f7a3d;
+}
+
+.share-bar__btn--facebook {
+  color: #1657c4;
+}
+
+.share-bar__btn--copy {
+  color: var(--Muted-ink);
+}
+
+.share-bar__live {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffd8a8;
+}
+
+/* on the light section of the tours list the label needs ink, not white */
+.fav-section .share-bar__label {
+  color: var(--Navy-color);
+  opacity: 1;
+}
+
+.fav-section .share-bar__live {
+  color: var(--Orange-ink);
+}
+
+.dark-mode .share-bar__btn {
+  background: #1b1f28;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #eef2f8;
+}
+
+.dark-mode .share-bar__btn--whatsapp {
+  color: #6ee7a0;
+}
+
+.dark-mode .share-bar__btn--facebook {
+  color: #8fb4ff;
+}
+
+.dark-mode .share-bar__btn--copy {
+  color: #cfd6e2;
+}
+
+.dark-mode .fav-section .share-bar__label {
+  color: #eef2f8;
+}
+
+.dark-mode .share-bar__live {
+  color: #ffcf94;
+}
