@@ -314,3 +314,94 @@ into the SMTP settings. Three things worth knowing:
 If you later get a domain of your own, a sending service such as Resend, Brevo or
 Mailgun can send as `no-reply@` that domain and the limit can go higher. Nothing in
 the site's code changes either way.
+
+### Tell me when a booking arrives
+
+The site can send a message the moment a booking is made, so the dashboard does
+not have to be open. It ships switched off: nothing is sent until a channel is
+given its key.
+
+What is already in the database:
+
+- `public.notice_settings` - one row. `channel` is `off`, `telegram`,
+  `whatsapp` or `email`, and the row holds that channel's key. Row level
+  security is on with no policy, and anon and authenticated have no grant, so
+  no visitor can read it.
+- `public.notice_log` - one row per message the site tried to send, with the
+  `pg_net` request id. The owner can read it from the dashboard session.
+- `public.notice_send(text, reference)` - the only function that talks to the
+  outside. `public.notice_test()` sends one sample message through whatever
+  channel is set.
+- A trigger on `public.bookings`, `notice_new_booking`, calls it after every new
+  booking with the tour or site name, the date, the party size, the total, the
+  name, the phone and the reference.
+
+Pick one channel and put its details in that one row.
+
+**Telegram** (free, no business account, arrives as a phone notification):
+
+1. In Telegram, message `@BotFather`, send `/newbot`, choose a name; it replies
+   with a token such as `123456789:AA...`.
+2. Send any message to the new bot.
+3. Open `https://api.telegram.org/bot<token>/getUpdates` and copy the number in
+   `"chat":{"id":...}`.
+
+```sql
+update public.notice_settings
+   set channel = 'telegram',
+       telegram_token = '123456789:AA...',
+       telegram_chat_id = '123456789',
+       updated_at = now()
+ where id = 1;
+```
+
+**Email through Resend** (free tier, no domain needed for mail to yourself):
+
+1. Sign up at <https://resend.com> with the Gmail address, then create an API
+   key under API Keys and copy it (it starts with `re_`).
+2. The sender stays `onboarding@resend.dev`, which Resend only lets send to the
+   address that owns the account - which is the one below.
+
+```sql
+update public.notice_settings
+   set channel = 'email',
+       email_to = 'momenshapan120@gmail.com',
+       resend_key = 're_...',
+       updated_at = now()
+ where id = 1;
+```
+
+**WhatsApp** has two routes:
+
+- *Free, five minutes, through a third-party service (CallMeBot).* The message
+  text passes through that service. Send a WhatsApp message to
+  `+34 644 51 95 23` saying `I allow callmebot to send me messages`; it replies
+  with an API key.
+
+  ```sql
+  update public.notice_settings
+     set channel = 'whatsapp',
+         whatsapp_phone = '201033130593',
+         whatsapp_key = '...',
+         updated_at = now()
+   where id = 1;
+  ```
+
+- *Official, through Meta.* It needs a WhatsApp Business account, a phone number
+  registered to it, a permanent access token, and an approved utility message
+  template: a message the business starts outside a 24-hour conversation window
+  must be a template, so the text above would become a template with
+  placeholders. Nothing in the database has to change beyond the channel row;
+  the URL and the body in `notice_send` would take the template name.
+
+To check a channel after switching it on:
+
+```sql
+select public.notice_test();
+select * from public.notice_log order by id desc limit 1;
+select status_code, left(content, 200) from net._http_response order by id desc limit 1;
+```
+
+`status_code` 200 means the provider took the message; 401 or 403 means the key
+is wrong; a null response a few seconds after the request means it has not
+finished yet.
