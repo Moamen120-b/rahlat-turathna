@@ -402,7 +402,7 @@
         badge = '<span class="seats-badge seats-badge--low">' + escapeHtml(t("TourOneSeatLeft")) + "</span>";
       } else {
         badge = '<span class="seats-badge' + (left <= 3 ? " seats-badge--low" : "") + '">' +
-          escapeHtml(t("TourSeatsLeft").replace("{count}", String(left))) + "</span>";
+          escapeHtml(t("TourSeatsLeft").replace("{count}", formatNumber(left))) + "</span>";
       }
 
       return '<label class="session-option' + (isSelected ? " is-selected" : "") + (full ? " is-full" : "") + '">' +

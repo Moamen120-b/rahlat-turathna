@@ -110,7 +110,7 @@
     }
     var tone = left <= 3 ? " seats-badge--low" : "";
     return '<span class="seats-badge' + tone + '">' +
-      escapeHtml(t("TourSeatsLeft").replace("{count}", String(left))) + "</span>";
+      escapeHtml(t("TourSeatsLeft").replace("{count}", formatNumber(left))) + "</span>";
   }
 
   function nextSession(tourId) {
