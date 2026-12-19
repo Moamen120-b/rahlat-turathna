@@ -294,17 +294,23 @@
   }
 
   @media (min-width: 992px) {
+    /* the whole map should be in the first screen, so this page's head band is
+       slimmer than the other pages' and the card takes what is left */
+    .fav-hero {
+      padding-block: clamp(1rem, 2.2vh, 1.6rem);
+    }
+
     .map-grid {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       align-items: start;
     }
 
     .map-card {
-      height: clamp(440px, 72vh, 760px);
+      height: clamp(360px, calc(100vh - 330px), 780px);
     }
 
     .map-list-block {
-      max-height: clamp(440px, 72vh, 760px);
+      max-height: clamp(360px, calc(100vh - 330px), 780px);
       overflow-y: auto;
       padding-inline-end: 0.5rem;
     }
