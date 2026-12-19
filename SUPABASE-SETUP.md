@@ -85,9 +85,11 @@ Site URL instead and the confirmation page is skipped.
 ### The message itself
 
 The wording lives in **Authentication → Emails → Templates → Confirm sign up**,
-not in this repository. It is written in Arabic and English, carries the site's
-name, and its one link is `{{ .ConfirmationURL }}`. Do not replace that variable
-with a hand-written address: only Supabase can build a working one-time link.
+not in this repository, and its one link is `{{ .ConfirmationURL }}`. Do not
+replace that variable with a hand-written address: only Supabase can build a
+working one-time link. A bilingual version of that message is saved in the
+dashboard; if the messages still arrive in the default English wording, edit or
+re-save the template there, since the dashboard is what decides it.
 
 ### Why every message also shows up in the owner's mailbox
 
