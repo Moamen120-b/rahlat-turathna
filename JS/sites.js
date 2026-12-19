@@ -592,8 +592,8 @@ window.SITES = [
     prices: {
       checked: "2026-12-19",
       currency: { en: "EGP", ar: "ج.م" },
-      source: "https://egymonuments.com/details/Mosque-MadrassaSultanHassan",
-      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      source: "https://mota.gov.eg/media/3ptichok/ticket-english-1.pdf",
+      sourceName: { en: "Ministry of Tourism and Antiquities price list", ar: "قائمة أسعار التذاكر بوزارة السياحة والآثار" },
       tiers: {
         other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 220, student: 110 },
         egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 0, student: 0, free: true }
