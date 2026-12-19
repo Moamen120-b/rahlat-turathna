@@ -597,7 +597,19 @@ const translate = {
     AdminTourNoUpcoming: "No open dates",
     AdminTourSeatsTaken: "{count} booked",
     AdminKindTour: "Tour",
-    AdminKindSite: "Site visit"
+    AdminKindSite: "Site visit",
+
+    /* the map page: one map of every site, and the ways into it */
+    NavMap: "Map",
+    MapTitle: "Map of the heritage sites",
+    MapLead: "All twenty-six sites on one map. Tap a pin to see the place, then tap the card to open its page.",
+    MapFilterLabel: "Choose a governorate",
+    MapAll: "All sites",
+    MapSites: "sites",
+    MapListTitle: "The sites on this map",
+    MapOpenSite: "Open the site page",
+    MapFailed: "The map could not load. The list of sites is still below.",
+    MapCta: "See all 26 sites on the map",
   },
   ar: {
     Home: "الصفحة الرئيسية",
@@ -1192,7 +1204,17 @@ const translate = {
     AdminTourNoUpcoming: "مفيش مواعيد مفتوحة",
     AdminTourSeatsTaken: "{count} محجوز",
     AdminKindTour: "جولة",
-    AdminKindSite: "زيارة موقع"
+    AdminKindSite: "زيارة موقع",
+    NavMap: "الخريطة",
+    MapTitle: "خريطة مواقع التراث",
+    MapLead: "الـ٢٦ موقع على خريطة واحدة. دوس على الدبوس تشوف المكان، وبعدها دوس على الكارت تفتح صفحته.",
+    MapFilterLabel: "اختار محافظة",
+    MapAll: "كل المواقع",
+    MapSites: "موقع",
+    MapListTitle: "المواقع اللي على الخريطة",
+    MapOpenSite: "افتح صفحة الموقع",
+    MapFailed: "الخريطة مافتحتش، وقائمة المواقع لسه تحت.",
+    MapCta: "شوف الـ٢٦ موقع على الخريطة",
   }
 };
 
@@ -1785,6 +1807,72 @@ function revealTargets(scope) {
     revealObserver.observe(element);
   });
 }
+
+/* ---------- the map: a link in the bar and a way in from the sites grid ----------
+   The map itself is map.html. Every page carries the same bar, so the seventh
+   link is written here once instead of in fifteen files, and the Explore page
+   gets its own button above the cards. Both are in place before the first
+   language pass below, so the labels are translated like every other one. */
+
+function injectMapLink() {
+  var nav = document.querySelector(".nav-island .navbar-nav");
+  if (!nav) {
+    return;
+  }
+  var link = nav.querySelector("[data-nav-map]");
+  if (!link) {
+    var item = document.createElement("li");
+    item.className = "nav-item";
+    item.innerHTML = '<a class="nav-link" href="map.html" data-nav-map>' +
+      '<i class="fa-solid fa-map nav-link__icon" aria-hidden="true"></i>' +
+      '<span class="nav-link__label" data-translate="NavMap">' + escapeHtml(t("NavMap")) + '</span>' +
+      '</a>';
+    var explore = nav.querySelector('a[href="index.html#sites"]');
+    var anchor = explore ? explore.parentNode : nav.firstElementChild;
+    if (anchor && anchor.parentNode === nav) {
+      nav.insertBefore(item, anchor.nextSibling);
+    } else {
+      nav.appendChild(item);
+    }
+    link = item.querySelector("a");
+  }
+  if (!link) {
+    return;
+  }
+  /* the map page has the link in its own markup; everywhere else it is added
+     here, and the page it is on decides whether it is the current one */
+  var onMap = /map\.html$/.test(window.location.pathname);
+  if (onMap) {
+    nav.querySelectorAll(".nav-link").forEach(function (el) {
+      el.classList.remove("active");
+      el.removeAttribute("aria-current");
+    });
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+  }
+}
+
+function injectMapCta() {
+  var section = document.getElementById("sites");
+  if (!section || document.querySelector("[data-map-cta]")) {
+    return;
+  }
+  var title = section.querySelector(".main-title");
+  var host = document.createElement("div");
+  host.className = "text-center mb-4";
+  host.setAttribute("data-map-cta", "");
+  host.innerHTML = '<a class="btn btn-primary rounded-pill main-btn" href="map.html">' +
+    '<i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> ' +
+    '<span data-translate="MapCta">' + escapeHtml(t("MapCta")) + '</span></a>';
+  if (title && title.parentNode) {
+    title.parentNode.insertBefore(host, title.nextSibling);
+  } else {
+    section.insertBefore(host, section.firstChild);
+  }
+}
+
+injectMapLink();
+injectMapCta();
 
 /* ---------- language ---------- */
 
