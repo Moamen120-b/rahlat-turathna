@@ -4735,3 +4735,27 @@ body.lightbox-open .to-top {
 .dark-mode .share-bar__live {
   color: #ffcf94;
 }
+
+/* Seven links in the bar since the map page joined it: at laptop widths the
+   links tighten so the island and the language switch never overlap, in both
+   languages, and the bar uses a little more of a wide window. Measured at
+   every width from 992 to 1600 in English and Arabic. */
+@media (min-width: 992px) {
+  .navbar > .container {
+    max-width: 1400px;
+  }
+
+  .navbar .navbar-collapse.nav-panel {
+    min-width: 0;
+    padding-inline-end: 0.3rem;
+  }
+
+  .nav-island {
+    max-width: 100%;
+  }
+
+  .nav-island .nav-link {
+    padding: 0.45rem 0.55rem !important;
+    font-size: 0.92rem;
+  }
+}
