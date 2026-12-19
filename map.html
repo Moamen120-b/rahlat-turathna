@@ -116,7 +116,7 @@
     /* the map's own layers sit above the page, so the card keeps a stacking
        context of its own and nothing slides over it */
     z-index: 0;
-    height: clamp(320px, 58vh, 600px);
+    height: clamp(320px, 56vh, 560px);
     border-radius: 16px;
     border: 1px solid #e1e8ef;
     overflow: hidden;
@@ -188,6 +188,40 @@
     border-radius: 50%;
   }
 
+  /* pins that would land on top of each other become one badge with a count */
+  .sites-map__cluster {
+    background: none;
+    border: 0;
+  }
+
+  .sites-map__cluster-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--cluster-color, var(--Navy-color));
+    color: #fff;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(3, 10, 24, 0.45);
+    transition: transform 0.15s ease;
+  }
+
+  .sites-map__cluster:hover .sites-map__cluster-body,
+  .sites-map__cluster:focus-visible .sites-map__cluster-body {
+    transform: scale(1.08);
+  }
+
+  .sites-map__cluster:focus-visible {
+    outline: none;
+  }
+
+  .sites-map__cluster:focus-visible .sites-map__cluster-body {
+    outline: 2px solid var(--Orange-color);
+    outline-offset: 2px;
+  }
+
   /* the card on a pin: the whole card is the link to the site page */
   .sites-map .leaflet-popup-content-wrapper {
     padding: 0;
@@ -252,9 +286,33 @@
     text-decoration: underline;
   }
 
-  /* the list under the map, grouped by governorate */
+  /* the map and the list: one under the other on a phone, side by side on a
+     wide screen, where the map takes a taller frame so Egypt fills it */
+  .map-grid {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  @media (min-width: 992px) {
+    .map-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: start;
+    }
+
+    .map-card {
+      height: clamp(440px, 72vh, 760px);
+    }
+
+    .map-list-block {
+      max-height: clamp(440px, 72vh, 760px);
+      overflow-y: auto;
+      padding-inline-end: 0.5rem;
+    }
+  }
+
+  /* the list, grouped by governorate */
   .map-list-block {
-    margin-top: 2rem;
+    margin-top: 0;
   }
 
   .map-list-block h2 {
@@ -467,6 +525,10 @@
     .map-card {
       height: clamp(300px, 52vh, 460px);
     }
+
+    .map-list-block {
+      margin-top: 0.4rem;
+    }
   }
   </style>
   <link rel="icon" href="img/Logo-1.png">
@@ -609,19 +671,21 @@
           <p class="map-toolbar__count" id="mapCount" aria-live="polite"></p>
         </div>
 
-        <div class="map-card">
-          <div id="sitesMap" class="sites-map" role="region" aria-label="Map of the heritage sites"
-            data-translate-aria="MapTitle"></div>
-          <p class="map-failed" id="mapFailed" hidden data-translate="MapFailed">The map could not load. The list of
-            sites is still below.</p>
-        </div>
+        <div class="map-grid">
+          <div class="map-card">
+            <div id="sitesMap" class="sites-map" role="region" aria-label="Map of the heritage sites"
+              data-translate-aria="MapTitle"></div>
+            <p class="map-failed" id="mapFailed" hidden data-translate="MapFailed">The map could not load. The list of
+              sites is still below.</p>
+          </div>
 
-        <!-- the same sites as text: a fallback if the tiles never arrive, and
-             the quicker way in on a phone -->
-        <section class="map-list-block" aria-labelledby="mapListTitle">
-          <h2 id="mapListTitle" data-translate="MapListTitle">The sites on this map</h2>
-          <div class="map-list" id="mapList"></div>
-        </section>
+          <!-- the same sites as text: a fallback if the tiles never arrive, and
+               the quicker way in on a phone -->
+          <section class="map-list-block" aria-labelledby="mapListTitle">
+            <h2 id="mapListTitle" data-translate="MapListTitle">The sites on this map</h2>
+            <div class="map-list" id="mapList"></div>
+          </section>
+        </div>
       </div>
     </section>
   </main>
@@ -689,10 +753,12 @@
   <!-- the page's own script: the pins, the chips and the list -->
   <script>
   /* The map of every site. The pins are built from JS/sites.js and coloured by
-     governorate; each one opens its site page. A pin's card is the link, and a
-     second tap on the same pin goes straight there. The chips narrow the map to
-     one governorate and fit the view to it, and the list under the map carries
-     the same sites as text. */
+     governorate; each one opens its site page. Pins that would land on top of
+     each other at the current zoom become one badge with a count, which splits
+     as you zoom in, so the country view never shows a stacked blob. A pin's
+     card is the link to its page, and a second tap on the same pin goes there
+     directly. The chips narrow the map to one governorate, and the list beside
+     the map carries the same sites as text. */
 
   (function () {
     "use strict";
@@ -708,6 +774,9 @@
       { key: "aswan", color: "#d64550" }
     ];
 
+    /* how close two pins have to be, in pixels, before they become one badge */
+    var CLUSTER_RADIUS = 46;
+
     var host = document.getElementById("sitesMap");
     var chipsHost = document.getElementById("mapChips");
     var listHost = document.getElementById("mapList");
@@ -716,7 +785,7 @@
 
     var activeGov = "";
     var map = null;
-    var groups = {};
+    var clusterLayer = null;
     var pins = {};
 
     var sites = (Array.isArray(window.SITES) ? window.SITES : []).filter(function (site) {
@@ -814,10 +883,6 @@
     }
 
     function buildPins() {
-      GOVS.forEach(function (gov) {
-        groups[gov.key] = L.layerGroup();
-      });
-
       sites.forEach(function (site) {
         var marker = L.marker([site.coords.lat, site.coords.lng], {
           icon: L.divIcon({
@@ -852,8 +917,92 @@
           marker._rahlatOpened = false;
         });
 
-        marker.addTo(groups[site.governorate] || groups[GOVS[0].key]);
         pins[site.slug] = marker;
+      });
+    }
+
+    /* ---------- one badge where pins would land on top of each other ---------- */
+
+    function clusterMarker(group) {
+      var lat = 0;
+      var lng = 0;
+      var keys = {};
+      group.forEach(function (site) {
+        lat += site.coords.lat;
+        lng += site.coords.lng;
+        keys[site.governorate] = true;
+      });
+      lat /= group.length;
+      lng /= group.length;
+
+      /* one colour when every site in the badge is in the same governorate,
+         the site's own navy when the badge mixes two of them */
+      var govs = Object.keys(keys);
+      var color = govs.length === 1 ? colorOf(govs[0]) : "#061a3f";
+      var size = group.length >= 10 ? 50 : 40;
+
+      var marker = L.marker([lat, lng], {
+        icon: L.divIcon({
+          className: "sites-map__cluster",
+          html: '<span class="sites-map__cluster-body" style="--cluster-color:' + color +
+            ';width:' + size + 'px;height:' + size + 'px;font-size:' + (size > 44 ? "1rem" : "0.9rem") + '">' +
+            group.length + '</span>',
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2]
+        }),
+        title: group.length + " " + t("MapSites"),
+        alt: group.length + " " + t("MapSites"),
+        riseOnHover: true
+      });
+
+      /* a badge splits into its own sites: the view closes in on them, and the
+         next refresh draws them apart */
+      marker.on("click", function () {
+        var bounds = L.latLngBounds(group.map(function (site) {
+          return [site.coords.lat, site.coords.lng];
+        }));
+        map.fitBounds(bounds.pad(0.4), { maxZoom: Math.min(17, map.getZoom() + 3) });
+      });
+
+      return marker;
+    }
+
+    function refreshPins() {
+      if (!map || !clusterLayer) {
+        return;
+      }
+      clusterLayer.clearLayers();
+
+      var shown = visibleSites();
+      var taken = {};
+      var clusters = [];
+
+      shown.forEach(function (site) {
+        if (taken[site.slug]) {
+          return;
+        }
+        var point = map.latLngToContainerPoint([site.coords.lat, site.coords.lng]);
+        var group = [site];
+        taken[site.slug] = true;
+        shown.forEach(function (other) {
+          if (taken[other.slug]) {
+            return;
+          }
+          var spot = map.latLngToContainerPoint([other.coords.lat, other.coords.lng]);
+          if (Math.abs(spot.x - point.x) <= CLUSTER_RADIUS && Math.abs(spot.y - point.y) <= CLUSTER_RADIUS) {
+            group.push(other);
+            taken[other.slug] = true;
+          }
+        });
+        clusters.push(group);
+      });
+
+      clusters.forEach(function (group) {
+        if (group.length === 1) {
+          clusterLayer.addLayer(pins[group[0].slug]);
+        } else {
+          clusterLayer.addLayer(clusterMarker(group));
+        }
       });
     }
 
@@ -898,7 +1047,7 @@
       });
     }
 
-    /* ---------- the list under the map ---------- */
+    /* ---------- the list beside the map ---------- */
 
     function rowHtml(site) {
       return '<li><a class="map-list__row" href="' + urlOf(site) + '">' +
@@ -950,28 +1099,18 @@
       var bounds = L.latLngBounds(list.map(function (site) {
         return [site.coords.lat, site.coords.lng];
       }));
-      map.fitBounds(bounds.pad(0.16), { maxZoom: 14 });
+      /* a small margin only: the pins should fill the frame, not sit in the
+         middle of the desert */
+      map.fitBounds(bounds.pad(0.04), { maxZoom: 13 });
     }
 
     function applyGov(key) {
       activeGov = key || "";
 
       if (map) {
-        GOVS.forEach(function (gov) {
-          var group = groups[gov.key];
-          if (!group) {
-            return;
-          }
-          var wanted = !activeGov || activeGov === gov.key;
-          if (wanted && !map.hasLayer(group)) {
-            group.addTo(map);
-          }
-          if (!wanted && map.hasLayer(group)) {
-            map.removeLayer(group);
-          }
-        });
         map.closePopup();
         fitTo(visibleSites());
+        refreshPins();
       }
 
       syncChips();
@@ -1000,6 +1139,7 @@
       buildChips();
       paintCount();
       paintList();
+      refreshPins();
     }
 
     /* ---------- start ---------- */
@@ -1029,7 +1169,9 @@
       map = L.map(host, {
         scrollWheelZoom: false,
         worldCopyJump: true,
-        zoomSnap: 0.5,
+        /* no zoom snapping: the opening view fits the pins exactly instead of
+           rounding the zoom up and pushing the last one off the edge */
+        zoomSnap: 0,
         minZoom: 3
       });
 
@@ -1038,17 +1180,28 @@
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }).addTo(map);
 
+      clusterLayer = L.layerGroup().addTo(map);
+      /* the map itself, for anything else on the page that wants it */
+      window.RahlatSitesMap = map;
+
       buildPins();
       buildChips();
       applyGov("");
+
+      /* every zoom and pan re-decides which pins are close enough to share a
+         badge */
+      map.on("zoomend moveend", refreshPins);
 
       /* the box is laid out after the tiles start, so the map is told once
          more how big it is; without this the first paint can be a grey band */
       map.whenReady(function () {
         map.invalidateSize();
+        fitTo(visibleSites());
       });
       window.setTimeout(function () {
         map.invalidateSize();
+        fitTo(visibleSites());
+        refreshPins();
       }, 250);
     }
 
