@@ -159,7 +159,11 @@ Open `admin.html`, choose the **Tours** tab, then **New tour**:
    reads properly.
 3. **Sites on the tour** is the list the tour page links to. Hold Ctrl (or Cmd)
    to choose more than one.
-4. **Price per person** is one person's share, in the currency you type.
+4. **Price per person (Egyptian)** is what one Egyptian visitor pays, and
+   **Price per person (non-Egyptian)** is what anyone else pays, in the currency
+   you type. Leave the second one empty and everybody pays the first price. The
+   two exist because the sites charge a much higher admission to visitors who
+   are not Egyptian, and the tour price includes those tickets.
 5. **Visibility**: *On the site* shows it, *Draft* and *Archived* keep it hidden
    while you work on it. Only you can see a hidden tour.
 6. **Save the tour**. The **Dates and seats** part appears once the tour exists.
@@ -181,12 +185,21 @@ booked and who booked them, and can be closed (**Close booking**) or deleted.
 
 ### What a visitor sees
 
-`tours.html` lists every published tour with its next date, its price and the
+`tours.html` lists every published tour with its next date, both prices and the
 seats left. `tour.html?slug=...` shows one tour: what it covers, what is
 included, where it meets, its dates and seats, and the form that asks for
-seats. A visitor must be signed in to book, exactly as on the site booking
+seats. When a tour has a second price, the form asks the visitor whether he is
+Egyptian and the total follows the answer, so a non-Egyptian books at the
+non-Egyptian price and cannot take the Egyptian one by accident. The
+**Bookings** tab shows which of the two a request came in at, next to the tour
+name. A visitor must be signed in to book, exactly as on the site booking
 page. Nothing is charged: the booking arrives as *awaiting confirmation* and
 you answer it from the **Bookings** tab.
+
+If your database was created before the second price existed, run the block
+headed **TWO PRICES PER TOUR** at the end of `supabase-schema.sql` once in the
+SQL Editor. It adds the two columns, records the tier on each booking, and
+fills the non-Egyptian price on the tours that are already there.
 
 ### The example tour
 
