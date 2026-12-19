@@ -1280,7 +1280,7 @@
           "</span>" +
           (minSeats > 0 && Number(row.seats_taken) < minSeats
             ? '<span class="status-pill status-pill--pending">' +
-                escapeHtml(t("AdminTourMinFlag").replace("{taken}", formatNumber(row.seats_taken)).replace("{min}", formatNumber(minSeats))) +
+                escapeHtml(t("AdminTourMinFlag").replace("{taken}", String(row.seats_taken)).replace("{min}", String(minSeats))) +
               "</span>"
             : "") +
           pill +
