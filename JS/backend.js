@@ -78,10 +78,12 @@
     return vendorPromise;
   }
 
-  /* the site's own folder, used for the link in the confirmation email */
+  /* where the link in the confirmation email lands: a page that says the
+     address is confirmed and takes the visitor into the account, instead of
+     the home page with nothing said */
   function redirectTo() {
     try {
-      return new URL(".", window.location.href).href;
+      return new URL("confirm-email.html", window.location.href).href;
     } catch (error) {
       return window.location.href;
     }
@@ -304,6 +306,30 @@
             needConfirm: !session,
             user: res.data ? res.data.user : null
           };
+        })
+        .catch(networkFail);
+    });
+  }
+
+  /* a fresh confirmation message, for the visitor whose link expired or never
+     arrived. Supabase answers the same way whether or not the address still
+     needs confirming, so the page never says who has an account. */
+  function resendConfirmation(email) {
+    return requireClient().then(function (c) {
+      if (!c) {
+        return { ok: false, error: "AuthOffText" };
+      }
+      return c.auth
+        .resend({
+          type: "signup",
+          email: email,
+          options: { emailRedirectTo: redirectTo() }
+        })
+        .then(function (res) {
+          if (res.error) {
+            return fail(res.error);
+          }
+          return { ok: true };
         })
         .catch(networkFail);
     });
@@ -1274,6 +1300,7 @@
     },
 
     signUp: signUp,
+    resendConfirmation: resendConfirmation,
     signIn: signIn,
     signOut: signOut,
     resetPassword: resetPassword,

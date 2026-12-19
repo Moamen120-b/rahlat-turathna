@@ -460,6 +460,10 @@
     var notice = document.getElementById("signupNotice");
     var message = document.getElementById("signupFormError");
     var submit = form.querySelector('button[type="submit"]');
+    var resendRow = document.getElementById("signupResendRow");
+    var resendButton = document.getElementById("signupResend");
+    var resendNote = document.getElementById("signupResendNote");
+    var lastEmail = "";
 
     var fields = {
       name: nameField,
@@ -546,7 +550,18 @@
       success.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function paintResend(showIt) {
+      if (resendRow) {
+        resendRow.hidden = !showIt;
+      }
+      if (resendNote) {
+        resendNote.hidden = true;
+        resendNote.textContent = "";
+      }
+    }
+
     function showReady(email) {
+      paintResend(false);
       paintCard("SignupSuccessTitle", "SignupSuccessLead");
       if (successDemo) {
         successDemo.hidden = false;
@@ -559,6 +574,7 @@
     }
 
     function showConfirm(email) {
+      paintResend(true);
       paintCard("SignupConfirmTitle", "SignupConfirmLead");
       if (successDemo) {
         successDemo.hidden = true;
@@ -571,6 +587,7 @@
     }
 
     function resetForm() {
+      paintResend(false);
       form.reset();
       clearErrors(fields);
       formMessage(message, "");
@@ -607,6 +624,7 @@
       }
 
       var email = emailField.value.trim();
+      lastEmail = email;
       setBusy(submit, "CreatingAccount");
 
       backend.signUp({
@@ -637,6 +655,27 @@
         }
       });
     });
+
+    if (resendButton) {
+      resendButton.addEventListener("click", function () {
+        if (busy || !backend || !lastEmail) {
+          return;
+        }
+        resendButton.disabled = true;
+        if (resendNote) {
+          resendNote.hidden = false;
+          resendNote.textContent = t("ConfirmSending");
+        }
+        backend.resendConfirmation(lastEmail).then(function (res) {
+          resendButton.disabled = false;
+          if (!resendNote) {
+            return;
+          }
+          resendNote.hidden = false;
+          resendNote.textContent = t(res && res.ok ? "SignupResent" : ((res && res.error) || "ErrGeneric"));
+        });
+      });
+    }
 
     if (startOver) {
       startOver.addEventListener("click", resetForm);

@@ -57,16 +57,49 @@ are ready to take real accounts and bookings.
 Without this step the confirmation links in the sign-up email point at
 `localhost` and do nothing.
 
-## 5. Decide about the confirmation email
+## 5. The confirmation email, and who answers it
 
-**Authentication → Providers → Email** has a **Confirm email** switch.
+**Authentication → Providers → Email** has a **Confirm email** switch. It is
+**on**: a new account is not usable until the person opens the link that
+Supabase mails to **the address they typed in the form**. Nobody at the site
+has to approve an account, and the owner never receives a copy of somebody
+else's confirmation.
 
-- **On** (the default): after signing up, a visitor must open the link in the
-  email before signing in. Safer, and the site already shows the "check your
-  email" card. The built-in mail sender is limited to a few messages an hour;
-  for real traffic add your own SMTP server under **Authentication → Settings**.
-- **Off**: a new account is signed in straight away, with no email at all.
-  Simpler to test, but anyone can sign up with an address they do not own.
+What happens, step by step:
+
+1. The visitor fills in `signup.html` and presses **Create account**.
+2. Supabase sends the message to the visitor's own address. The page then shows
+   **Check your email**, with the address it went to and a **Send it again**
+   link in case the message is slow or lands in spam.
+3. The visitor opens the link. It lands on `confirm-email.html`, which says the
+   address is confirmed and signs them in, with a button to **My account**.
+4. A link that was already used, or has expired, lands on the same page in its
+   "this link did not work" state: it takes the address and sends a fresh link.
+
+The `emailRedirectTo` in `JS/backend.js` points at `confirm-email.html`, so
+**Authentication → URL Configuration** must keep the site's own address and its
+wildcard in **Redirect URLs** (`https://moamen120-b.github.io/rahlat-turathna/`
+and `.../rahlat-turathna/**`). Without them Supabase sends the visitor to the
+Site URL instead and the confirmation page is skipped.
+
+### The message itself
+
+The wording lives in **Authentication → Emails → Templates → Confirm sign up**,
+not in this repository. It is written in Arabic and English, carries the site's
+name, and its one link is `{{ .ConfirmationURL }}`. Do not replace that variable
+with a hand-written address: only Supabase can build a working one-time link.
+
+### Why every message also shows up in the owner's mailbox
+
+The sender is the owner's Gmail account (see the section on account emails
+below), so Gmail keeps a copy of every message the site sends in its **Sent**
+folder. That copy is the owner's record, not a request for the owner to confirm
+anything: the person who signed up is the only one who can use the link, and
+only in the browser they signed up with.
+
+If that copy is unwanted, the fix is a different sending identity (a domain of
+your own, or a provider such as Resend, Brevo or Mailgun), not a change in the
+site's code.
 
 ## 6. Put yourself on the dashboard allowlist
 
