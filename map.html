@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="One map of every heritage site in Cairo, Giza, Alexandria, Luxor and Aswan. Tap a pin to open that site's page.">
+  <meta name="theme-color" content="#061a3f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moamen120-b.github.io/rahlat-turathna/">
+  <meta property="og:site_name" content="Rahlat Turathna">
+  <meta property="og:title" content="Rahlat Turathna | Map of the heritage sites">
+  <meta property="og:description" content="One map of every heritage site in Cairo, Giza, Alexandria, Luxor and Aswan. Tap a pin to open that site's page.">
+  <meta property="og:image" content="https://moamen120-b.github.io/rahlat-turathna/img/share-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rahlat Turathna | Map of the heritage sites">
+  <meta name="twitter:description" content="One map of every heritage site in Cairo, Giza, Alexandria, Luxor and Aswan. Tap a pin to open that site's page.">
+  <meta name="twitter:image" content="https://moamen120-b.github.io/rahlat-turathna/img/share-1200x630.jpg">
+  <title>Rahlat Turathna | Map of the heritage sites</title>
+  <link rel="stylesheet" href="CSS/css/bootstrap.min.css">
+  <link rel="stylesheet" href="CSS/css/all.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/leaflet/leaflet.css">
+  <style>
+  /* The map page: every site on one map, a chip per governorate, and the same
+     sites listed under it. The map library and its stylesheet are the copies
+     this site already serves (JS/leaflet.js, CSS/leaflet/leaflet.css), so the
+     only thing that comes from the network is the map tiles. Colours come from
+     the palette in CSS/style.css, so the page sits inside the site in both
+     themes. */
+
+  .map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .map-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .map-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.8rem;
+    border: 1px solid #dbe3ec;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--Navy-color);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+
+  .map-chip:hover {
+    border-color: var(--Orange-color);
+  }
+
+  .map-chip:focus-visible {
+    outline: 2px solid var(--Orange-color);
+    outline-offset: 2px;
+  }
+
+  .map-chip__dot {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+    background: #b6c2d2;
+    flex: 0 0 auto;
+  }
+
+  .map-chip__count {
+    padding: 0.05rem 0.42rem;
+    border-radius: 999px;
+    background: #eef2f7;
+    color: var(--Muted-ink);
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .map-chip.is-on {
+    background: var(--Navy-color);
+    border-color: var(--Navy-color);
+    color: #fff;
+    box-shadow: 0 6px 16px -8px rgba(6, 26, 63, 0.8);
+  }
+
+  .map-chip.is-on .map-chip__count {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .map-toolbar__count {
+    margin: 0;
+    color: var(--Muted-ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .map-card {
+    position: relative;
+    /* the map's own layers sit above the page, so the card keeps a stacking
+       context of its own and nothing slides over it */
+    z-index: 0;
+    height: clamp(320px, 58vh, 600px);
+    border-radius: 16px;
+    border: 1px solid #e1e8ef;
+    overflow: hidden;
+    background: #dfe6f2;
+    box-shadow: 0 18px 40px -30px rgba(6, 26, 63, 0.55);
+  }
+
+  .sites-map {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-failed {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 1.2rem;
+    text-align: center;
+    color: var(--Muted-ink);
+    background: #fff;
+  }
+
+  .map-failed[hidden] {
+    display: none;
+  }
+
+  .sites-map .leaflet-container {
+    font-family: inherit;
+    background: #dfe6f2;
+  }
+
+  .sites-map .leaflet-control-attribution {
+    font-size: 10px;
+  }
+
+  .sites-map .leaflet-control-zoom a {
+    color: var(--Navy-color);
+  }
+
+  /* the pin: a teardrop in the governorate's colour with a white ring and a
+     white centre, so the five groups stay readable on the pale tiles and on
+     the toned-down dark ones */
+  .sites-map__pin {
+    background: none;
+    border: 0;
+  }
+
+  .sites-map__pin svg {
+    display: block;
+    filter: drop-shadow(0 2px 3px rgba(3, 10, 24, 0.45));
+    transition: transform 0.15s ease;
+  }
+
+  .sites-map__pin:hover svg,
+  .sites-map__pin:focus-visible svg {
+    transform: translateY(-3px);
+  }
+
+  .sites-map__pin:focus-visible {
+    outline: none;
+  }
+
+  .sites-map__pin:focus-visible svg {
+    outline: 2px solid var(--Orange-color);
+    outline-offset: 2px;
+    border-radius: 50%;
+  }
+
+  /* the card on a pin: the whole card is the link to the site page */
+  .sites-map .leaflet-popup-content-wrapper {
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px -18px rgba(3, 10, 24, 0.8);
+  }
+
+  .sites-map .leaflet-popup-content {
+    /* a fixed card width keeps the name and the link on their own lines
+       instead of a narrow column that wraps every word */
+    width: 224px !important;
+    margin: 0;
+    font-family: inherit;
+  }
+
+  .map-pop {
+    display: block;
+    padding: 0.7rem 0.9rem 0.8rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .map-pop__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.25rem;
+    color: var(--Muted-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .map-pop__dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .map-pop__name {
+    display: block;
+    margin: 0 0 0.45rem;
+    color: var(--Navy-color);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .map-pop__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--Orange-ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .map-pop:hover .map-pop__link,
+  .map-pop:focus-visible .map-pop__link {
+    text-decoration: underline;
+  }
+
+  /* the list under the map, grouped by governorate */
+  .map-list-block {
+    margin-top: 2rem;
+  }
+
+  .map-list-block h2 {
+    margin: 0 0 1rem;
+    color: var(--Navy-color);
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  }
+
+  /* the five groups are very uneven (fourteen in Cairo, two in Aswan), so they
+     flow down balanced columns instead of a grid that leaves a tall hole */
+  .map-list {
+    columns: 3 240px;
+    column-gap: 1.6rem;
+  }
+
+  .map-list__group {
+    break-inside: avoid;
+    margin: 0 0 1.4rem;
+  }
+
+  .map-list__gov {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.55rem;
+    color: var(--Navy-color);
+    font-size: 0.95rem;
+  }
+
+  .map-list__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .map-list__num {
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: #eef2f7;
+    color: var(--Muted-ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .map-list__items {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .map-list__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid #e7edf4;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--Navy-color);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .map-list__row:hover,
+  .map-list__row:focus-visible {
+    border-color: var(--Orange-color);
+    transform: translateY(-1px);
+  }
+
+  .map-list__name {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .map-list__type {
+    flex: 0 0 auto;
+    color: var(--Muted-ink);
+    font-size: 0.76rem;
+  }
+
+  /* dark theme: the tiles are a light drawing, so they are toned down rather
+     than left to glow out of the page */
+  .dark-mode .map-chip {
+    border-color: #2a2f38;
+    background: #15181d;
+    color: #e6e6e6;
+  }
+
+  .dark-mode .map-chip__count {
+    background: #232830;
+    color: #c3ccd9;
+  }
+
+  .dark-mode .map-chip.is-on {
+    border-color: var(--Orange-color);
+    background: var(--Orange-color);
+    color: #10141a;
+  }
+
+  .dark-mode .map-chip.is-on .map-chip__count {
+    background: rgba(0, 0, 0, 0.22);
+    color: #10141a;
+  }
+
+  .dark-mode .map-toolbar__count,
+  .dark-mode .map-pop__meta,
+  .dark-mode .map-list__type {
+    color: #a7b2c2;
+  }
+
+  .dark-mode .map-card {
+    border-color: #2a2f38;
+    background: #1b1f26;
+  }
+
+  .dark-mode .map-failed {
+    background: #15181d;
+    color: #c3ccd9;
+  }
+
+  .dark-mode .sites-map .leaflet-container {
+    background: #1b1f26;
+  }
+
+  .dark-mode .sites-map .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+  }
+
+  .dark-mode .sites-map .leaflet-control-attribution {
+    background: rgba(21, 24, 29, 0.85);
+    color: #c3ccd9;
+  }
+
+  .dark-mode .sites-map .leaflet-control-attribution a {
+    color: #9fc4ff;
+  }
+
+  .dark-mode .sites-map .leaflet-control-zoom a {
+    background: #1b1f26;
+    color: #eef2f8;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .dark-mode .sites-map .leaflet-control-zoom a:hover {
+    background: #232830;
+  }
+
+  .dark-mode .sites-map .leaflet-popup-content-wrapper,
+  .dark-mode .sites-map .leaflet-popup-tip {
+    background: #1b1f26;
+    color: #eef2f8;
+    box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.8);
+  }
+
+  .dark-mode .map-pop__name {
+    color: #f4f7fb;
+  }
+
+  .dark-mode .map-pop__link {
+    color: #ffb347;
+  }
+
+  .dark-mode .map-list-block h2,
+  .dark-mode .map-list__gov {
+    color: #eef2f8;
+  }
+
+  .dark-mode .map-list__num {
+    background: #232830;
+    color: #c3ccd9;
+  }
+
+  .dark-mode .map-list__row {
+    border-color: #2a2f38;
+    background: #15181d;
+    color: #e6e6e6;
+  }
+
+  /* phones: the chips scroll sideways in one line instead of eating the top
+     of the page, and the map keeps enough height to drag */
+  @media (max-width: 767.98px) {
+    .map-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      /* a column that also wraps would grow sideways instead of stacking */
+      flex-wrap: nowrap;
+      gap: 0.6rem;
+    }
+
+    .map-chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .map-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .map-chip {
+      flex: 0 0 auto;
+    }
+
+    .map-card {
+      height: clamp(300px, 52vh, 460px);
+    }
+  }
+  </style>
+  <link rel="icon" href="img/Logo-1.png">
+</head>
+
+<body>
+  <a class="skip-link" href="#content" data-translate="SkipToContent">Skip to content</a>
+  <!-- the page-load animation: "Loader" by xXJollyHAKERXx on uiverse.io,
+       https://uiverse.io/xXJollyHAKERXx/lucky-falcon-75 (MIT). Its shape and
+       motion are the published ones; the colours come from the site palette in
+       CSS/style.css and the behaviour from JS/main.js. The opening in the
+       middle carries the site's own badge, img/Logo-2.png, the one in the
+       navbar. It carries no text, so it reads the same in both directions. -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="page-loader__ring">
+      <div class="page-loader__core"></div>
+      <img class="page-loader__badge" src="img/Logo-2.png" alt="" width="40" height="40">
+    </div>
+  </div>
+  <!-- start navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <button class="navbar-toggler nav-burger" type="button" data-bs-toggle="collapse" data-bs-target="#main"
+        aria-controls="main" aria-expanded="false" aria-label="Open the menu" data-translate-aria="ToggleNavigation">
+        <span class="nav-burger__box" aria-hidden="true">
+          <span class="nav-burger__bar"></span>
+          <span class="nav-burger__bar"></span>
+          <span class="nav-burger__bar"></span>
+        </span>
+      </button>
+
+      <a class="navbar-brand" href="index.html">
+        <img src="img/Logo-2.png" alt="Rahlat-Turathna" width="60" height="60">
+      </a>
+
+      <div class="collapse navbar-collapse nav-panel" id="main">
+        <!-- links island: the dashed ring is adapted from uiverse.io/SelfMadeSystem/ancient-donkey-33 -->
+        <div class="nav-island">
+          <ul class="navbar-nav mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                <i class="fa-solid fa-house nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="Home">Home</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#sites">
+                <i class="fa-solid fa-map-location-dot nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="ExploreSites">Explore Sites</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="map.html" data-nav-map aria-current="page">
+                <i class="fa-solid fa-map nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="NavMap">Map</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tours.html">
+                <i class="fa-solid fa-route nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="NavTours">Tours</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="favorites.html" data-fav-link aria-label="Favorites">
+                <i class="fa-solid fa-heart nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="Favorites">Favorites</span>
+                <span class="nav-fav-count" data-fav-count hidden>0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="booking.html">
+                <i class="fa-solid fa-ticket nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="BookTickets">Book Tickets</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">
+                <i class="fa-solid fa-envelope-open-text nav-link__icon" aria-hidden="true"></i>
+                <span class="nav-link__label" data-translate="Contact">Contact</span>
+              </a>
+            </li>
+          </ul>
+          <svg class="nav-island__outline" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width="100%" height="100%" rx="999" ry="999" pathLength="100"></rect>
+          </svg>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <!-- language switch: two-state segmented pill, adapted from uiverse.io/_7948 (di-radio) -->
+        <div class="lang-switch" role="radiogroup" aria-label="Choose a language"
+          data-translate-aria="LanguageLabel">
+          <input type="radio" class="lang-switch__input" name="lang" id="lang-en" value="en" checked>
+          <input type="radio" class="lang-switch__input" name="lang" id="lang-ar" value="ar">
+          <span class="lang-switch__indicator" aria-hidden="true"></span>
+          <label class="lang-switch__option" for="lang-en" lang="en" aria-label="English">EN</label>
+          <label class="lang-switch__option" for="lang-ar" lang="ar" aria-label="العربية">AR</label>
+        </div>
+
+        <label class="theme-switch" for="darkToggle">
+        <input type="checkbox" class="theme-switch__input" id="darkToggle"
+          data-translate-aria="ThemeToggle" aria-label="Toggle dark mode" />
+        <span class="theme-switch__icon theme-switch__icon--moon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32" > 
+            <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd" ></path> 
+          </svg>
+        </span>
+        <span class="theme-switch__icon theme-switch__icon--sun" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32" > 
+            <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" ></path> 
+          </svg>
+        </span>
+      </label>
+
+        <a class="btn btn-secondary rounded-pill main-btn nav-login" href="login.html" data-translate="Login" data-nav-account>Login</a>
+      </div>
+    </div>
+  </nav>
+  <!-- dims the page behind the open mobile menu; a tap closes it -->
+  <div class="nav-scrim" aria-hidden="true"></div>
+  <!-- end navbar -->
+
+  <main id="content">
+    <!-- the page head, the same band the tours page uses -->
+    <header class="fav-hero">
+      <div class="container">
+        <h1 data-translate="MapTitle">Map of the heritage sites</h1>
+        <p data-translate="MapLead">All twenty-six sites on one map. Tap a pin to see the place, then tap the card to open its page.</p>
+      </div>
+    </header>
+
+    <section class="fav-section py-5">
+      <div class="container">
+        <!-- one chip per governorate, in travel order, so the five groups are
+             readable before the map is even read -->
+        <div class="map-toolbar">
+          <div class="map-chips" id="mapChips" role="group" aria-label="Choose a governorate"
+            data-translate-aria="MapFilterLabel"></div>
+          <p class="map-toolbar__count" id="mapCount" aria-live="polite"></p>
+        </div>
+
+        <div class="map-card">
+          <div id="sitesMap" class="sites-map" role="region" aria-label="Map of the heritage sites"
+            data-translate-aria="MapTitle"></div>
+          <p class="map-failed" id="mapFailed" hidden data-translate="MapFailed">The map could not load. The list of
+            sites is still below.</p>
+        </div>
+
+        <!-- the same sites as text: a fallback if the tiles never arrive, and
+             the quicker way in on a phone -->
+        <section class="map-list-block" aria-labelledby="mapListTitle">
+          <h2 id="mapListTitle" data-translate="MapListTitle">The sites on this map</h2>
+          <div class="map-list" id="mapList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- start footer -->
+  <div class="footer pt-5 pb-5 text-white-50 text-center text-md-start">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-5">
+          <div class="info mb-5">
+            <img src="img/Logo-2.png" alt="Rahlat-Turathna" title="Rahlat-Turathna" class="mb-4">
+            <p class="mb-5" data-translate="p13">Explore Egypt's heritage, where history lives in every stone and every street tells a timeless story.</p>
+            <div class="copyright">
+              Created By <span>Heritage Revival Team</span>
+              <div>&COPY; 2026 - <span>Rahlat Turathna</span></div>
+            </div>
+            <p class="hero-credits mt-3 mb-0">
+              <span data-translate="HeroCreditsLabel">Hero photos</span>:
+              <a href="https://commons.wikimedia.org/wiki/File:Flickr_-_archer10_(Dennis)_-_Egypt-13A-061.jpg"
+                target="_blank" rel="noopener">Dennis G. Jarvis</a> (CC BY-SA 2.0),
+              <a href="https://commons.wikimedia.org/wiki/File:%D8%AE%D8%A7%D9%86_%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84%D9%8A_1.jpg"
+                target="_blank" rel="noopener">Heba otefy</a> (CC BY-SA 4.0)
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="links-footer">
+            <h5 data-translate="h5">Links</h5>
+            <ul class="list-unstyled lh-lg">
+              <li><a href="index.html" data-translate="Home">Home</a></li>
+              <li><a href="index.html#sites" data-translate="ExploreSites">Explore Sites</a></li>
+              <li><a href="tours.html" data-translate="NavTours">Tours</a></li>
+              <li><a href="favorites.html" data-translate="Favorites">Favorites</a></li>
+              <li><a href="booking.html" data-translate="BookTickets">Book Tickets</a></li>
+              <li><a href="#contact" data-translate="ContactUs">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <div class="links-footer">
+            <h5 data-translate="Account">Account</h5>
+            <ul class="list-unstyled lh-lg">
+              <li><a href="login.html" data-translate="SIgnIn">Sign In</a></li>
+              <li><a href="signup.html" data-translate="Register">Register</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <div class="contact" id="contact">
+            <h5 data-translate="ContactUs">Contact Us</h5>
+            <p class="lh-lg mt-3 mb-4" data-translate="P14">Get in touch with us by email. We are waiting for your message.</p>
+            <a href="mailto:info@rahlatturathna.com" class="btn btn-primary rounded-pill main-btn w-100">info@rahlatTurathna.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end footer -->
+
+  <script src="JS/js/bootstrap.bundle.min.js"></script>
+  <script src="JS/js/all.min.js"></script>
+  <script src="JS/sites.js"></script>
+  <script src="JS/leaflet.js"></script>
+  <script src="JS/main.js"></script>
+  <!-- the page's own script: the pins, the chips and the list -->
+  <script>
+  /* The map of every site. The pins are built from JS/sites.js and coloured by
+     governorate; each one opens its site page. A pin's card is the link, and a
+     second tap on the same pin goes straight there. The chips narrow the map to
+     one governorate and fit the view to it, and the list under the map carries
+     the same sites as text. */
+
+  (function () {
+    "use strict";
+
+    /* the five governorates in travel order, each with its own colour; the
+       colours are dark enough to read on the pale tiles and light enough to
+       read on the toned-down dark ones */
+    var GOVS = [
+      { key: "cairo", color: "#e8760c" },
+      { key: "giza", color: "#0f9d8f" },
+      { key: "alexandria", color: "#2f6fdb" },
+      { key: "luxor", color: "#8b5cf6" },
+      { key: "aswan", color: "#d64550" }
+    ];
+
+    var host = document.getElementById("sitesMap");
+    var chipsHost = document.getElementById("mapChips");
+    var listHost = document.getElementById("mapList");
+    var countHost = document.getElementById("mapCount");
+    var failedNote = document.getElementById("mapFailed");
+
+    var activeGov = "";
+    var map = null;
+    var groups = {};
+    var pins = {};
+
+    var sites = (Array.isArray(window.SITES) ? window.SITES : []).filter(function (site) {
+      return site && site.slug && site.coords &&
+        isFinite(site.coords.lat) && isFinite(site.coords.lng);
+    });
+
+    /* ---------- words, in the language the page is showing ---------- */
+
+    function dict() {
+      var i18n = window.RahlatI18n;
+      return i18n ? i18n.dict() : {};
+    }
+
+    function lang() {
+      var i18n = window.RahlatI18n;
+      if (i18n) {
+        return i18n.lang();
+      }
+      return document.documentElement.lang === "ar" ? "ar" : "en";
+    }
+
+    function t(key) {
+      var i18n = window.RahlatI18n;
+      return i18n ? i18n.t(key) : key;
+    }
+
+    function label(prefix, key) {
+      if (!key) {
+        return "";
+      }
+      var words = dict();
+      var name = prefix + key.charAt(0).toUpperCase() + key.slice(1);
+      return typeof words[name] === "string" ? words[name] : key;
+    }
+
+    function siteName(site) {
+      return (site.name && (site.name[lang()] || site.name.en)) || site.slug;
+    }
+
+    function colorOf(key) {
+      for (var i = 0; i < GOVS.length; i += 1) {
+        if (GOVS[i].key === key) {
+          return GOVS[i].color;
+        }
+      }
+      return GOVS[0].color;
+    }
+
+    function escapeHtml(value) {
+      return String(value === null || value === undefined ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function urlOf(site) {
+      return "site.html?slug=" + encodeURIComponent(site.slug);
+    }
+
+    function countIn(key) {
+      return sites.filter(function (site) {
+        return site.governorate === key;
+      }).length;
+    }
+
+    function visibleSites() {
+      return sites.filter(function (site) {
+        return !activeGov || site.governorate === activeGov;
+      });
+    }
+
+    /* ---------- the pin and its card ---------- */
+
+    function pinSvg(color) {
+      return '<svg viewBox="0 0 30 40" width="30" height="40" aria-hidden="true" focusable="false">' +
+        '<path d="M15 1.6c7.6 0 13.7 6.1 13.7 13.7 0 9.8-13.7 23.4-13.7 23.4S1.3 25.1 1.3 15.3C1.3 7.7 7.4 1.6 15 1.6z" ' +
+          'fill="' + color + '" stroke="#fff" stroke-width="2"/>' +
+        '<circle cx="15" cy="15.2" r="4.6" fill="#fff"/>' +
+        '</svg>';
+    }
+
+    function popupHtml(site) {
+      return '<a class="map-pop" href="' + urlOf(site) + '">' +
+        '<span class="map-pop__meta">' +
+          '<span class="map-pop__dot" style="background:' + colorOf(site.governorate) + '"></span>' +
+          escapeHtml(label("Gov", site.governorate) + " · " + label("Type", site.type)) +
+        '</span>' +
+        '<span class="map-pop__name">' + escapeHtml(siteName(site)) + '</span>' +
+        '<span class="map-pop__link">' + escapeHtml(t("MapOpenSite")) +
+          ' <span aria-hidden="true">' + (lang() === "ar" ? "←" : "→") + '</span>' +
+        '</span>' +
+        '</a>';
+    }
+
+    function buildPins() {
+      GOVS.forEach(function (gov) {
+        groups[gov.key] = L.layerGroup();
+      });
+
+      sites.forEach(function (site) {
+        var marker = L.marker([site.coords.lat, site.coords.lng], {
+          icon: L.divIcon({
+            className: "sites-map__pin",
+            html: pinSvg(colorOf(site.governorate)),
+            iconSize: [30, 40],
+            iconAnchor: [15, 40],
+            popupAnchor: [0, -36],
+            tooltipAnchor: [0, -34]
+          }),
+          title: siteName(site),
+          alt: siteName(site),
+          riseOnHover: true
+        });
+
+        marker.bindPopup(popupHtml(site), {
+          maxWidth: 260,
+          minWidth: 200,
+          autoPanPadding: [20, 20]
+        });
+        marker.bindTooltip(siteName(site), { direction: "top", offset: [0, -30] });
+
+        /* the first tap opens the card, the second goes to the page */
+        marker.on("click", function () {
+          if (marker._rahlatOpened) {
+            window.location.href = urlOf(site);
+            return;
+          }
+          marker._rahlatOpened = true;
+        });
+        marker.on("popupclose", function () {
+          marker._rahlatOpened = false;
+        });
+
+        marker.addTo(groups[site.governorate] || groups[GOVS[0].key]);
+        pins[site.slug] = marker;
+      });
+    }
+
+    /* ---------- the chips ---------- */
+
+    function chipHtml(key, text, count) {
+      var on = key === activeGov;
+      return '<button type="button" class="map-chip' + (on ? " is-on" : "") + '"' +
+        ' data-gov="' + escapeHtml(key) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="map-chip__dot" style="background:' + (key ? colorOf(key) : "#8fa3bd") + '"></span>' +
+        '<span class="map-chip__label">' + escapeHtml(text) + '</span>' +
+        '<span class="map-chip__count">' + count + '</span>' +
+        '</button>';
+    }
+
+    function buildChips() {
+      if (!chipsHost) {
+        return;
+      }
+      var html = chipHtml("", t("MapAll"), sites.length);
+      GOVS.forEach(function (gov) {
+        html += chipHtml(gov.key, label("Gov", gov.key), countIn(gov.key));
+      });
+      chipsHost.innerHTML = html;
+      chipsHost.querySelectorAll("[data-gov]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          applyGov(chip.getAttribute("data-gov"));
+        });
+      });
+    }
+
+    /* the chips are rebuilt only when the language changes, so a click keeps
+       the keyboard focus where it was and only the states are repainted */
+    function syncChips() {
+      if (!chipsHost) {
+        return;
+      }
+      chipsHost.querySelectorAll("[data-gov]").forEach(function (chip) {
+        var on = chip.getAttribute("data-gov") === activeGov;
+        chip.classList.toggle("is-on", on);
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    /* ---------- the list under the map ---------- */
+
+    function rowHtml(site) {
+      return '<li><a class="map-list__row" href="' + urlOf(site) + '">' +
+        '<span class="map-list__name">' + escapeHtml(siteName(site)) + '</span>' +
+        '<span class="map-list__type">' + escapeHtml(label("Type", site.type)) + '</span>' +
+        '</a></li>';
+    }
+
+    function paintList() {
+      if (!listHost) {
+        return;
+      }
+      var blocks = [];
+      GOVS.forEach(function (gov) {
+        if (activeGov && activeGov !== gov.key) {
+          return;
+        }
+        var items = sites.filter(function (site) {
+          return site.governorate === gov.key;
+        });
+        if (!items.length) {
+          return;
+        }
+        blocks.push('<div class="map-list__group">' +
+          '<h3 class="map-list__gov">' +
+            '<span class="map-list__dot" style="background:' + gov.color + '"></span>' +
+            escapeHtml(label("Gov", gov.key)) +
+            '<span class="map-list__num">' + items.length + '</span>' +
+          '</h3>' +
+          '<ul class="map-list__items">' + items.map(rowHtml).join("") + '</ul>' +
+          '</div>');
+      });
+      listHost.innerHTML = blocks.join("");
+    }
+
+    function paintCount() {
+      if (!countHost) {
+        return;
+      }
+      countHost.textContent = visibleSites().length + " " + t("MapSites");
+    }
+
+    /* ---------- showing one governorate, or all of them ---------- */
+
+    function fitTo(list) {
+      if (!map || !list.length) {
+        return;
+      }
+      var bounds = L.latLngBounds(list.map(function (site) {
+        return [site.coords.lat, site.coords.lng];
+      }));
+      map.fitBounds(bounds.pad(0.16), { maxZoom: 14 });
+    }
+
+    function applyGov(key) {
+      activeGov = key || "";
+
+      if (map) {
+        GOVS.forEach(function (gov) {
+          var group = groups[gov.key];
+          if (!group) {
+            return;
+          }
+          var wanted = !activeGov || activeGov === gov.key;
+          if (wanted && !map.hasLayer(group)) {
+            group.addTo(map);
+          }
+          if (!wanted && map.hasLayer(group)) {
+            map.removeLayer(group);
+          }
+        });
+        map.closePopup();
+        fitTo(visibleSites());
+      }
+
+      syncChips();
+      paintCount();
+      paintList();
+    }
+
+    /* ---------- the same page in the other language ---------- */
+
+    function repaintForLanguage() {
+      sites.forEach(function (site) {
+        var marker = pins[site.slug];
+        if (!marker) {
+          return;
+        }
+        marker.setPopupContent(popupHtml(site));
+        marker.setTooltipContent(siteName(site));
+        marker.options.title = siteName(site);
+        marker.options.alt = siteName(site);
+        var element = marker.getElement();
+        if (element) {
+          element.setAttribute("title", siteName(site));
+          element.setAttribute("alt", siteName(site));
+        }
+      });
+      buildChips();
+      paintCount();
+      paintList();
+    }
+
+    /* ---------- start ---------- */
+
+    function noMap() {
+      if (failedNote) {
+        failedNote.hidden = false;
+      }
+      if (host) {
+        host.hidden = true;
+      }
+    }
+
+    function start() {
+      if (!host || !sites.length) {
+        noMap();
+        return;
+      }
+      if (!window.L || typeof window.L.map !== "function") {
+        noMap();
+        buildChips();
+        paintCount();
+        paintList();
+        return;
+      }
+
+      map = L.map(host, {
+        scrollWheelZoom: false,
+        worldCopyJump: true,
+        zoomSnap: 0.5,
+        minZoom: 3
+      });
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }).addTo(map);
+
+      buildPins();
+      buildChips();
+      applyGov("");
+
+      /* the box is laid out after the tiles start, so the map is told once
+         more how big it is; without this the first paint can be a grey band */
+      map.whenReady(function () {
+        map.invalidateSize();
+      });
+      window.setTimeout(function () {
+        map.invalidateSize();
+      }, 250);
+    }
+
+    document.addEventListener("rahlat:lang", repaintForLanguage);
+
+    start();
+  })();
+  </script>
+</body>
+
+</html>
