@@ -109,13 +109,17 @@
     html += '<ul class="hours-list">';
     hours.seasons.forEach(function (row) {
       var label = row.label ? row.label[lang] || row.label.en : "";
+      /* a row with no times is a day the site is shut, like the library's Friday */
+      var times = row.closed
+        ? '<span class="hours-time">' + escapeHtml(t("HoursClosed")) + "</span>"
+        : '<span class="hours-time">' +
+            escapeHtml(t("HoursOpens")) + " <bdi>" + escapeHtml(row.opens) + "</bdi>" +
+            ' <span class="hours-sep" aria-hidden="true">&middot;</span> ' +
+            escapeHtml(t("HoursLastEntry")) + " <bdi>" + escapeHtml(row.lastEntry) + "</bdi>" +
+          "</span>";
       html += "<li>" +
         '<span class="hours-season">' + escapeHtml(label) + "</span>" +
-        '<span class="hours-time">' +
-          escapeHtml(t("HoursOpens")) + " <bdi>" + escapeHtml(row.opens) + "</bdi>" +
-          ' <span class="hours-sep" aria-hidden="true">&middot;</span> ' +
-          escapeHtml(t("HoursLastEntry")) + " <bdi>" + escapeHtml(row.lastEntry) + "</bdi>" +
-        "</span></li>";
+        times + "</li>";
     });
     html += "</ul>";
     html += '<p class="hours-source">' + escapeHtml(t("HoursSource")) + ": " +

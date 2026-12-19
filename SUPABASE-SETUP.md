@@ -268,7 +268,7 @@ it, and the **Tours** tab takes one for a tour.
 
 ### Uploading a picture for a site
 
-1. Open `admin.html` and choose the **Site photos** tab. All twelve sites are
+1. Open `admin.html` and choose the **Site photos** tab. All the sites are
    listed with the photo each one shows now, and whether it is the built-in
    picture or yours.
 2. Press **Upload a photo** on the row you want. On a phone this opens the camera

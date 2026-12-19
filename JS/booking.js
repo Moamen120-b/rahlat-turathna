@@ -167,6 +167,10 @@
   }
 
   function money(amount) {
+    /* a zero on the ticket office's list means the site charges nothing */
+    if (Number(amount) === 0) {
+      return t("FareFree");
+    }
     var prices = priceTable(selected);
     var currency = prices ? prices.currency[lang] || prices.currency.en : "EGP";
     var number;
@@ -514,9 +518,12 @@
       return t("PriceNotPublished");
     }
     var name = prices.sourceName[lang] || prices.sourceName.en;
-    return t("PriceSourceNote")
+    var line = t("PriceSourceNote")
       .replace("{source}", name)
       .replace("{date}", formatDate(prices.checked));
+    /* the second ticket, or the one paid separately, that the source lists */
+    var note = prices.note ? prices.note[lang] || prices.note.en : "";
+    return note ? line + " " + note : line;
   }
 
   function renderSummary() {

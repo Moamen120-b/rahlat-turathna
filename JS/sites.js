@@ -1,4 +1,4 @@
-/* Single source of truth for the twelve heritage sites.
+/* Single source of truth for the twenty-six heritage sites.
    Loaded as a normal script (not fetch) so the site also works when a page is
    opened straight from disk with file://.
    Every page reads window.SITES: the cards on index.html, the site list in the
@@ -441,6 +441,590 @@ window.SITES = [
         other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 30, student: 15 },
         egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 10, student: 5 }
       }
+    }
+  },
+  {
+    slug: "qalawun-complex",
+    governorate: "cairo",
+    type: "complex",
+    name: { en: "Qalawun Complex", ar: "مجموعة السلطان قلاوون" },
+    summary: {
+      en: "Built by Sultan Al-Mansur Qalawun between 683 and 684 AH / 1284 and 1285 AD: a domed mausoleum, a madrasa and a hospital in the heart of Al-Muizz Street.",
+      ar: "بناها السلطان المنصور قلاوون بين عامي 683 و684 هـ / 1284 و1285 م: قبة ضريحية ومدرسة وبيمارستان في قلب شارع المعز."
+    },
+    history: {
+      en: "The complex was ordered by Sultan Al-Mansur Sayf al-Din Qalawun, known as al-Alfi, and built in 683-684 AH / 1284-1285 AD. A passage from the entrance leads to the domed mausoleum where Qalawun and his son Al-Nasir Muhammad are buried, one of the largest and finest domes in Cairo, and on the other side to the madrasa, built on a courtyard with two main iwans and smaller ones, with rooms for students. The passage ends at the bimaristan, the hospital where medicine and pharmacy were taught; a sabil was added beside the entrance under Al-Nasir Muhammad. The decoration in carved wood, marble and stone is among the best of the Mamluk period.",
+      ar: "أمر ببناء المجموعة السلطان المنصور سيف الدين قلاوون، الملقب بالألفي، وشُيدت عام 683-684 هـ / 1284-1285 م. يبدأ البناء بمدخل يؤدي إلى ممر يوصل من جهة إلى القبة الضريحية التي دُفن فيها قلاوون وابنه الناصر محمد، وهي من أكبر وأجمل القباب القاهرية، ومن الجهة الأخرى إلى المدرسة ذات الصحن الأوسط والإيوانين الرئيسيين والإيوانات الصغيرة وحجرات الطلبة. وينتهي الممر بالبيمارستان الذي كان يُدرس فيه الطب والصيدلة، وأُضيف سبيل بجوار المدخل في عهد الناصر محمد. وتتميز المجموعة بزخارفها المنقوشة في الخشب والرخام والحجر."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Qalawun Complex", ar: "مجموعة السلطان قلاوون" } }
+    ],
+    location: { en: "Al-Muizz li-Din Allah Street, Al-Jamaliya, Historic Cairo", ar: "شارع المعز لدين الله، الجمالية، القاهرة التاريخية" },
+    mapQuery: "Qalawun Complex Al Muizz Street Cairo",
+    coords: { lat: 30.0494623, lng: 31.2607587 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://mota.gov.eg/ar/%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D9%81/%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89-%D9%84%D9%84%D8%A2%D8%AB%D8%A7%D8%B1/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9-%D9%84%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86-%D9%82%D9%84%D8%A7%D9%88%D9%88%D9%86/",
+      sourceName: { en: "Ministry of Tourism and Antiquities site guide", ar: "دليل المواقع الأثرية بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Every day", ar: "كل يوم" }, opens: "09:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "09:00", lastEntry: "15:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://mota.gov.eg/media/3ptichok/ticket-english-1.pdf",
+      sourceName: { en: "Ministry of Tourism and Antiquities price list", ar: "قائمة أسعار التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 220, student: 110 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 20, student: 10 }
+      },
+      note: { en: "The Ministry sells one ticket for Al-Muizz Street that covers the complex; there is no separate ticket.", ar: "الوزارة تبيع تذكرة واحدة لشارع المعز تشمل المجموعة، ومفيش تذكرة منفصلة." }
+    }
+  },
+  {
+    slug: "barquq-mosque",
+    governorate: "cairo",
+    type: "madrasa",
+    name: { en: "Mosque and Madrasa of Sultan Barquq", ar: "مسجد ومدرسة السلطان برقوق" },
+    summary: {
+      en: "Built by Sultan Al-Zahir Barquq between 786 and 788 AH / 1384 and 1386 AD as a madrasa and a khanqah, where students and Sufis lived and studied together.",
+      ar: "بناها السلطان الظاهر برقوق بين عامي 786 و788 هـ / 1384 و1386 م مدرسةً وخانقاة، كان يجتمع فيها طلبة العلم والصوفية."
+    },
+    history: {
+      en: "Sultan Al-Zahir Barquq built it in 786-788 AH / 1384-1386 AD. The four schools of law were taught there, with tafsir, hadith, the readings of the Quran and Sufism, and it kept a staff for the building itself: a librarian, a cook, a water-wheel operator, sweepers and lamp-lighters. Sultan Abu Sa'id Jaqmaq added a minbar, so the madrasa also served as a congregational mosque. The plan is the classic Mamluk one: an open courtyard with four iwans, the deepest of them the qibla iwan, and doors opening onto the tomb dome, the students' rooms and the Sufis' cells.",
+      ar: "شيدها السلطان الملك الظاهر برقوق بين عامي 786 و788 هـ / 1384 و1386 م. كانت تُدرس فيها المذاهب الفقهية الأربعة وعلوم التفسير والحديث والقراءات والتصوف، وكانت تضم وظائف لخدمة المنشأة مثل خازن المكتبة والطباخ وسائق الساقية والفراشين والقائمين على الإنارة. وأضاف لها السلطان أبو سعيد جقمق منبراً فصارت تؤدي دور الجامع. وتخطيطها تقليدي للمدارس المملوكية: صحن مكشوف تتعامد عليه أربعة إيوانات أكبرها إيوان القبلة، وتفتح الأبواب على القبة الضريحية وحجرات الطلبة وخلاوي الصوفية."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Mosque and Madrasa of Sultan Barquq", ar: "مسجد ومدرسة السلطان برقوق" } }
+    ],
+    location: { en: "Al-Muizz li-Din Allah Street, Al-Ghuriya, Historic Cairo", ar: "شارع المعز لدين الله، الغورية، القاهرة التاريخية" },
+    mapQuery: "Mosque of Barquq Al Muizz Street Cairo",
+    coords: { lat: 30.0500819, lng: 31.2608413 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://mota.gov.eg/ar/%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D9%81/%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89-%D9%84%D9%84%D8%A2%D8%AB%D8%A7%D8%B1/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9-%D9%84%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9-%D9%88%D8%AE%D8%A7%D9%86%D9%82%D8%A7%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86-%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1-%D8%A8%D8%B1%D9%82%D9%88%D9%82/",
+      sourceName: { en: "Ministry of Tourism and Antiquities site guide", ar: "دليل المواقع الأثرية بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Every day", ar: "كل يوم" }, opens: "09:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "09:00", lastEntry: "15:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://mota.gov.eg/media/3ptichok/ticket-english-1.pdf",
+      sourceName: { en: "Ministry of Tourism and Antiquities price list", ar: "قائمة أسعار التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 220, student: 110 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 20, student: 10 }
+      },
+      note: { en: "The Ministry sells one ticket for Al-Muizz Street that covers the mosque; there is no separate ticket.", ar: "الوزارة تبيع تذكرة واحدة لشارع المعز تشمل المسجد، ومفيش تذكرة منفصلة." }
+    }
+  },
+  {
+    slug: "ibn-tulun-mosque",
+    governorate: "cairo",
+    type: "mosque",
+    name: { en: "Mosque of Ibn Tulun", ar: "مسجد أحمد بن طولون" },
+    summary: {
+      en: "Finished by Ahmad ibn Tulun in 265 AH / 879 AD in red brick, the oldest mosque in Egypt that keeps most of its original shape.",
+      ar: "انتهى أحمد بن طولون من بنائه عام 265 هـ / 879 م من الطوب الأحمر، وهو أقدم مساجد مصر التي احتفظت بمعظم شكلها الأصلي."
+    },
+    history: {
+      en: "Ahmad ibn Tulun finished the mosque in 265 AH / 879 AD, building it in red brick. It is a square open courtyard with a dome of light in the middle, surrounded by four porticoes; the qibla portico has five arcades and the other three have two each. The outer walls are crowned with crenellations cut into openwork shapes known as the brides. Its most famous feature is the minaret, whose staircase winds up the outside of the shaft, so it is called the spiral minaret, after the one at Samarra in Iraq.",
+      ar: "انتهى أحمد بن طولون من تشييد مسجده عام 265 هـ / 879 م، وبناه من الطوب الأحمر. وهو صحن أوسط مربع مكشوف تتوسطه قبة وضوء، ويحيط به أربع ظلات، أكبرهما ظلة القبلة بخمسة أروقة، أما الظلات الثلاث الأخرى فبكل منها رواقان. وتُتوّج واجهاته الخارجية شرافات ذات أشكال مفرغة عُرفت بالعرائس. وأهم ما يميزه مئذنته التي يلتف سلمها حول بدنها من الخارج، فعُرفت بالمئذنة الملوية، تشبيهاً بمئذنة جامع سامراء بالعراق."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Mosque of Ibn Tulun", ar: "مسجد أحمد بن طولون" } }
+    ],
+    location: { en: "Al-Khudayri Street, Al-Sayeda Zeinab, Cairo", ar: "شارع الخضيري، السيدة زينب، القاهرة" },
+    mapQuery: "Mosque of Ibn Tulun Cairo",
+    coords: { lat: 30.0287138, lng: 31.2502469 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://mota.gov.eg/ar/%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D9%81/%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89-%D9%84%D9%84%D8%A2%D8%AB%D8%A7%D8%B1/%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9-%D9%84%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF/%D9%85%D8%B3%D8%AC%D8%AF-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B7%D9%88%D9%84%D9%88%D9%86/",
+      sourceName: { en: "Ministry of Tourism and Antiquities site guide", ar: "دليل المواقع الأثرية بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Every day", ar: "كل يوم" }, opens: "09:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "09:00", lastEntry: "15:00" }
+      ]
+    },
+  },
+  {
+    slug: "sultan-hassan-mosque",
+    governorate: "cairo",
+    type: "madrasa",
+    name: { en: "Mosque and Madrasa of Sultan Hassan", ar: "مسجد ومدرسة السلطان حسن" },
+    summary: {
+      en: "Built by Sultan Al-Nasir Hasan between 757 and 764 AH / 1356 and 1363 AD, with a minaret about 68 metres high, the tallest in Cairo.",
+      ar: "بناها السلطان الناصر حسن بين عامي 757 و764 هـ / 1356 و1363 م، ومئذنتها نحو 68 متراً، وهي الأطول في القاهرة."
+    },
+    history: {
+      en: "Sultan Al-Nasir Hasan built the mosque and madrasa between 757 and 764 AH / 1356 and 1363 AD. Four iwans open onto the courtyard, one for each school of law, and behind them stand the students' rooms. The portal is one of the finest doorways of the Mamluk period, and the minaret, at about 68 metres, is the tallest in Cairo. One of its minarets collapsed during construction and killed a number of people. The building faces the Al-Rifa'i Mosque across the square, raised between 1869 and 1911.",
+      ar: "بُني المسجد والمدرسة في عهد السلطان الناصر حسن بين عامي 757 و764 هـ / 1356 و1363 م. تفتح أربعة إيوانات على الصحن، كل منها لمذهب من المذاهب الفقهية الأربعة، وخلفها حجرات الطلبة. ويُعد مدخلها من أجمل مداخل العصر المملوكي، ومئذنتها بنحو 68 متراً هي الأطول في القاهرة. وقد سقطت إحدى مآذنها أثناء البناء فقتلت عدداً من الناس. ويقابلها في الميدان جامع الرفاعي الذي بُني بين عامي 1869 و1911."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Mosque and Madrasa of Sultan Hassan", ar: "مسجد ومدرسة السلطان حسن" } }
+    ],
+    location: { en: "Salah El-Din Square, Al-Khalifa, Historic Cairo", ar: "ميدان صلاح الدين، الخليفة، القاهرة التاريخية" },
+    mapQuery: "Mosque of Sultan Hassan Cairo",
+    coords: { lat: 30.0324087, lng: 31.2562365 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/Mosque-MadrassaSultanHassan",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "09:00", lastEntry: "16:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "09:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "09:00", lastEntry: "15:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/Mosque-MadrassaSultanHassan",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 220, student: 110 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 0, student: 0, free: true }
+      },
+      note: { en: "The Ministry's price list prints no Egyptian ticket for this mosque, so entry for Egyptians is free.", ar: "قائمة أسعار الوزارة مفيش فيها تذكرة مصري للمسجد ده، فالدخول للمصريين مجاني." }
+    }
+  },
+  {
+    slug: "giza-pyramids",
+    governorate: "giza",
+    type: "pyramid",
+    name: { en: "Pyramids of Giza", ar: "أهرامات الجيزة" },
+    summary: {
+      en: "The tombs of three Fourth Dynasty kings, Khufu, Khafre and Menkaure, built about 2560 BC on the plateau west of Cairo, with the Great Sphinx beside them.",
+      ar: "مقابر ثلاثة من ملوك الأسرة الرابعة: خوفو وخفرع ومنقرع، بُنيت نحو 2560 ق.م على الهضبة غرب القاهرة، ويقف بجوارها أبو الهول."
+    },
+    history: {
+      en: "The Great Pyramid of Khufu is the largest, built about 2560 BC from some 2.3 million blocks and about 146 metres high before its casing was stripped. Khafre's pyramid is slightly smaller but stands higher on the plateau, and it keeps part of its limestone casing at the top. Menkaure's is the smallest of the three. The Great Sphinx, about 73 metres long, was carved from a limestone outcrop left in the quarry. Around the three kings lie the smaller pyramids of their queens and rows of mastabas for officials and family.",
+      ar: "الهرم الأكبر لخوفو هو الأكبر، بُني نحو 2560 ق.م من نحو 2.3 مليون كتلة حجرية، وكان ارتفاعه نحو 146 متراً قبل أن تُنزع كسوته. وهرم خفرع أصغر قليلاً لكنه أعلى موقعاً على الهضبة، وقد بقي جزء من كسوته الجيرية عند قمته. أما هرم منقرع فهو الأصغر. وأبو الهول، بطول نحو 73 متراً، نُحت من كتلة صخرية جيرية تُركت في المحجر. وحول الأهرامات الثلاثة أهرامات صغيرة لملكاتهم ومصاطب لكبار الموظفين وأفراد الأسرة."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Pyramids of Giza", ar: "أهرامات الجيزة" } }
+    ],
+    location: { en: "Al-Haram, Giza", ar: "الهرم، الجيزة" },
+    mapQuery: "Pyramids of Giza",
+    coords: { lat: 29.9791647, lng: 31.1342133 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/Pyramids",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "07:00", lastEntry: "16:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "07:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "08:00", lastEntry: "15:30" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/Pyramids",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 700, student: 350 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 60, student: 30 }
+      },
+      note: { en: "Going inside a pyramid is a separate ticket, sold at the gate.", ar: "الدخول جوه الهرم بتذكرة منفصلة من شباك التذاكر." }
+    }
+  },
+  {
+    slug: "saqqara",
+    governorate: "giza",
+    type: "necropolis",
+    name: { en: "Saqqara", ar: "سقارة" },
+    summary: {
+      en: "Egypt's first pyramid, the Step Pyramid of Djoser, built about 2650 BC by the architect Imhotep, in a necropolis in use for more than 3,000 years.",
+      ar: "أول هرم في مصر، هرم زوسر المدرج، بناه المهندس إمحوتب نحو 2650 ق.م، في جبانة استُخدمت أكثر من 3000 سنة."
+    },
+    history: {
+      en: "Djoser's Step Pyramid is the oldest stone building on this scale in the world: six mastabas stacked one above the other, inside a walled complex about 1,600 metres around. Unas, the last king of the Fifth Dynasty, covered the walls of his burial chamber with the Pyramid Texts, the oldest religious writings that have come down to us, and Teti built nearby. The Serapeum holds the sarcophagi of the Apis bulls. The Imhotep Museum at the entrance keeps finds from the site.",
+      ar: "هرم زوسر المدرج أقدم بناء حجري بهذا الحجم في العالم: ست مصاطب فوق بعضها داخل مجموعة محاطة بسور طوله نحو 1600 متر. وكسا أوناس، آخر ملوك الأسرة الخامسة، جدران حجرة دفنه بنصوص الأهرام، أقدم ما وصلنا من الكتابات الدينية، وبنى تتي هرمه قريباً منه. ويضم السرابيوم توابيت عجول أبيس المقدسة. وفي متحف إمحوتب عند المدخل قطع أثرية اكتُشفت في الموقع."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Saqqara", ar: "سقارة" } }
+    ],
+    location: { en: "Saqqara, Giza", ar: "سقارة، الجيزة" },
+    mapQuery: "Saqqara Necropolis Giza",
+    coords: { lat: 29.8712012, lng: 31.2165659 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/SaqqaraMonuments",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "08:00", lastEntry: "16:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "08:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "08:00", lastEntry: "15:30" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/SaqqaraMonuments",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 600, student: 300 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 30, student: 10 }
+      },
+      note: { en: "The Ministry also sells an all-inclusive Saqqara ticket at 1,400 EGP for a non-Egyptian adult and 120 EGP for an Egyptian adult, covering the tombs and the Imhotep Museum.", ar: "الوزارة بتبيع كمان تذكرة سقارة الشاملة بـ1400 جنيه للأجنبي البالغ و120 جنيه للمصري البالغ، وتشمل المقابر ومتحف إمحوتب." }
+    }
+  },
+  {
+    slug: "bibliotheca-alexandrina",
+    governorate: "alexandria",
+    type: "library",
+    name: { en: "Bibliotheca Alexandrina", ar: "مكتبة الإسكندرية" },
+    summary: {
+      en: "Opened in 2002 near the site of the ancient library: a granite wall carved with letters from more than a hundred scripts, and one of the largest reading rooms in the world.",
+      ar: "افتُتحت عام 2002 قرب موقع المكتبة القديمة: سور من الجرانيت محفور عليه حروف من أكثر من مئة خط، وقاعة قراءة من أكبر قاعات القراءة في العالم."
+    },
+    history: {
+      en: "The library opened in 2002, designed by the Norwegian firm Snohetta. The main reading room covers about 20,000 square metres over eleven levels that step down towards the sea under a glass roof tilted like a sundial, and daylight reaches every level. The outer wall is Aswan granite carved with characters from more than a hundred scripts, a nod to the ancient library. Inside are the Antiquities Museum, the Manuscripts Museum, the Sadat Museum, a planetarium and a science centre.",
+      ar: "افتُتحت المكتبة عام 2002، وصممها مكتب سنوهيتا النرويجي. قاعة القراءة الرئيسية مساحتها نحو 20 ألف متر مربع على أحد عشر مستوى تنحدر ناحية البحر تحت سقف زجاجي مائل كالمزولة، ويصل ضوء النهار إلى كل المستويات. وسورها الخارجي من جرانيت أسوان محفور عليه حروف من أكثر من مئة خط، في إشارة إلى المكتبة القديمة. وتضم بداخلها متحف الآثار ومتحف المخطوطات ومتحف السادات وقبة سماوية ومركز علوم."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Bibliotheca Alexandrina", ar: "مكتبة الإسكندرية" } }
+    ],
+    location: { en: "El Shatby, Alexandria", ar: "الشاطبي، الإسكندرية" },
+    mapQuery: "Bibliotheca Alexandrina",
+    coords: { lat: 31.2086605, lng: 29.9089329 },
+    hours: {
+      checked: "2026-12-19",
+      daily: false,
+      source: "https://www.bibalex.org/en/page/ba_visiting",
+      sourceName: { en: "Bibliotheca Alexandrina admission page", ar: "صفحة التذاكر بمكتبة الإسكندرية" },
+      seasons: [
+        { label: { en: "Sunday to Thursday", ar: "الأحد إلى الخميس" }, opens: "10:00", lastEntry: "19:00" },
+        { label: { en: "Saturday", ar: "السبت" }, opens: "10:00", lastEntry: "14:00" },
+        { label: { en: "Friday", ar: "الجمعة" }, closed: true }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://www.bibalex.org/en/page/ba_visiting",
+      sourceName: { en: "Bibliotheca Alexandrina admission page", ar: "صفحة التذاكر بمكتبة الإسكندرية" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 150, student: 20 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 10, student: 5 }
+      },
+      note: { en: "The inclusive ticket, which adds the Antiquities Museum, the Manuscripts Museum and the free museums, is 300 EGP for a non-Egyptian adult and 50 EGP for an Egyptian adult.", ar: "التذكرة الشاملة، اللي بتضيف متحف الآثار ومتحف المخطوطات والمتاحف المجانية، بـ300 جنيه للأجنبي البالغ و50 جنيه للمصري البالغ." }
+    }
+  },
+  {
+    slug: "catacombs-kom-el-shoqafa",
+    governorate: "alexandria",
+    type: "catacomb",
+    name: { en: "Catacombs of Kom El Shoqafa", ar: "مقابر كوم الشقافة" },
+    summary: {
+      en: "A Roman-era burial ground cut three levels into the rock, found in 1900 when a donkey fell through its roof, with carvings that mix Egyptian, Greek and Roman art.",
+      ar: "جبانة من العصر الروماني محفورة في الصخر على ثلاثة مستويات، اكتُشفت عام 1900 لما سقط حمار من فتحة في سقفها، ونقوشها تخلط الفن المصري واليوناني والروماني."
+    },
+    history: {
+      en: "The catacombs were cut in the second century AD, in three levels below ground, around a shaft with a spiral staircase that was used to lower the bodies. A triclinium near the entrance was for funeral meals. The main tomb mixes Egyptian funerary scenes with figures dressed in Greek and Roman style, and a hall added in the reign of Caracalla holds more burials. Groundwater has flooded the lowest level, and the site takes its name from the heaps of pottery shards found above it.",
+      ar: "حُفرت المقابر في القرن الثاني الميلادي على ثلاثة مستويات تحت الأرض، حول بئر بسلم حلزوني كان يُستخدم لإنزال الجثامين. وفي المدخل تريكلينيوم لإقامة ولائم الجنازة. ويخلط المقبر الرئيسي مشاهد جنائزية مصرية بأشكال بملابس يونانية ورومانية، وفيها قاعة أُضيفت في عهد كاراكلا. وقد غمرت المياه الجوفية المستوى السفلي، والموقع أخذ اسمه من أكوام الشقف الفخارية التي وُجدت فوقه."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Catacombs of Kom El Shoqafa", ar: "مقابر كوم الشقافة" } }
+    ],
+    location: { en: "Kom El Shoqafa, Karmouz, Alexandria", ar: "كوم الشقافة، كرموز، الإسكندرية" },
+    mapQuery: "Catacombs of Kom El Shoqafa Alexandria",
+    coords: { lat: 31.1783926, lng: 29.8930478 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/KomelShoqafaCatacombs",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "09:00", lastEntry: "16:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "09:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "09:00", lastEntry: "15:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/KomelShoqafaCatacombs",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 200, student: 100 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 30, student: 10 }
+      }
+    }
+  },
+  {
+    slug: "karnak-temple",
+    governorate: "luxor",
+    type: "temple",
+    name: { en: "Karnak Temple", ar: "معبد الكرنك" },
+    summary: {
+      en: "The precinct of Amun-Ra at Karnak, built and enlarged over about 2,000 years, from the Middle Kingdom to the Ptolemaic period.",
+      ar: "معبد آمون رع في الكرنك، بُني ووُسّع على مدى نحو 2000 سنة، من الدولة الوسطى حتى العصر البطلمي."
+    },
+    history: {
+      en: "Kings built at Karnak for about two thousand years, each adding to what came before, so the site is a record of Egyptian architecture rather than one building. The Great Hypostyle Hall holds 134 columns over about 5,000 square metres, raised by Seti I and finished by Ramesses II. Around it stand the obelisks of Hatshepsut, the sacred lake, the temple of Khonsu and the avenue of sphinxes that ran to Luxor Temple. The Open Air Museum keeps the White Chapel of Senusret I and other buildings taken down and rebuilt.",
+      ar: "بنى الملوك في الكرنك نحو ألفي سنة، كل منهم يضيف إلى ما قبله، فأصبح الموقع سجلاً للعمارة المصرية لا بناءً واحداً. وتضم قاعة الأعمدة الكبرى 134 عموداً على مساحة نحو 5000 متر مربع، بدأها سيتي الأول وأكملها رمسيس الثاني. وحولها مسلتا حتشبسوت والبحيرة المقدسة ومعبد خونسو وطريق الكباش الذي كان يصل إلى معبد الأقصر. ويحفظ المتحف المفتوح المقصورة البيضاء لسنوسرت الأول ومباني أخرى فُككت وأُعيد بناؤها."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Karnak Temple", ar: "معبد الكرنك" } }
+    ],
+    location: { en: "Karnak, Luxor", ar: "الكرنك، الأقصر" },
+    mapQuery: "Karnak Temple Luxor",
+    coords: { lat: 25.7159179, lng: 32.6578415 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/KarnakTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "06:00", lastEntry: "16:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "06:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "06:00", lastEntry: "16:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/KarnakTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 600, student: 300 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 40, student: 20 }
+      }
+    }
+  },
+  {
+    slug: "luxor-temple",
+    governorate: "luxor",
+    type: "temple",
+    name: { en: "Luxor Temple", ar: "معبد الأقصر" },
+    summary: {
+      en: "Built about 1400 BC under Amenhotep III and finished by Tutankhamun and Horemheb, and joined to Karnak by an avenue of sphinxes about 2.7 kilometres long.",
+      ar: "بُني نحو 1400 ق.م في عهد أمنحتب الثالث وأكمله توت عنخ آمون وحورمحب، ويربطه بالكرنك طريق كباش بطول نحو 2.7 كيلومتر."
+    },
+    history: {
+      en: "Amenhotep III began the temple about 1400 BC, and Tutankhamun and Horemheb finished the colonnade and the reliefs. It was dedicated to Amun, Mut and Khonsu, and the god's boat came here from Karnak once a year for the Opet festival. Ramesses II added the court, the pylon and two obelisks; one of the pair has stood in Paris since 1836. The avenue of sphinxes that links the temple to Karnak was reopened in 2021. Inside the walls are a Roman-era chapel and a mosque built into the temple.",
+      ar: "بدأ أمنحتب الثالث بناء المعبد نحو 1400 ق.م، وأكمل توت عنخ آمون وحورمحب الصالة المستعرضة والنقوش. وكان مكرساً لآمون وموت وخونسو، وكان مركب الإله يأتي إليه من الكرنك مرة كل سنة في عيد الأوبت. وأضاف رمسيس الثاني الفناء والصرح ومسلتين، إحداهما قائمة في باريس منذ 1836. وأُعيد افتتاح طريق الكباش الذي يربط المعبد بالكرنك عام 2021. وداخل الأسوار مقصورة من العصر الروماني ومسجد بُني داخل المعبد."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Luxor Temple", ar: "معبد الأقصر" } }
+    ],
+    location: { en: "Luxor city centre, Luxor", ar: "وسط مدينة الأقصر، الأقصر" },
+    mapQuery: "Luxor Temple",
+    coords: { lat: 25.699525, lng: 32.6390695 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/LuxorTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "06:00", lastEntry: "19:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "06:00", lastEntry: "19:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "06:00", lastEntry: "19:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/LuxorTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 500, student: 250 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 40, student: 20 }
+      }
+    }
+  },
+  {
+    slug: "hatshepsut-temple",
+    governorate: "luxor",
+    type: "temple",
+    name: { en: "Temple of Hatshepsut at Deir el-Bahari", ar: "معبد حتشبسوت في الدير البحري" },
+    summary: {
+      en: "The mortuary temple of Queen Hatshepsut, built about 1470 BC at Deir el-Bahari by her architect Senenmut, in three terraces set against the cliff.",
+      ar: "معبد حتشبسوت الجنائزي، بناه مهندسها سننموت نحو 1470 ق.م في الدير البحري، على ثلاث شرفات ملاصقة للجبل."
+    },
+    history: {
+      en: "Hatshepsut built her mortuary temple at Deir el-Bahari about 1470 BC, and its three colonnaded terraces climb the cliff face, joined by ramps. The reliefs record the expedition she sent to the land of Punt and her divine birth, and the sanctuary of Amun is cut into the rock behind the upper terrace. After her death her name and image were chiselled away in places. In the Coptic period the temple was used as a monastery, which is where the Arabic name Deir el-Bahari comes from.",
+      ar: "بنَت حتشبسوت معبدها الجنائزي في الدير البحري نحو 1470 ق.م، وتصعد شرفاته الثلاث ذات الأعمدة في سفح الجبل ويربط بينها منحدرات. وتسجل نقوشه رحلة بعثتها إلى بلاد بونت وميلادها الإلهي، وقداسة آمون محفورة في الصخر خلف الشرفة العليا. وبعد وفاتها مُحي اسمها وصورتها في بعض المواضع. وفي العصر القبطي استُخدم المعبد ديراً، ومن هنا جاء الاسم العربي الدير البحري."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Temple of Hatshepsut at Deir el-Bahari", ar: "معبد حتشبسوت في الدير البحري" } }
+    ],
+    location: { en: "Deir el-Bahari, West Bank, Luxor", ar: "الدير البحري، البر الغربي، الأقصر" },
+    mapQuery: "Temple of Hatshepsut Deir el-Bahari Luxor",
+    coords: { lat: 25.7372398, lng: 32.6086902 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/HatshepsutTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "06:00", lastEntry: "17:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "06:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "06:00", lastEntry: "16:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/HatshepsutTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 440, student: 220 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 40, student: 20 }
+      }
+    }
+  },
+  {
+    slug: "valley-of-the-kings",
+    governorate: "luxor",
+    type: "necropolis",
+    name: { en: "Valley of the Kings", ar: "وادي الملوك" },
+    summary: {
+      en: "The burial place of the New Kingdom pharaohs, with more than sixty tombs cut into the rock, from Thutmose I to Ramesses XI.",
+      ar: "مقابر ملوك الدولة الحديثة، أكثر من ستين مقبرة محفورة في الصخر، من تحتمس الأول إلى رمسيس الحادي عشر."
+    },
+    history: {
+      en: "From the Eighteenth Dynasty on, the kings of the New Kingdom were buried in this valley on the west bank, in tombs cut deep into the rock and painted with scenes from the books of the afterlife. More than sixty are known. Howard Carter found the tomb of Tutankhamun here in 1922, almost untouched, and the tomb of Seti I is the longest and deepest in the valley. The workmen who cut the tombs lived at Deir el-Medina nearby, and their own village and tombs have been excavated.",
+      ar: "من عهد الأسرة الثامنة عشرة دُفن ملوك الدولة الحديثة في هذا الوادي في البر الغربي، في مقابر محفورة بعمق في الصخر ومزينة بمناظر من كتب العالم الآخر. والمعروف منها أكثر من ستين مقبرة. وفيها اكتشف هوارد كارتر مقبرة توت عنخ آمون عام 1922 شبه سليمة، ومقبرة سيتي الأول هي الأطول والأعمق في الوادي. وكان العمال الذين حفروا المقابر يعيشون في دير المدينة القريب، وقد نُقّبت قريتهم ومقابرهم."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Valley of the Kings", ar: "وادي الملوك" } }
+    ],
+    location: { en: "Valley of the Kings, West Bank, Luxor", ar: "وادي الملوك، البر الغربي، الأقصر" },
+    mapQuery: "Valley of the Kings Luxor",
+    coords: { lat: 25.7404899, lng: 32.6017581 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/ValleyOfKings",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "06:00", lastEntry: "17:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "06:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "06:00", lastEntry: "16:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/ValleyOfKings",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 750, student: 375 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 60, student: 30 }
+      },
+      note: { en: "Tutankhamun's tomb and the tomb of Seti I are separate tickets.", ar: "مقبرة توت عنخ آمون ومقبرة سيتي الأول بتذكرتين منفصلتين." }
+    }
+  },
+  {
+    slug: "philae-temple",
+    governorate: "aswan",
+    type: "temple",
+    name: { en: "Philae Temple", ar: "معبد فيلة" },
+    summary: {
+      en: "The temple of Isis on the island of Agilkia, moved stone by stone in the 1970s when the water behind the High Dam was about to cover its old island.",
+      ar: "معبد إيزيس على جزيرة أجيليكا، نُقل حجراً حجراً في السبعينيات لما كادت مياه السد العالي تغمر جزيرته القديمة."
+    },
+    history: {
+      en: "Most of what stands on Agilkia was built in the Ptolemaic and Roman periods, with the kiosk of Trajan, the mammisi and the temple of Isis at its centre. The last inscription in hieroglyphs, dated 394 AD, was written here. When Lake Nasser rose behind the High Dam, UNESCO took the temple down and rebuilt it on Agilkia between 1972 and 1980, and the island is reached by boat from the landing on the old island.",
+      ar: "معظم ما يقوم على أجيليكا بُني في العصرين البطلمي والروماني، وفيها كشك تراجان والماميزي ومعبد إيزيس في وسطها. وفيها كُتب آخر نقش بالهيروغليفية، مؤرخ بعام 394 م. ولما ارتفعت مياه بحيرة ناصر خلف السد العالي، فككت اليونسكو المعبد وأعادت بناءه على أجيليكا بين عامي 1972 و1980، ويُوصل إليها بالقارب من مرسى الجزيرة القديمة."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Philae Temple", ar: "معبد فيلة" } }
+    ],
+    location: { en: "Agilkia Island, Aswan", ar: "جزيرة أجيليكا، أسوان" },
+    mapQuery: "Philae Temple Aswan",
+    coords: { lat: 24.0252548, lng: 32.8841893 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/PhilaeTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "07:00", lastEntry: "15:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "07:00", lastEntry: "15:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "07:00", lastEntry: "15:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/PhilaeTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 550, student: 275 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 40, student: 20 }
+      },
+      note: { en: "The boat to the island is paid separately at the landing.", ar: "القارب للجزيرة بيتدفع لوحده عند المرسى." }
+    }
+  },
+  {
+    slug: "abu-simbel",
+    governorate: "aswan",
+    type: "temple",
+    name: { en: "Abu Simbel Temples", ar: "معبدا أبو سمبل" },
+    summary: {
+      en: "Two temples cut into the rock by Ramesses II about 1264 BC, with four seated colossi of the king, twenty metres high, at the door of the Great Temple.",
+      ar: "معبدان محفوران في الصخر أمر بهما رمسيس الثاني نحو 1264 ق.م، وأمام مدخل المعبد الكبير أربعة تماثيل جالسة للملك بارتفاع عشرين متراً."
+    },
+    history: {
+      en: "Ramesses II cut the two temples into the sandstone about 1264 BC. The Great Temple is for Ra-Horakhty, with four seated colossi of the king at its door and a row of baboons above the cornice, and the Small Temple is for Hathor and Queen Nefertari. Twice a year, on 22 February and 22 October, the rising sun reaches the sanctuary and lights three of the four statues there, leaving the fourth in the dark. UNESCO moved both temples to higher ground between 1964 and 1968 before the lake covered the original site.",
+      ar: "حفر رمسيس الثاني المعبدين في الحجر الرملي نحو 1264 ق.م. المعبد الكبير مكرس لرع حوراختي، وأمام مدخله أربعة تماثيل جالسة للملك، وفوق الكورنيش صف من القرود، والمعبد الصغير مكرس لحتحور والملكة نفرتاري. ومرتين كل سنة، في 22 فبراير و22 أكتوبر، تصل شمس الصباح إلى قدس الأقداس فتضيء ثلاثة من التماثيل الأربعة وتترك الرابع في الظلام. ونقلت اليونسكو المعبدين إلى أرض أعلى بين عامي 1964 و1968 قبل أن تغمر البحيرة الموقع الأصلي."
+    },
+    image: "img/photos/site-photo-coming-soon.jpg",
+    photos: [
+      { src: "img/photos/site-photo-coming-soon.jpg", alt: { en: "Abu Simbel Temples", ar: "معبدا أبو سمبل" } }
+    ],
+    location: { en: "Abu Simbel, Aswan", ar: "أبو سمبل، أسوان" },
+    mapQuery: "Abu Simbel Temples",
+    coords: { lat: 22.3371195, lng: 31.6257973 },
+    hours: {
+      checked: "2026-12-19",
+      daily: true,
+      source: "https://egymonuments.com/details/AbuSimbelTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      seasons: [
+        { label: { en: "Summer", ar: "الصيف" }, opens: "06:00", lastEntry: "16:00" },
+        { label: { en: "Winter", ar: "الشتاء" }, opens: "06:00", lastEntry: "16:00" },
+        { label: { en: "Ramadan", ar: "رمضان" }, opens: "06:00", lastEntry: "16:00" }
+      ]
+    },
+    prices: {
+      checked: "2026-12-19",
+      currency: { en: "EGP", ar: "ج.م" },
+      source: "https://egymonuments.com/details/AbuSimbelTemple",
+      sourceName: { en: "Ministry of Tourism and Antiquities ticket page", ar: "صفحة التذاكر بوزارة السياحة والآثار" },
+      tiers: {
+        other: { label: { en: "Other nationalities", ar: "جنسيات أخرى" }, adult: 822, student: 445.5 },
+        egyptian: { label: { en: "Egyptian", ar: "مصري" }, adult: 30.5, student: 10.5 }
+      },
+      note: { en: "On 22 February and 22 October the Ministry sells a separate alignment-day ticket at 1,272 EGP for a non-Egyptian adult.", ar: "في 22 فبراير و22 أكتوبر الوزارة بتبيع تذكرة منفصلة لتعامد الشمس بـ1272 جنيه للأجنبي البالغ." }
     }
   }
 ];
