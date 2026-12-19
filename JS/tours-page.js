@@ -135,6 +135,10 @@
       chips += '<span class="tour-chip"><i class="fa-regular fa-clock" aria-hidden="true"></i>' +
         escapeHtml(t("TourDurationShort").replace("{count}", formatNumber(tour.duration_minutes))) + "</span>";
     }
+    if (Number(tour.min_seats) > 0) {
+      chips += '<span class="tour-chip"><i class="fa-solid fa-users" aria-hidden="true"></i>' +
+        escapeHtml(t("TourMinShort").replace("{count}", formatNumber(tour.min_seats))) + "</span>";
+    }
     if (session) {
       chips += '<span class="tour-chip tour-chip--date"><i class="fa-regular fa-calendar" aria-hidden="true"></i>' +
         escapeHtml(formatDay(session.starts_at) + " · " + formatTime(session.starts_at)) + "</span>";

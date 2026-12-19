@@ -338,6 +338,7 @@ create table if not exists public.tours (
   price_per_person numeric(10, 2) not null default 0 check (price_per_person >= 0),
   price_per_person_foreign numeric(10, 2)
     check (price_per_person_foreign is null or price_per_person_foreign >= 0),
+  min_seats integer check (min_seats is null or min_seats between 1 and 200),
   currency text not null default 'EGP',
   meeting_point_en text,
   meeting_point_ar text,
@@ -977,3 +978,34 @@ update public.tours set price_per_person_foreign = 350.00
   where slug = 'muizz-street-walk' and price_per_person_foreign is null;
 update public.tours set price_per_person_foreign = 1200.00
   where slug = 'citadel-day' and price_per_person_foreign is null;
+
+-- ============================================================================
+--  THE LEAST NUMBER OF PEOPLE A TOUR NEEDS BEFORE IT RUNS
+--
+--  Run once in the Supabase SQL Editor, after the schema above. Safe to run
+--  again: every step checks before it changes anything.
+--
+--  min_seats is the floor the owner sets for a tour. It changes nothing on its
+--  own: the tour page says the tour runs only when that many seats are booked,
+--  the dashboard marks a date that is still under it, and the owner decides
+--  whether to call the date off. Nothing is cancelled automatically.
+-- ============================================================================
+
+alter table public.tours add column if not exists min_seats integer;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'tours_min_seats_check' and conrelid = 'public.tours'::regclass
+  ) then
+    alter table public.tours
+      add constraint tours_min_seats_check
+      check (min_seats is null or min_seats between 1 and 200);
+  end if;
+end;
+$$;
+
+-- the Qaitbay day is priced for a full bus, so it needs ten people to run
+update public.tours set min_seats = 10
+  where slug = 'qaitbay-day' and min_seats is null;

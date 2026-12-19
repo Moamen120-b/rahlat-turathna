@@ -164,9 +164,15 @@ Open `admin.html`, choose the **Tours** tab, then **New tour**:
    you type. Leave the second one empty and everybody pays the first price. The
    two exist because the sites charge a much higher admission to visitors who
    are not Egyptian, and the tour price includes those tickets.
-5. **Visibility**: *On the site* shows it, *Draft* and *Archived* keep it hidden
+5. **Minimum to run (people)** is the least number of booked seats the tour
+   needs before it goes ahead. It is not a lock: visitors can still book below
+   it. The tour page tells every visitor that the tour runs only when it reaches
+   that number, and the dashboard marks a date that has not got there yet as
+   below the minimum, so you can decide whether to call it off. Nothing is
+   cancelled for you. Leave the field empty and the tour has no minimum.
+6. **Visibility**: *On the site* shows it, *Draft* and *Archived* keep it hidden
    while you work on it. Only you can see a hidden tour.
-6. **Save the tour**. The **Dates and seats** part appears once the tour exists.
+7. **Save the tour**. The **Dates and seats** part appears once the tour exists.
 
 ### Adding a date, and the seats
 

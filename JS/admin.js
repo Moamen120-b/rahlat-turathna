@@ -972,6 +972,7 @@
     duration: document.getElementById("tDuration"),
     price: document.getElementById("tPrice"),
     priceForeign: document.getElementById("tPriceForeign"),
+    minSeats: document.getElementById("tMinSeats"),
     currency: document.getElementById("tCurrency"),
     meetEn: document.getElementById("tMeetEn"),
     meetAr: document.getElementById("tMeetAr"),
@@ -1100,6 +1101,9 @@
             : "") + "</span>" +
         "<span>" + escapeHtml(open ? t("AdminTourUpcoming").replace("{count}", String(open)) : t("AdminTourNoUpcoming")) +
         "</span>" +
+        (Number(row.min_seats) > 0
+          ? "<span>" + escapeHtml(t("TourMinShort").replace("{count}", formatNumber(row.min_seats))) + "</span>"
+          : "") +
         (row.duration_minutes ? "<span>" + escapeHtml(t("TourDurationShort").replace("{count}", formatNumber(row.duration_minutes))) + "</span>" : "");
 
       var thumb = row.photo_url
@@ -1183,6 +1187,10 @@
       tourForm.priceForeign.value = tour && tour.price_per_person_foreign !== null &&
         tour.price_per_person_foreign !== undefined ? String(tour.price_per_person_foreign) : "";
     }
+    if (tourForm.minSeats) {
+      tourForm.minSeats.value = tour && tour.min_seats !== null && tour.min_seats !== undefined
+        ? String(tour.min_seats) : "";
+    }
     tourForm.currency.value = tour ? tour.currency || "EGP" : "EGP";
     tourForm.meetEn.value = tour ? tour.meeting_point_en || "" : "";
     tourForm.meetAr.value = tour ? tour.meeting_point_ar || "" : "";
@@ -1231,6 +1239,10 @@
     }
 
     var rows = sessionsOf(editingId);
+    var editingTour = state.tours.filter(function (row) {
+      return row.id === editingId;
+    })[0];
+    var minSeats = editingTour ? Number(editingTour.min_seats) || 0 : 0;
     if (!rows.length) {
       tourEls.sessions.innerHTML = '<p class="bookings-empty">' + escapeHtml(t("AdminTourNoUpcoming")) + "</p>";
       return;
@@ -1266,6 +1278,11 @@
             escapeHtml(t("AdminTourSessionBooked").replace("{taken}", String(row.seats_taken)).replace("{total}", String(row.seats_total))) +
             (full ? " · " + escapeHtml(t("AdminTourSessionFull")) : "") +
           "</span>" +
+          (minSeats > 0 && Number(row.seats_taken) < minSeats
+            ? '<span class="status-pill status-pill--pending">' +
+                escapeHtml(t("AdminTourMinFlag").replace("{taken}", formatNumber(row.seats_taken)).replace("{min}", formatNumber(minSeats))) +
+              "</span>"
+            : "") +
           pill +
           '<span class="session-admin__actions">' +
             '<button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" data-session-toggle="' +
@@ -1301,6 +1318,8 @@
       price_per_person: tourForm.price.value,
       price_per_person_foreign: tourForm.priceForeign && tourForm.priceForeign.value !== ""
         ? Number(tourForm.priceForeign.value) : null,
+      min_seats: tourForm.minSeats && tourForm.minSeats.value !== ""
+        ? Math.round(Number(tourForm.minSeats.value)) : null,
       currency: tourForm.currency.value.trim().toUpperCase() || "EGP",
       meeting_point_en: tourForm.meetEn.value.trim(),
       meeting_point_ar: tourForm.meetAr.value.trim(),

@@ -339,6 +339,11 @@
                     <label for="tCurrency" data-translate="AdminTourCurrency">Currency</label>
                     <input type="text" class="form-control form-control-sm" id="tCurrency" maxlength="8" value="EGP">
                   </div>
+                  <div class="tour-field">
+                    <label for="tMinSeats" data-translate="AdminTourMinSeats">Minimum to run (people)</label>
+                    <input type="number" class="form-control form-control-sm" id="tMinSeats" min="1" max="200" step="1" placeholder="—">
+                    <span class="tour-field__hint" data-translate="AdminTourMinSeatsHint">The tour runs only when this many seats are booked. Leave it empty for no minimum.</span>
+                  </div>
 
                   <div class="tour-field">
                     <label for="tMeetEn" data-translate="AdminTourMeeting">Meeting point</label>

@@ -849,6 +849,8 @@
       price_per_person_foreign: record.price_per_person_foreign === "" ||
         record.price_per_person_foreign === null ||
         record.price_per_person_foreign === undefined ? null : Number(record.price_per_person_foreign),
+      min_seats: record.min_seats === "" || record.min_seats === null ||
+        record.min_seats === undefined ? null : Math.round(Number(record.min_seats)),
       currency: record.currency || "EGP",
       meeting_point_en: record.meeting_point_en || null,
       meeting_point_ar: record.meeting_point_ar || null,

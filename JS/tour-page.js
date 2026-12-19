@@ -36,6 +36,7 @@
     facts: document.getElementById("tourFacts"),
     sessions: document.getElementById("sessionList"),
     sessionEmpty: document.getElementById("sessionEmpty"),
+    minNote: document.getElementById("tourMinNote"),
     party: document.getElementById("tourParty"),
     visitor: document.getElementById("tourVisitor"),
     visitorEgyptian: document.getElementById("tourVisitorEgyptian"),
@@ -222,6 +223,13 @@
     return foreignPrice() > 0;
   }
 
+  /* the least number of booked seats the tour needs before it runs; the owner
+     sets it on the tour, and an empty field means there is no minimum */
+  function minSeats() {
+    var value = Number(tour && tour.min_seats);
+    return isFinite(value) && value > 0 ? Math.floor(value) : 0;
+  }
+
   function visitorType() {
     var checked = form.querySelector('input[name="tourVisitor"]:checked');
     return checked && checked.value === "foreign" && hasForeignPrice() ? "foreign" : "egyptian";
@@ -306,6 +314,10 @@
     if (hasForeignPrice()) {
       rows.push("<li><span>" + escapeHtml(t("TourPerPersonForeignLabel")) + "</span><strong>" +
         escapeHtml(formatPrice(foreignPrice(), tour.currency)) + "</strong></li>");
+    }
+    if (minSeats()) {
+      rows.push("<li><span>" + escapeHtml(t("TourMinSeatsLabel")) + "</span><strong>" +
+        escapeHtml(t("TourMinSeatsValue").replace("{count}", formatNumber(minSeats()))) + "</strong></li>");
     }
     if (tour.duration_minutes) {
       rows.push("<li><span>" + escapeHtml(t("TourDurationLabel")) + "</span><strong>" +
@@ -407,7 +419,30 @@
     paintTotal();
   }
 
+  /* the rule the owner set, and how far the chosen date still is from it */
+  function paintMinRule() {
+    if (!els.minNote) {
+      return;
+    }
+    var min = minSeats();
+    if (!min) {
+      els.minNote.hidden = true;
+      els.minNote.textContent = "";
+      return;
+    }
+    var text = t("TourMinRule").replace("{count}", formatNumber(min));
+    if (selected) {
+      var taken = Number(selected.seats_taken) || 0;
+      text += " " + (taken < min
+        ? t("TourMinMore").replace("{count}", formatNumber(min - taken))
+        : t("TourMinReached"));
+    }
+    els.minNote.textContent = text;
+    els.minNote.hidden = false;
+  }
+
   function paintTotal() {
+    paintMinRule();
     if (!els.total) {
       return;
     }
