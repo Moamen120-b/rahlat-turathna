@@ -183,10 +183,12 @@
   }
 
   function lineTotal(row) {
-    if (row.price === null) {
+    var count = Number(counts[row.key]) || 0;
+    /* a row nobody picked has no line, and a free ticket is not "0 EGP" */
+    if (row.price === null || count === 0) {
       return "";
     }
-    return money(row.price * (Number(counts[row.key]) || 0));
+    return money(row.price * count);
   }
 
   function grandTotal() {
