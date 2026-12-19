@@ -219,6 +219,27 @@
                     <div class="field-error" data-error-for="session"></div>
                   </div>
 
+                  <div class="mb-4" id="tourVisitor" hidden>
+                    <span class="form-label d-block" data-translate="TourVisitorType">Egyptian or not</span>
+                    <div class="visitor-options">
+                      <label class="visitor-option is-selected">
+                        <input type="radio" name="tourVisitor" id="tourVisitorEgyptian" value="egyptian" checked>
+                        <span class="visitor-option__text">
+                          <strong data-translate="TourVisitorEgyptian">Egyptian</strong>
+                          <span id="tourPriceEgyptian"></span>
+                        </span>
+                      </label>
+                      <label class="visitor-option">
+                        <input type="radio" name="tourVisitor" id="tourVisitorForeign" value="foreign">
+                        <span class="visitor-option__text">
+                          <strong data-translate="TourVisitorForeign">Non-Egyptian</strong>
+                          <span id="tourPriceForeign"></span>
+                        </span>
+                      </label>
+                    </div>
+                    <div class="form-hint" data-translate="TourVisitorHint">Site tickets cost more for visitors who are not Egyptian, so the seat price follows what you pick.</div>
+                  </div>
+
                   <div class="mb-4">
                     <label class="form-label" for="tourParty" data-translate="TourParty">How many seats</label>
                     <input type="number" class="form-control" id="tourParty" name="party" min="1" max="10" step="1" value="1" inputmode="numeric">

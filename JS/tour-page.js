@@ -37,6 +37,11 @@
     sessions: document.getElementById("sessionList"),
     sessionEmpty: document.getElementById("sessionEmpty"),
     party: document.getElementById("tourParty"),
+    visitor: document.getElementById("tourVisitor"),
+    visitorEgyptian: document.getElementById("tourVisitorEgyptian"),
+    visitorForeign: document.getElementById("tourVisitorForeign"),
+    priceEgyptian: document.getElementById("tourPriceEgyptian"),
+    priceForeign: document.getElementById("tourPriceForeign"),
     name: document.getElementById("tourName"),
     phone: document.getElementById("tourPhone"),
     notes: document.getElementById("tourNotes"),
@@ -206,6 +211,27 @@
     return Math.max(1, Math.min(MAX_SEATS, seatsLeft(selected)));
   }
 
+  /* the two prices the owner can set: the Egyptian one always, the
+     non-Egyptian one only when he fills it in */
+  function foreignPrice() {
+    var value = Number(tour && tour.price_per_person_foreign);
+    return isFinite(value) && value > 0 ? value : 0;
+  }
+
+  function hasForeignPrice() {
+    return foreignPrice() > 0;
+  }
+
+  function visitorType() {
+    var checked = form.querySelector('input[name="tourVisitor"]:checked');
+    return checked && checked.value === "foreign" && hasForeignPrice() ? "foreign" : "egyptian";
+  }
+
+  /* what one seat costs the visitor who is booking */
+  function unitPrice() {
+    return visitorType() === "foreign" ? foreignPrice() : Number(tour && tour.price_per_person) || 0;
+  }
+
   /* ---------- painting ---------- */
 
   function paintHeader() {
@@ -275,8 +301,12 @@
       return;
     }
     var rows = [];
-    rows.push("<li><span>" + escapeHtml(t("TourPerPerson")) + "</span><strong>" +
+    rows.push("<li><span>" + escapeHtml(t(hasForeignPrice() ? "TourPerPersonEgyptian" : "TourPerPerson")) + "</span><strong>" +
       escapeHtml(formatPrice(tour.price_per_person, tour.currency)) + "</strong></li>");
+    if (hasForeignPrice()) {
+      rows.push("<li><span>" + escapeHtml(t("TourPerPersonForeignLabel")) + "</span><strong>" +
+        escapeHtml(formatPrice(foreignPrice(), tour.currency)) + "</strong></li>");
+    }
     if (tour.duration_minutes) {
       rows.push("<li><span>" + escapeHtml(t("TourDurationLabel")) + "</span><strong>" +
         escapeHtml(t("TourDuration").replace("{count}", formatNumber(tour.duration_minutes))) + "</strong></li>");
@@ -286,6 +316,33 @@
       rows.push("<li><span>" + escapeHtml(t("TourMeeting")) + "</span><strong>" + escapeHtml(meeting) + "</strong></li>");
     }
     els.facts.innerHTML = rows.join("");
+  }
+
+  function paintVisitor() {
+    if (!els.visitor) {
+      return;
+    }
+    var show = Boolean(tour) && hasForeignPrice();
+    els.visitor.hidden = !show;
+    if (!show) {
+      return;
+    }
+    if (els.priceEgyptian) {
+      els.priceEgyptian.textContent = formatPrice(tour.price_per_person, tour.currency);
+    }
+    if (els.priceForeign) {
+      els.priceForeign.textContent = formatPrice(foreignPrice(), tour.currency);
+    }
+    if (els.visitorEgyptian) {
+      els.visitorEgyptian.checked = visitorType() === "egyptian";
+    }
+    if (els.visitorForeign) {
+      els.visitorForeign.checked = visitorType() === "foreign";
+    }
+    form.querySelectorAll(".visitor-option").forEach(function (node) {
+      var radio = node.querySelector("input");
+      node.classList.toggle("is-selected", Boolean(radio && radio.checked));
+    });
   }
 
   function paintSessions() {
@@ -359,7 +416,7 @@
       return;
     }
     var seats = Math.min(partySize() || 0, partyCap());
-    var total = Number(tour.price_per_person || 0) * seats;
+    var total = unitPrice() * seats;
     els.total.textContent = formatPrice(total, tour.currency);
   }
 
@@ -413,6 +470,7 @@
     paintHeader();
     paintBody();
     paintFacts();
+    paintVisitor();
     paintSessions();
     paintPartyBounds();
     paintNotice();
@@ -604,6 +662,15 @@
     paintTotal();
   });
 
+  form.addEventListener("change", function (event) {
+    var input = event.target;
+    if (!input || input.name !== "tourVisitor") {
+      return;
+    }
+    paintVisitor();
+    paintTotal();
+  });
+
   els.party.addEventListener("input", function () {
     paintTotal();
     if (errorNode("party") && errorNode("party").textContent) {
@@ -649,7 +716,8 @@
       phone: els.phone.value.trim(),
       email: null,
       notes: els.notes.value.trim() || null,
-      reference: null
+      reference: null,
+      price_tier: visitorType()
     }).then(function (res) {
       setBusy(false);
       if (!res || !res.ok) {

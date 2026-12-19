@@ -326,9 +326,14 @@
                     <input type="number" class="form-control form-control-sm" id="tDuration" min="15" max="1440" step="5" value="180">
                   </div>
                   <div class="tour-field">
-                    <label for="tPrice" data-translate="AdminTourPrice">Price per person</label>
+                    <label for="tPrice" data-translate="AdminTourPrice">Price per person (Egyptian)</label>
                     <input type="number" class="form-control form-control-sm" id="tPrice" min="0" step="1" value="450">
                     <span class="tour-field__hint" data-translate="AdminTourPriceHint">For one person, in the currency you choose.</span>
+                  </div>
+                  <div class="tour-field">
+                    <label for="tPriceForeign" data-translate="AdminTourPriceForeign">Price per person (non-Egyptian)</label>
+                    <input type="number" class="form-control form-control-sm" id="tPriceForeign" min="0" step="1" placeholder="—">
+                    <span class="tour-field__hint" data-translate="AdminTourPriceForeignHint">What a visitor who is not Egyptian pays. Leave it empty to charge everyone the Egyptian price.</span>
                   </div>
                   <div class="tour-field">
                     <label for="tCurrency" data-translate="AdminTourCurrency">Currency</label>

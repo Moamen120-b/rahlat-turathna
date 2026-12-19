@@ -206,6 +206,7 @@ create table if not exists public.bookings (
   notes text,
   ticket_category text,
   ticket_counts jsonb,
+  price_tier text check (price_tier is null or price_tier in ('egyptian', 'foreign')),
   total_amount numeric(10, 2),
   currency text,
   status text not null default 'pending' check (status in ('pending', 'confirmed', 'cancelled')),
@@ -335,6 +336,8 @@ create table if not exists public.tours (
   site_slugs text[] not null default '{}',
   duration_minutes integer check (duration_minutes is null or duration_minutes between 15 and 1440),
   price_per_person numeric(10, 2) not null default 0 check (price_per_person >= 0),
+  price_per_person_foreign numeric(10, 2)
+    check (price_per_person_foreign is null or price_per_person_foreign >= 0),
   currency text not null default 'EGP',
   meeting_point_en text,
   meeting_point_ar text,
@@ -489,6 +492,11 @@ create trigger bookings_settle_tour_seats
   for each row execute function public.settle_tour_seats();
 
 -- -------------------------------------------------------- taking a seat --
+-- The visitor says whether he is Egyptian, and the seat costs what that price
+-- says. The older one-price version is dropped first: a function with more
+-- arguments would otherwise sit next to it and make every call ambiguous.
+drop function if exists public.book_tour_session(uuid, integer, text, text, text, text, text);
+
 create or replace function public.book_tour_session(
   p_session_id uuid,
   p_party_size integer,
@@ -496,7 +504,8 @@ create or replace function public.book_tour_session(
   p_phone text,
   p_email text default null,
   p_notes text default null,
-  p_reference text default null
+  p_reference text default null,
+  p_price_tier text default 'egyptian'
 )
 returns table (booking_id uuid, reference text, seats_left integer)
 language plpgsql
@@ -510,6 +519,7 @@ declare
   v_ref text;
   v_id uuid;
   v_taken integer;
+  v_price numeric(10, 2);
 begin
   if v_uid is null then
     raise exception 'not signed in' using errcode = '42501';
@@ -525,6 +535,10 @@ begin
 
   if coalesce(btrim(p_phone), '') = '' then
     raise exception 'phone required' using errcode = '22023';
+  end if;
+
+  if coalesce(p_price_tier, 'egyptian') not in ('egyptian', 'foreign') then
+    raise exception 'unknown price tier' using errcode = '22023';
   end if;
 
   -- the lock is what makes the seat count real: the second booking waits here
@@ -548,6 +562,13 @@ begin
 
   select * into v_tour from public.tours t where t.id = v_session.tour_id;
 
+  -- the non-Egyptian price when he set one; otherwise everyone pays the one price
+  v_price := case
+    when coalesce(p_price_tier, 'egyptian') = 'foreign'
+      then coalesce(v_tour.price_per_person_foreign, v_tour.price_per_person)
+    else v_tour.price_per_person
+  end;
+
   v_ref := coalesce(
     nullif(btrim(p_reference), ''),
     'RT-' || to_char(v_session.starts_at at time zone 'Africa/Cairo', 'YYMMDD') || '-' ||
@@ -561,8 +582,8 @@ begin
 
   insert into public.bookings (
     user_id, reference, site_slug, site_name, visit_date, visit_time, party_size,
-    full_name, phone, email, notes, ticket_category, ticket_counts, total_amount,
-    currency, status, kind, tour_id, tour_session_id, tour_title
+    full_name, phone, email, notes, ticket_category, ticket_counts, price_tier,
+    total_amount, currency, status, kind, tour_id, tour_session_id, tour_title
   ) values (
     v_uid, v_ref,
     coalesce(v_tour.site_slugs[1], 'tour'),
@@ -571,8 +592,8 @@ begin
     (v_session.starts_at at time zone 'Africa/Cairo')::time,
     p_party_size,
     btrim(p_full_name), btrim(p_phone), nullif(btrim(p_email), ''), nullif(btrim(p_notes), ''),
-    'tour', null,
-    coalesce(v_tour.price_per_person, 0) * p_party_size,
+    'tour', null, coalesce(p_price_tier, 'egyptian'),
+    coalesce(v_price, 0) * p_party_size,
     v_tour.currency, 'pending', 'tour', v_tour.id, v_session.id,
     coalesce(nullif(v_tour.title_en, ''), v_tour.slug)
   )
@@ -582,8 +603,8 @@ begin
 end;
 $$;
 
-revoke all on function public.book_tour_session(uuid, integer, text, text, text, text, text) from public, anon;
-grant execute on function public.book_tour_session(uuid, integer, text, text, text, text, text) to authenticated;
+revoke all on function public.book_tour_session(uuid, integer, text, text, text, text, text, text) from public, anon;
+grant execute on function public.book_tour_session(uuid, integer, text, text, text, text, text, text) to authenticated;
 
 -- ---------------------------------------------- one example tour to start with --
 -- Seeded only when the owner has no tours yet, so it never comes back after he
@@ -911,3 +932,48 @@ grant insert, update, delete on public.site_photos to authenticated;
 --    select id, public from storage.buckets where id = 'photos';
 --    select site_slug, photo_url from public.site_photos;
 -- ============================================================================
+
+-- ============================================================================
+--  TWO PRICES PER TOUR: Egyptian and non-Egyptian
+--
+--  Run once in the Supabase SQL Editor, after the schema above. Safe to run
+--  again: every step checks before it changes anything.
+--
+--  price_per_person stays the Egyptian price; price_per_person_foreign is what
+--  a visitor who is not Egyptian pays. A booking records which of the two it
+--  came in at in bookings.price_tier, so the dashboard can show it.
+-- ============================================================================
+
+alter table public.tours add column if not exists price_per_person_foreign numeric(10, 2);
+alter table public.bookings add column if not exists price_tier text;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'tours_price_foreign_check' and conrelid = 'public.tours'::regclass
+  ) then
+    alter table public.tours
+      add constraint tours_price_foreign_check
+      check (price_per_person_foreign is null or price_per_person_foreign >= 0);
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'bookings_price_tier_check' and conrelid = 'public.bookings'::regclass
+  ) then
+    alter table public.bookings
+      add constraint bookings_price_tier_check
+      check (price_tier is null or price_tier in ('egyptian', 'foreign'));
+  end if;
+end;
+$$;
+
+--  The booking function above already takes p_price_tier; it is the one that
+--  turns the visitor's answer into the amount written on the booking.
+
+-- the two tours that are on offer now: the Egyptian price plus what the
+-- non-Egyptian admissions cost on top of the Egyptian ones
+update public.tours set price_per_person_foreign = 350.00
+  where slug = 'muizz-street-walk' and price_per_person_foreign is null;
+update public.tours set price_per_person_foreign = 1200.00
+  where slug = 'citadel-day' and price_per_person_foreign is null;

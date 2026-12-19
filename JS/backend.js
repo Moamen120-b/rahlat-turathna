@@ -846,6 +846,9 @@
         record.duration_minutes === "" ? null : Number(record.duration_minutes),
       price_per_person: record.price_per_person === "" || record.price_per_person === null ||
         record.price_per_person === undefined ? 0 : Number(record.price_per_person),
+      price_per_person_foreign: record.price_per_person_foreign === "" ||
+        record.price_per_person_foreign === null ||
+        record.price_per_person_foreign === undefined ? null : Number(record.price_per_person_foreign),
       currency: record.currency || "EGP",
       meeting_point_en: record.meeting_point_en || null,
       meeting_point_ar: record.meeting_point_ar || null,
@@ -966,7 +969,8 @@
           p_phone: payload.phone,
           p_email: payload.email || (state.user ? state.user.email : null),
           p_notes: payload.notes || null,
-          p_reference: payload.reference || null
+          p_reference: payload.reference || null,
+          p_price_tier: payload.price_tier || "egyptian"
         })
         .then(function (res) {
           if (res.error) {

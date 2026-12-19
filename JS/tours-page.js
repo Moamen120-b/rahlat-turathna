@@ -158,7 +158,11 @@
         '<div class="tour-card__foot">' +
           '<div class="tour-card__price">' +
             "<strong>" + escapeHtml(formatPrice(tour.price_per_person, tour.currency)) + "</strong>" +
-            "<span>" + escapeHtml(t("TourPerPerson")) + "</span>" +
+            "<span>" + escapeHtml(t(Number(tour.price_per_person_foreign) > 0 ? "TourPerPersonEgyptian" : "TourPerPerson")) + "</span>" +
+            (Number(tour.price_per_person_foreign) > 0
+              ? "<span>" + escapeHtml(t("TourPerPersonForeign").replace("{price}",
+                  formatPrice(tour.price_per_person_foreign, tour.currency))) + "</span>"
+              : "") +
           "</div>" +
           (session ? seatsBadge(seatsLeft) : "") +
         "</div>" +

@@ -971,6 +971,7 @@
     descAr: document.getElementById("tDescAr"),
     duration: document.getElementById("tDuration"),
     price: document.getElementById("tPrice"),
+    priceForeign: document.getElementById("tPriceForeign"),
     currency: document.getElementById("tCurrency"),
     meetEn: document.getElementById("tMeetEn"),
     meetAr: document.getElementById("tMeetAr"),
@@ -1093,7 +1094,10 @@
       var meta = '<span class="status-pill status-pill--' +
         (row.status === "published" ? "confirmed" : "pending") + '">' +
         escapeHtml(t(statusKeyOf(row.status))) + "</span>" +
-        "<span>" + escapeHtml(money(row.price_per_person, row.currency)) + "</span>" +
+        "<span>" + escapeHtml(money(row.price_per_person, row.currency)) +
+          (Number(row.price_per_person_foreign) > 0
+            ? " / " + escapeHtml(money(row.price_per_person_foreign, row.currency))
+            : "") + "</span>" +
         "<span>" + escapeHtml(open ? t("AdminTourUpcoming").replace("{count}", String(open)) : t("AdminTourNoUpcoming")) +
         "</span>" +
         (row.duration_minutes ? "<span>" + escapeHtml(t("TourDurationShort").replace("{count}", formatNumber(row.duration_minutes))) + "</span>" : "");
@@ -1175,6 +1179,10 @@
     tourForm.descAr.value = tour ? tour.description_ar || "" : "";
     tourForm.duration.value = tour && tour.duration_minutes ? String(tour.duration_minutes) : "180";
     tourForm.price.value = tour ? String(tour.price_per_person === null ? 0 : tour.price_per_person) : "450";
+    if (tourForm.priceForeign) {
+      tourForm.priceForeign.value = tour && tour.price_per_person_foreign !== null &&
+        tour.price_per_person_foreign !== undefined ? String(tour.price_per_person_foreign) : "";
+    }
     tourForm.currency.value = tour ? tour.currency || "EGP" : "EGP";
     tourForm.meetEn.value = tour ? tour.meeting_point_en || "" : "";
     tourForm.meetAr.value = tour ? tour.meeting_point_ar || "" : "";
@@ -1291,6 +1299,8 @@
       description_ar: tourForm.descAr.value.trim(),
       duration_minutes: tourForm.duration.value,
       price_per_person: tourForm.price.value,
+      price_per_person_foreign: tourForm.priceForeign && tourForm.priceForeign.value !== ""
+        ? Number(tourForm.priceForeign.value) : null,
       currency: tourForm.currency.value.trim().toUpperCase() || "EGP",
       meeting_point_en: tourForm.meetEn.value.trim(),
       meeting_point_ar: tourForm.meetAr.value.trim(),

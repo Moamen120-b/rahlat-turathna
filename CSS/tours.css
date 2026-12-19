@@ -833,3 +833,79 @@
     justify-content: flex-end;
   }
 }
+
+
+/* who is booking: the seat price follows the answer */
+.visitor-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.visitor-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(6, 26, 63, 0.14);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visitor-option:hover {
+  border-color: rgba(248, 132, 9, 0.55);
+}
+
+.visitor-option.is-selected {
+  border-color: var(--Orange-color);
+  box-shadow: 0 0 0 2px rgba(248, 132, 9, 0.22);
+}
+
+.visitor-option input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--Orange-color);
+}
+
+.visitor-option__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.visitor-option__text strong {
+  font-size: 0.9rem;
+  color: var(--Navy-color);
+}
+
+.visitor-option__text span {
+  font-size: 0.78rem;
+  color: var(--Muted-ink);
+}
+
+.kind-pill--tier {
+  background: rgba(248, 132, 9, 0.14);
+  color: #a4580a;
+}
+
+.dark-mode .visitor-option {
+  background: #1b1f26;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #dbe3ee;
+}
+
+.dark-mode .visitor-option.is-selected {
+  border-color: var(--Orange-color);
+}
+
+.dark-mode .visitor-option__text strong {
+  color: #eef2f8;
+}
+
+.dark-mode .kind-pill--tier {
+  background: rgba(248, 132, 9, 0.22);
+  color: #ffc078;
+}

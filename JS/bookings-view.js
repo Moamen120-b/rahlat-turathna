@@ -168,7 +168,12 @@
         "<td>" + visit + "</td>" +
         "<td>" + (row.kind === "tour"
           ? '<span class="kind-pill">' + escapeHtml(t("AdminKindTour")) + "</span>"
-          : "") + escapeHtml(row.tour_title || row.site_name || row.site_slug || "—") + "</td>" +
+          : "") +
+          (row.kind === "tour" && row.price_tier
+            ? '<span class="kind-pill kind-pill--tier">' +
+              escapeHtml(t(row.price_tier === "foreign" ? "AdminTierForeign" : "AdminTierEgyptian")) + "</span>"
+            : "") +
+          escapeHtml(row.tour_title || row.site_name || row.site_slug || "—") + "</td>" +
         '<td class="bookings-num">' + escapeHtml(row.party_size || "") + "</td>" +
         "<td>" + contact + "</td>" +
         (admin ? "<td>" + escapeHtml(formatStamp(row.created_at)) + "</td>" : "") +
