@@ -210,64 +210,40 @@ html[dir="rtl"] .navbar-brand {
 /* end navbar */
 
 /* start hero */
-/* the two hero photos are layers that cross-fade, so the change is a slow
-   dissolve rather than the hard cut the background-image swap gave */
-.hero {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-}
+/* One real photograph behind the opening, credited on the photo and in the
+   footer. It used to be two photos cross-fading into each other, which read as
+   a montage rather than as a place someone could go to.
+   The file is the Sphinx and the third pyramid by Hesham Ebaid on Wikimedia
+   Commons, CC0 1.0 (public domain dedication), cropped to 2400px wide. The box
+   it fills is set with the rest of the hero further down this file. */
 
-.hero::before,
-.hero::after {
-  content: "";
+/* the photo's credit sits on the picture itself, so it travels with it */
+.hero-credit {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+  inset-block-start: 0.9rem;
+  inset-inline-end: 0.9rem;
+  z-index: 2;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(6, 26, 63, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  max-width: calc(100% - 1.8rem);
 }
 
-.hero::before {
-  background-image: url("../img/img-Hero.jpg");
-  animation: heroFadeA 16s ease-in-out infinite;
+.hero-credit a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-.hero::after {
-  background-image: url("../img/img-Hero2.jpg");
-  animation: heroFadeB 16s ease-in-out infinite;
-}
-
-/* each photo holds for about seven seconds, then hands over in one */
-@keyframes heroFadeA {
-  0%, 44% { opacity: 1; }
-  52%, 92% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@keyframes heroFadeB {
-  0%, 44% { opacity: 0; }
-  52%, 92% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .hero::after {
-    animation: none;
-  }
-
-  .hero::after {
-    opacity: 0;
-  }
+.hero-credit a:hover,
+.hero-credit a:focus {
+  color: var(--Orange-color);
 }
 
 .desc-hero {
@@ -2630,8 +2606,9 @@ html[dir="rtl"] .gallery-nav i {
 /* ---------- the fonts, served from the project ----------
    Cairo for Arabic (SIL Open Font License) and Roboto for Latin (Apache 2.0),
    both as variable woff2, split by unicode range the way the font server
-   splits them. Nothing is requested from a font server, so a page opened from
-   disk shows the same type as the published one. */
+   splits them. Reem Kufi (SIL Open Font License) is the Arabic heading face
+   and is used for nothing else. Nothing is requested from a font server, so a
+   page opened from disk shows the same type as the published one. */
 
 @font-face {
   font-family: "Cairo";
@@ -2678,6 +2655,24 @@ html[dir="rtl"] .gallery-nav i {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Reem Kufi";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/reem-kufi-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: "Reem Kufi";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/reem-kufi-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Latin runs on Roboto and Arabic on Cairo: Roboto carries no Arabic glyphs,
    so an Arabic word falls through to Cairo even on the English page, and a
    Latin name inside an Arabic sentence stays in Roboto. */
@@ -2685,12 +2680,39 @@ html[dir="rtl"] .gallery-nav i {
   --font-latin: "Roboto", "Cairo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-arabic: "Cairo", "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-stack: var(--font-latin);
+  /* headings only. In English they stay on Roboto; in Arabic they leave Cairo,
+     which carries the body, and take Reem Kufi, a geometric Kufi drawn for
+     display sizes, so a title reads as a title and the paragraphs under it
+     keep the face they were set in. */
+  --font-heading: var(--font-latin);
   --bs-body-font-family: var(--font-stack);
   --bs-font-sans-serif: var(--font-stack);
 }
 
 html[lang="ar"] {
   --font-stack: var(--font-arabic);
+  --font-heading: "Reem Kufi", "Cairo", "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* every heading takes the heading face; the body, the buttons, the inputs and
+   the navigation labels keep the reading face */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.main-title h2,
+.section-head h2,
+.desc-hero h1,
+.card h4,
+.featured-body h3,
+.site-hero h1,
+.fav-hero h1 {
+  font-family: var(--font-heading);
+}
+
+/* Reem Kufi sits taller and reaches deeper than Cairo, so an Arabic heading
+   needs a little more room around it or the tails of the letters clip */
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
+html[lang="ar"] h4, html[lang="ar"] h5, html[lang="ar"] h6 {
+  line-height: 1.5;
 }
 
 body {
@@ -3619,19 +3641,40 @@ html[dir="rtl"] .site-bookbar__inner {
 
 /* ---- the hero holds the title card and the search ---- */
 
-/* the photo still fills the first screen, but the hero may now grow: the
-   title card and the search capsule both live inside it. The blurred hero
-   photo is painted on the element itself, so the first screen is never an
-   empty box while the two full-size photos load. */
+/* the photo fills the first screen, and the hero may grow past it: the title
+   card, the search capsule and the "near me" button all live inside it. It is
+   one photograph on the element itself, at full size, so there is no second
+   layer to wait for. */
 .hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
   height: auto;
   min-height: 100vh;
   padding: clamp(4.2rem, 8vh, 6rem) 1rem clamp(1.6rem, 4vh, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
   background-color: #0b1f3d;
-  background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAfACgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAABQABAgMG/8QAHxAAAgICAgMBAAAAAAAAAAAAAQIAEQMEBRIhMUET/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABgRAQEBAQEAAAAAAAAAAAAAAAEAEgIx/9oADAMBAAIRAxEAPwD1JcAXclyKw8GAHkHoi5trbho21S6KZZ7sB9l2B9QJ+QZm6qZJvunsxsmJwsJQYciT9lGyYYZdlWYTNm2owZ8xVgRFNZi+IEzgl0OrV2yIbW53xZWzr1PgzOJDmfqtRXU4tlpiRcLU9jDiyBKANyiu5i/FZTOm1kv/2Q==");
+  background-image: url("../img/hero-sphinx.jpg");
   background-size: cover;
-  background-position: center center;
+  background-position: center 45%;
   background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* a fixed background is the parallax the wide screen wants, but on a phone it
+   jumps when the address bar moves, so the picture scrolls there instead */
+@media (max-width: 767.98px) {
+  .hero {
+    background-attachment: scroll;
+    /* a narrow window keeps only the middle of the picture, so the frame
+       moves onto the Sphinx instead of the empty sky beside it */
+    background-position: 32% 38%;
+  }
 }
 
 .hero-stack {
@@ -4757,5 +4800,306 @@ body.lightbox-open .to-top {
   .nav-island .nav-link {
     padding: 0.45rem 0.55rem !important;
     font-size: 0.92rem;
+  }
+}
+
+/* ==========================================================================
+   "near me": the button in the hero and the five sites it lists
+   The panel lives under the hero rather than inside it: five rows do not fit
+   in the opening screen, and the hero clips what it holds.
+   ========================================================================== */
+
+.near-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.near-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid rgba(6, 26, 63, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--Navy-color);
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 12px 26px -20px rgba(6, 26, 63, 0.9);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.near-cta__btn i {
+  color: var(--Orange-ink);
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.near-cta__btn:hover,
+.near-cta__btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(248, 132, 9, 0.6);
+}
+
+.near-cta__btn[aria-expanded="true"] {
+  background: var(--Navy-color);
+  border-color: var(--Navy-color);
+  color: #fff;
+}
+
+.near-cta__btn[aria-expanded="true"] i {
+  color: var(--Orange-color);
+}
+
+.near-cta__btn.is-busy {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.dark-mode .near-cta__btn {
+  background: #171717;
+  border-color: #2f2f2f;
+  color: #f2f5fa;
+}
+
+.dark-mode .near-cta__btn i {
+  color: var(--Orange-color);
+}
+
+.dark-mode .near-cta__btn[aria-expanded="true"] {
+  background: var(--Orange-color);
+  border-color: var(--Orange-color);
+  color: #1b1204;
+}
+
+.dark-mode .near-cta__btn[aria-expanded="true"] i {
+  color: #1b1204;
+}
+
+/* ---------- the panel ---------- */
+
+.near {
+  padding: 2.4rem 0 2.6rem;
+  background-color: var(--section-color);
+}
+
+.dark-mode .near {
+  background-color: #0d0d0d;
+}
+
+.near-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.35rem 1.45rem 1rem;
+  border: 1px solid #e2eaf3;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 40px -30px rgba(6, 26, 63, 0.6);
+}
+
+.dark-mode .near-card {
+  background: #141b29;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.95);
+}
+
+.near-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.near-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--Navy-color);
+}
+
+.dark-mode .near-title {
+  color: #fff;
+}
+
+.near-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e2eaf3;
+  border-radius: 12px;
+  background: #fff;
+  color: #5c6a80;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.near-close:hover,
+.near-close:focus-visible {
+  border-color: rgba(248, 132, 9, 0.6);
+  color: var(--Orange-ink);
+}
+
+.dark-mode .near-close {
+  background: #1b2334;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cfd8e6;
+}
+
+.near-status {
+  margin: 0.4rem 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--Muted-ink);
+}
+
+.dark-mode .near-status {
+  color: #9aa7bd;
+}
+
+.near-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.near-item + .near-item {
+  border-top: 1px solid #eaf0f7;
+}
+
+.dark-mode .near-item + .near-item {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.near-item__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem 1rem;
+  padding: 0.7rem 0.6rem;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.near-item__link:hover,
+.near-item__link:focus-visible {
+  background: rgba(248, 132, 9, 0.1);
+}
+
+.near-item__name {
+  grid-column: 1;
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.near-item__meta {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: var(--Muted-ink);
+}
+
+.near-item__distance {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-weight: 700;
+  color: var(--Orange-ink);
+  white-space: nowrap;
+}
+
+.dark-mode .near-item__name {
+  color: #fff;
+}
+
+.dark-mode .near-item__meta {
+  color: #9aa7bd;
+}
+
+.dark-mode .near-item__distance {
+  color: var(--Orange-color);
+}
+
+/* ---------- the governorate fallback ---------- */
+
+.near-fallback {
+  margin-bottom: 1rem;
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px dashed rgba(248, 132, 9, 0.55);
+  border-radius: 16px;
+  background: rgba(248, 132, 9, 0.07);
+}
+
+.near-fallback__text {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #3c4a60;
+}
+
+.dark-mode .near-fallback__text {
+  color: #d7dfec;
+}
+
+.near-fallback__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.near-fallback__form .form-select {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 999px;
+  border-color: rgba(6, 26, 63, 0.16);
+  padding-inline-start: 1rem;
+  padding-inline-end: 2.2rem;
+}
+
+.near-fallback__form .main-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.near-retry {
+  margin-top: 0.7rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--Orange-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark-mode .near-retry {
+  color: var(--Orange-color);
+}
+
+@media (max-width: 575.98px) {
+  .near {
+    padding: 1.8rem 0 2rem;
+  }
+
+  .near-card {
+    padding: 1.1rem 1rem 0.8rem;
+    border-radius: 18px;
+  }
+
+  .near-title {
+    font-size: 1.05rem;
+  }
+
+  .near-item__link {
+    gap: 0.1rem 0.6rem;
+    padding: 0.65rem 0.35rem;
+  }
+
+  .near-item__distance {
+    font-size: 0.9rem;
+  }
+
+  .near-fallback__form .main-btn {
+    flex: 1 1 100%;
   }
 }
