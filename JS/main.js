@@ -2900,6 +2900,7 @@ initPageLoader();
 var heroShots = [
   {
     place: { en: "The Sphinx and the third pyramid, Giza", ar: "أبو الهول والهرم الثالث، الجيزة" },
+    placeShort: { en: "Sphinx, Giza", ar: "أبو الهول، الجيزة" },
     author: "Hesham Ebaid",
     href: "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg",
     licence: "CC0",
@@ -2907,10 +2908,12 @@ var heroShots = [
   },
   {
     place: { en: "Sultan Hassan and Al-Rifa'i mosques, Cairo", ar: "جامع السلطان حسن والرفاعي، القاهرة" },
+    placeShort: { en: "Sultan Hassan mosque", ar: "جامع السلطان حسن" },
     author: { en: "site archive", ar: "أرشيف الموقع" }
   },
   {
     place: { en: "Temple of Hatshepsut, Deir el-Bahari", ar: "معبد حتشبسوت، الدير البحري" },
+    placeShort: { en: "Hatshepsut's temple", ar: "معبد حتشبسوت" },
     author: "Vyacheslav Argenberg",
     href: "https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut,_Deir_el-Bahari,_Luxor,_Egypt.jpg",
     licence: "CC BY 4.0",
@@ -2918,6 +2921,7 @@ var heroShots = [
   },
   {
     place: { en: "Lanterns in a historic Cairo market", ar: "فوانيس في سوق تاريخي بالقاهرة" },
+    placeShort: { en: "Khan el-Khalili", ar: "خان الخليلي" },
     author: { en: "site archive", ar: "أرشيف الموقع" }
   }
 ];
@@ -2943,8 +2947,12 @@ var heroShots = [
     var shot = heroShots[i] || heroShots[0];
     var label = (translate[currentLang] && translate[currentLang].HeroCreditsLabel) || "Hero photo";
     var author = pick(shot.author);
+    // a phone gets the short place name, so the credit stays on one line
     var out = '<span class="hero-credit__label">' + escapeHtml(label) + ":</span> " +
-      '<span class="hero-credit__place">' + escapeHtml(pick(shot.place)) + "</span> — ";
+      '<span class="hero-credit__place">' +
+        '<span class="hero-credit__place--long">' + escapeHtml(pick(shot.place)) + "</span>" +
+        '<span class="hero-credit__place--short">' + escapeHtml(pick(shot.placeShort) || pick(shot.place)) + "</span>" +
+      "</span> — ";
     if (shot.href) {
       out += '<a href="' + shot.href + '" target="_blank" rel="noopener">' + escapeHtml(author) + "</a>";
     } else {
