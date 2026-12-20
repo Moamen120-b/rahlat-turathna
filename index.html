@@ -179,6 +179,16 @@
               <option value="" selected data-translate="FilterAllTypes">All types</option>
             </select>
           </div>
+
+          <!-- the fourth segment of the bar: the visitor's location, and the
+               five sites closest to it. It sits inside the capsule so it reads
+               as part of the search, and the list it fills is under the hero,
+               where five rows have room -->
+          <button type="button" class="site-near" id="nearMeBtn" aria-controls="nearPanel"
+            aria-expanded="false">
+            <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+            <span data-translate="NearMe">Near me</span>
+          </button>
         </div>
 
         <!-- what the search found, said where the typing happens, with the way
@@ -190,17 +200,6 @@
             <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
           </button>
         </p>
-
-        <!-- the way in for someone already in the city: the browser's location,
-             and the five sites closest to it. The list it fills sits under the
-             hero, where five rows have room -->
-        <div class="near-cta">
-          <button type="button" class="near-cta__btn" id="nearMeBtn" aria-controls="nearPanel"
-            aria-expanded="false">
-            <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
-            <span data-translate="NearMe">Near me</span>
-          </button>
-        </div>
       </div>
     </div>
 
