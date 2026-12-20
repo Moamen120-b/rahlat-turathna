@@ -235,6 +235,15 @@ html[dir="rtl"] .navbar-brand {
   max-width: calc(100% - 1.8rem);
 }
 
+.hero-credit__place {
+  font-weight: 600;
+}
+
+.hero-credit__archive {
+  font-style: italic;
+  opacity: 0.9;
+}
+
 .hero-credit a {
   color: #fff;
   text-decoration: underline;
@@ -3775,22 +3784,76 @@ html[dir="rtl"] .site-bookbar__inner {
   align-items: center;
   text-align: center;
   overflow: hidden;
+  /* the colour shows for the moment before the first photograph paints */
   background-color: #0b1f3d;
-  background-image: url("../img/hero-sphinx.jpg");
-  background-size: cover;
-  background-position: center 45%;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
-/* a fixed background is the parallax the wide screen wants, but on a phone it
-   jumps when the address bar moves, so the picture scrolls there instead */
+/* ---- the four photographs behind the opening ----
+   One at a time, each fading into the next, with no blurred base layer and no
+   composite. The frame is a plain cover crop, so every picture fills the
+   opening the way it was taken. */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-media__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  will-change: opacity;
+}
+
+.hero-media__shot.is-active {
+  opacity: 1;
+}
+
+/* each picture keeps the part that matters in frame: the Sphinx stands left of
+   centre on a narrow screen, the temple's colonnade sits high, the market's
+   lanterns sit mid-frame */
+.hero-media__shot--sphinx {
+  object-position: center 45%;
+}
+
+.hero-media__shot--mosques {
+  object-position: center 55%;
+}
+
+.hero-media__shot--hatshepsut {
+  object-position: center 42%;
+}
+
+.hero-media__shot--market {
+  object-position: center 45%;
+}
+
 @media (max-width: 767.98px) {
-  .hero {
-    background-attachment: scroll;
-    /* a narrow window keeps only the middle of the picture, so the frame
-       moves onto the Sphinx instead of the empty sky beside it */
-    background-position: 32% 38%;
+  .hero-media__shot--sphinx {
+    object-position: 32% 38%;
+  }
+
+  .hero-media__shot--mosques {
+    object-position: 46% 50%;
+  }
+
+  .hero-media__shot--hatshepsut {
+    object-position: 52% 45%;
+  }
+
+  .hero-media__shot--market {
+    object-position: 50% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media__shot {
+    transition: none;
   }
 }
 
