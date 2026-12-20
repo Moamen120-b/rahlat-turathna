@@ -707,13 +707,13 @@ const translate = {
     ShowResults: "اعرض النتائج",
     /* "قريب مني" */
     NearMe: "قريب مني",
-    NearTitle: "أقرب ٥ مواقع ليك",
+    NearTitle: "أقرب خمس مواقع ليك",
     NearLocating: "بندوّر على موقعك…",
-    NearFromYou: "أقرب ٥ مواقع من مكانك الحالي.",
-    NearFromGov: "أقرب ٥ مواقع من نص محافظة {gov}.",
-    NearNoLocation: "مقدرناش نعرف مكانك: يمكن المتصفح رفض الإذن، أو مقدرش يحدد موقعك دلوقتي. اختار محافظتك ونعرضلك أقرب ٥ مواقع ليها.",
+    NearFromYou: "أقرب خمس مواقع من مكانك الحالي.",
+    NearFromGov: "أقرب خمس مواقع من نص محافظة {gov}.",
+    NearNoLocation: "مقدرناش نعرف مكانك: يمكن المتصفح رفض الإذن، أو مقدرش يحدد موقعك دلوقتي. اختار محافظتك ونعرضلك أقرب خمس مواقع ليها.",
     NearPickGov: "محافظتك",
-    NearShow: "اعرض أقرب ٥",
+    NearShow: "اعرض أقرب خمس",
     NearRetry: "جرّب موقعي تاني",
     NearClose: "اقفل أقرب المواقع",
     NearEmpty: "مفيش موقع عنده إحداثيات لسه.",
@@ -2507,6 +2507,9 @@ var nearClose = document.getElementById("nearClose");
 var nearGovGo = document.getElementById("nearGovGo");
 var nearRetry = document.getElementById("nearRetry");
 
+/* the panel always shows this many; the dictionary says "five" in words in
+   both languages, because an Arabic-Indic ٥ is a ring that reads as a zero at
+   this size. Change one and change the other. */
 var NEAR_COUNT = 5;
 var nearOrigin = null;   /* the point the distances are measured from */
 var nearFromGov = "";    /* the governorate key, when that point is its middle */
