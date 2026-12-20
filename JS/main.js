@@ -158,6 +158,8 @@ const translate = {
     SiteNotFoundText: "This page needs one of the sites from the list. Go back to the sites page and choose one.",
     PhotoCredit: "Photo",
     HeroCreditsLabel: "Hero photo",
+    HeroPhotosLabel: "Hero photos",
+    HeroArchivePhotos: "and two photos from the site's own archive",
     /* booking page */
     BookingHeroTitle: "Book a tour of Egypt's heritage",
     BookingHeroText: "Choose the site, the date and how many tickets you need. You will see everything you picked before you confirm.",
@@ -778,6 +780,8 @@ const translate = {
     SiteNotFoundText: "الصفحة دي محتاجة موقع من القائمة. ارجع لصفحة المواقع واختار واحد.",
     PhotoCredit: "الصورة",
     HeroCreditsLabel: "صورة الغلاف",
+    HeroPhotosLabel: "صور الغلاف",
+    HeroArchivePhotos: "ومعها صورتان من أرشيف الموقع",
     /* booking page */
     BookingHeroTitle: "احجز جولتك لاكتشاف تراث مصر",
     BookingHeroText: "اختر الموقع والتاريخ وعدد التذاكر، وسترى كل ما اخترته قبل تأكيد الحجز.",
@@ -2886,3 +2890,136 @@ initPageFade();
 
 /* the page-load animation goes last: by now the page is parsed */
 initPageLoader();
+
+/* ---- the four photographs behind the opening --------------------------------
+   They take turns, one at a time, each fading into the next. Only the first is
+   requested with the page: the others are fetched just before they are shown,
+   so the first screen still paints on one picture. The credit on the photo
+   names the photograph that is showing, in the language the visitor is
+   reading, so the picture and its credit are never out of step. */
+var heroShots = [
+  {
+    place: { en: "The Sphinx and the third pyramid, Giza", ar: "أبو الهول والهرم الثالث، الجيزة" },
+    author: "Hesham Ebaid",
+    href: "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg",
+    licence: "CC0",
+    licenceHref: "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    place: { en: "Sultan Hassan and Al-Rifa'i mosques, Cairo", ar: "جامع السلطان حسن والرفاعي، القاهرة" },
+    author: { en: "site archive", ar: "أرشيف الموقع" }
+  },
+  {
+    place: { en: "Temple of Hatshepsut, Deir el-Bahari", ar: "معبد حتشبسوت، الدير البحري" },
+    author: "Vyacheslav Argenberg",
+    href: "https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut,_Deir_el-Bahari,_Luxor,_Egypt.jpg",
+    licence: "CC BY 4.0",
+    licenceHref: "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    place: { en: "Lanterns in a historic Cairo market", ar: "فوانيس في سوق تاريخي بالقاهرة" },
+    author: { en: "site archive", ar: "أرشيف الموقع" }
+  }
+];
+
+(function initHeroSlideshow() {
+  var media = document.querySelector(".hero-media");
+  if (!media) return;
+  var layers = media.querySelectorAll(".hero-media__shot");
+  var credit = document.getElementById("heroCredit");
+  if (!layers.length) return;
+
+  var at = 0;
+  var timer = null;
+  var HOLD_MS = 7000;
+  var reduced = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function pick(value) {
+    if (!value) return "";
+    return typeof value === "string" ? value : (value[currentLang] || value.en || "");
+  }
+
+  function creditHtml(i) {
+    var shot = heroShots[i] || heroShots[0];
+    var label = (translate[currentLang] && translate[currentLang].HeroCreditsLabel) || "Hero photo";
+    var author = pick(shot.author);
+    var out = '<span class="hero-credit__label">' + escapeHtml(label) + ":</span> " +
+      '<span class="hero-credit__place">' + escapeHtml(pick(shot.place)) + "</span> — ";
+    if (shot.href) {
+      out += '<a href="' + shot.href + '" target="_blank" rel="noopener">' + escapeHtml(author) + "</a>";
+    } else {
+      out += '<span class="hero-credit__archive">' + escapeHtml(author) + "</span>";
+    }
+    if (shot.licence) {
+      out += ' · <a href="' + shot.licenceHref + '" target="_blank" rel="noopener">' +
+        escapeHtml(shot.licence) + "</a>";
+    }
+    return out;
+  }
+
+  function renderCredit() {
+    if (credit) credit.innerHTML = creditHtml(at);
+  }
+
+  /* the next picture is asked for only when it is nearly needed */
+  function load(i) {
+    var layer = layers[i];
+    if (!layer) return;
+    var src = layer.getAttribute("data-src");
+    if (src && !layer.getAttribute("src")) layer.setAttribute("src", src);
+  }
+
+  function show(i) {
+    at = ((i % layers.length) + layers.length) % layers.length;
+    for (var k = 0; k < layers.length; k++) {
+      layers[k].classList.toggle("is-active", k === at);
+    }
+    renderCredit();
+  }
+
+  function stop() {
+    if (timer) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function start() {
+    stop();
+    if (layers.length < 2 || (reduced && reduced.matches)) return;
+    timer = window.setInterval(function () {
+      var next = (at + 1) % layers.length;
+      load(next);
+      show(next);
+    }, HOLD_MS);
+  }
+
+  /* the first hand-over is prefetched once the page is quiet */
+  var whenIdle = window.requestIdleCallback || function (fn) { return window.setTimeout(fn, 2000); };
+  whenIdle(function () {
+    load((at + 1) % layers.length);
+  });
+
+  show(0);
+  start();
+
+  /* a background tab keeps its place; coming back does not restart the wait */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  /* the credit is written in the visitor's language */
+  document.addEventListener("rahlat:lang", renderCredit);
+
+  if (reduced && reduced.addEventListener) {
+    reduced.addEventListener("change", function () {
+      if (reduced.matches) {
+        stop();
+        show(0);
+      } else {
+        start();
+      }
+    });
+  }
+})();
