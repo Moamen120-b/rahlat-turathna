@@ -1,0 +1,5105 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --Navy-color: #061a3f;
+  --Orange-color: #f88409;
+  --blue-color: #11C5F4;
+  --section-color: #eff7fa;
+  /* text colours measured with the WCAG contrast formula.
+     The bright orange is a fill colour: on white it reads 2.53:1, which is
+     too weak for small text, so small text on a light surface uses the
+     deeper orange (5.30:1 on white, 4.88:1 on the section blue) and the
+     muted grey (5.49:1 on white, 5.06:1 on the section blue). The bright
+     orange stays on buttons, chips, dots and anything on the navy. */
+  --Orange-ink: #a85500;
+  --Muted-ink: #5c6a80;
+}
+
+
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+.main-btn {
+  color: white;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #f88409, #ffb347);
+  border: none;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+}
+.main-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgb(248, 148, 41);
+}
+/* start navbar */
+.navbar {
+  background-color: var(--Navy-color);
+  min-height: 80px;
+  transition: all 0.3s ease;
+}
+
+.navbar .navbar-nav .nav-link {
+  color: white;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar .navbar-nav .nav-link:focus,
+.navbar .navbar-nav .nav-link:hover {
+  color: var(--Orange-color);
+}
+
+@media (min-width: 991px){
+  .nav-link::before{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0%;
+    height: 2px;
+    background-color: #f88409;
+    visibility: hidden;
+    transition: 0.3s ease-in-out;
+    border-radius: 10px;
+
+  }
+  
+  .nav-link:hover::before,
+  .nav-link.active::before{
+    width: 80%;
+    visibility: visible;
+  }
+}
+
+.navbar .search {
+  border-left: 1px solid var(--Orange-color);
+
+}
+
+.navbar .search svg {
+  color: var(--Orange-color);
+}
+
+.navbar .navbar-toggler {
+  color: white;
+  font-size: 25px;
+  border-color: white;
+
+}
+
+.navbar .navbar-toggler:focus {
+  box-shadow: none;
+
+}
+
+.navbar .navbar-toggler[aria-expanded="true"] {
+  border-color: var(--Orange-color);
+}
+
+html[dir="rtl"] .navbar-brand {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+.btn-outline-secondary{
+    --bs-btn-color: #ccddfd;
+    --bs-btn-border-color: #495e85;
+    --bs-btn-hover-bg: #495e85;
+    --bs-btn-hover-border-color: #495e85;
+    --bs-btn-focus-shadow-rgb: none; 
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #495e85;
+    --bs-btn-active-border-color: #495e85;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #495e85;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #495e85;
+    --bs-gradient: none;
+    padding: 0.5rem;
+}
+.navbar-collapse { 
+  transition: all 0.5s ease;
+ }
+/* start theme switch (design: uiverse.io / santosh-sarkar) */
+.theme-switch {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .theme-switch:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* the real checkbox covers the circle: clicks toggle it and the keyboard ring
+   is drawn on it, so a mouse click leaves no ring behind */
+.theme-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.theme-switch__input:focus-visible {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.theme-switch__icon {
+  grid-column: 1 / 1;
+  grid-row: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 500ms;
+  line-height: 0.1;
+}
+
+.theme-switch__icon--moon {
+  transition-delay: 200ms;
+  color: #b4b4b4;
+}
+
+.theme-switch__icon--sun {
+  transform: scale(0);
+  color: var(--Orange-color);
+}
+
+.theme-switch__input:checked + .theme-switch__icon--moon {
+  transform: rotate(360deg) scale(0);
+}
+
+.theme-switch__input:checked ~ .theme-switch__icon--sun {
+  transition-delay: 200ms;
+  transform: scale(1) rotate(360deg);
+}
+
+@media (max-width: 575.98px) {
+  .theme-switch {
+    width: 44px;
+    height: 44px;
+  }
+
+  .theme-switch svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+/* end theme switch */
+/* end navbar */
+
+/* start hero */
+/* One real photograph behind the opening, credited on the photo and in the
+   footer. It used to be two photos cross-fading into each other, which read as
+   a montage rather than as a place someone could go to.
+   The file is the Sphinx and the third pyramid by Hesham Ebaid on Wikimedia
+   Commons, CC0 1.0 (public domain dedication), cropped to 2400px wide. The box
+   it fills is set with the rest of the hero further down this file. */
+
+/* the photo's credit sits on the picture itself, so it travels with it */
+.hero-credit {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-end: 0.9rem;
+  z-index: 2;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(6, 26, 63, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  max-width: calc(100% - 1.8rem);
+}
+
+.hero-credit a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-credit a:hover,
+.hero-credit a:focus {
+  color: var(--Orange-color);
+}
+
+.desc-hero {
+  color: #0a2a43;
+  margin-bottom: 50px;
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 20px;
+  padding: 1.6rem 2rem;
+  max-width: min(680px, 90vw);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+}
+
+.desc-hero h1 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.dark-mode .hero .desc-hero p {
+  color: #0a2a43 !important;
+}
+
+.desc-hero h1,
+.desc-hero p {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 575.98px) {
+  .desc-hero {
+    padding: 1.25rem 1rem;
+    max-width: 92vw;
+  }
+
+  .desc-hero h1 {
+    font-size: 1.45rem;
+  }
+
+  .desc-hero p {
+    font-size: 0.95rem;
+  }
+}
+
+/* the e-mail button in the footer must not overflow its pill, and its label
+   stays white in every theme: the dark-mode link colour used to grey it out */
+.footer .contact .main-btn,
+.footer .contact .main-btn:visited,
+.footer .contact .main-btn:hover,
+.footer .contact .main-btn:focus,
+.dark-mode .footer .contact .main-btn,
+.dark-mode .footer .contact .main-btn:visited,
+.dark-mode .footer .contact .main-btn:hover,
+.dark-mode .footer .contact .main-btn:focus {
+  color: #fff !important;
+  font-size: 0.85rem;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-decoration: none;
+}
+
+@media (max-width: 575.98px) {
+  .footer .contact .main-btn {
+    font-size: 0.78rem;
+  }
+}
+/* end hero */
+
+/* start our-work */
+.our-work {
+  background-color: var(--section-color);
+}
+/* end our-work */
+
+/* start cards
+   the shape is adapted from uiverse.io/uiverse-astronaut/swift-bobcat-59
+   ("Press Digest Editorial Card"): a hairline card, an eyebrow with its dot,
+   the body, and a foot cut off by a hairline rule whose call to action pulls
+   its arrow away on hover. The photo sits in a 10px mount at the top, and the
+   round save button over its corner follows
+   uiverse.io/JohnnyCSilva/jolly-elephant-67. The orange ring that sweeps the
+   edge on hover is the one the featured cards already use
+   (uiverse.io/shakil_6466/hard-hound-61). */
+.card {
+  --arrow-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15'/%3E%3Cpath d='M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  position: relative;
+  width: 100%;
+  max-width: 372px;
+  height: 100%;
+  margin: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(6, 26, 63, 0.1);
+  border-radius: 22px;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(2, 8, 20, 0.05), 0 16px 32px -26px rgba(2, 8, 20, 0.6);
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.35s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.35s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(248, 132, 9, 0.42);
+  box-shadow: 0 1px 2px rgba(2, 8, 20, 0.05), 0 26px 46px -26px rgba(2, 8, 20, 0.5);
+}
+
+.card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 0 4px;
+}
+
+.card-media {
+  display: block;
+}
+
+.card-body img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.card:hover .card-body img,
+.card:focus-within .card-body img {
+  transform: scale(1.05);
+}
+
+.card-body h4 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: start;
+  color: var(--Navy-color);
+}
+
+.card-body h4 a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.card-body h4 a:hover,
+.card-body h4 a:focus {
+  color: var(--Orange-ink);
+}
+
+.card-body h6 {
+  font-weight: 600;
+  color: var(--Navy-color);
+}
+
+/* the summary from JS/sites.js stays whole here: the full history lives on
+   site.html, so nothing on the card is cut off */
+.card-desc {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  text-align: start;
+  color: #5b6b82;
+  overflow: visible;
+}
+
+/* the foot of the card: a hairline, the call to action on the start side and
+   the booking chip on the end side */
+.button-two {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 4px 2px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(6, 26, 63, 0.1);
+}
+
+.card .button-two .btn {
+  flex: 0 0 auto;
+  min-width: 0;
+  font-size: 0.88rem;
+}
+
+html[lang="ar"] .card .button-two .btn {
+  font-size: 0.82rem;
+}
+
+/* "Read more" is a text call to action now, and its arrow steps away on hover */
+.card .button-two .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--Navy-color);
+  font-weight: 700;
+  box-shadow: none;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.card .button-two .btn-primary:hover,
+.card .button-two .btn-primary:focus {
+  background: transparent;
+  color: var(--Orange-ink);
+  gap: 11px;
+  transform: none;
+}
+
+.card .button-two .btn-primary::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--arrow-mask) center / contain no-repeat;
+  mask: var(--arrow-mask) center / contain no-repeat;
+}
+
+html[dir="rtl"] .card .button-two .btn-primary::after {
+  transform: scaleX(-1);
+}
+
+/* "Book now" is the digest card's chip in the site's orange: soft at rest,
+   filled on hover */
+.card .button-two .btn-outline-warning {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(248, 132, 9, 0.13);
+  color: var(--Orange-ink);
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.card .button-two .btn-outline-warning:hover,
+.card .button-two .btn-outline-warning:focus {
+  background-color: var(--Orange-color);
+  color: #fff;
+}
+
+@media (max-width: 576px) {
+  .card {
+    max-width: 100%;
+  }
+}
+/* end cards */
+
+/* start footer */
+.footer .links-footer ul li.active,
+.footer .links-footer ul li:focus,
+.footer .links-footer ul li:hover {
+  color: var(--Orange-color);
+}
+
+.footer {
+  background-color: var(--Navy-color);
+}
+
+.footer .copyright>span {
+  color: var(--Orange-color);
+}
+
+.footer .copyright div span {
+  color: var(--blue-color);
+}
+
+.footer .contact ul svg {
+  width: 20px;
+  height: 20px;
+}
+
+h5{
+  color: var(--Orange-color);
+  
+}
+
+.footer .facebook {
+  background-color: #1877f2;
+}
+
+.footer .twitter {
+  background-color: #000000;
+}
+
+.footer .linkedin {
+  background-color: #0077b5;
+}
+
+.footer .youtube {
+  background-color: #ff0000;
+}
+
+/* end footer */
+
+/* start Dark Mode */
+.btn-outline-dark {
+  color: white;
+  margin: 10px;
+  border-color: white;
+}
+
+.btn-outline-dark:hover {
+  background-color: black;
+  color: white;
+}
+
+.btn-outline-light {
+  margin: 10px;
+}
+
+.dark-mode {
+  background-color: #0d0d0d !important;
+  color: #e6e6e6 !important;
+}
+
+/* navbar */
+.dark-mode .navbar {
+  background-color: #111 !important;
+}
+
+.navbar .navbar-nav .nav-link:focus,
+.navbar .navbar-nav .nav-link:hover {
+  color: var(--Orange-color) !important;
+}
+
+.dark-mode .our-work {
+  background-color: #0d0d0d;
+}
+
+.dark-mode .our-work h2 {
+  color: rgba(255, 255, 255, 0.832) !important;
+}
+
+/* texts*/
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6,
+.dark-mode a {
+  color: #e6e6e6 !important;
+}
+
+.dark-mode h5{
+  color: var(--Orange-color) !important;
+}
+.dark-mode .hero .desc-hero {
+  color: #0a2a43 !important;
+  margin-bottom:  50px;
+}
+
+/* cards
+   the dark card keeps the same shape: a #141b29 panel, a hairline that warms
+   to orange on hover, and the photo a shade quieter */
+.dark-mode .card {
+  background-color: #141b29;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 18px 34px -26px rgba(0, 0, 0, 0.95);
+}
+
+.dark-mode .card:hover,
+.dark-mode .card:focus-within {
+  border-color: rgba(248, 132, 9, 0.45);
+  box-shadow: 0 0 0 1px rgba(248, 132, 9, 0.12), 0 24px 44px -26px rgba(0, 0, 0, 0.95);
+}
+
+.dark-mode .card h4,
+.dark-mode .card h6 {
+  color: #ffffff;
+}
+
+.dark-mode .card-desc {
+  color: #c3cfe0;
+}
+
+.dark-mode .card .button-two {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .card .button-two .btn-primary {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #f2f6fc;
+}
+
+.dark-mode .card .button-two .btn-primary:hover,
+.dark-mode .card .button-two .btn-primary:focus {
+  background: transparent !important;
+  color: var(--Orange-color);
+}
+
+.dark-mode .card .button-two .btn-outline-warning {
+  background-color: rgba(248, 132, 9, 0.16) !important;
+  border-color: transparent !important;
+  color: #ffc07a !important;
+}
+
+.dark-mode .card .button-two .btn-outline-warning:hover,
+.dark-mode .card .button-two .btn-outline-warning:focus {
+  background-color: var(--Orange-color) !important;
+  color: #10151f !important;
+}
+
+.dark-mode .card img {
+  opacity: 0.92;
+}
+
+/* footer*/
+.dark-mode .footer {
+  background-color: #111 !important;
+  color: #e6e6e6 !important;
+}
+
+.dark-mode .footer a {
+  color: #bbb !important;
+}
+
+/* buttons*/
+.dark-mode .btn-primary {
+  background-color: #2a4d80 !important;
+  border-color: #2a4d80 !important;
+}
+
+/* the card's "Read more" is a text call to action in the dark theme too; its
+   own colours live with the rest of the card in the Dark Mode block above */
+
+.dark-mode .btn-outline-warning {
+  color: var(--Orange-color) !important;
+  border-color: var(--Orange-color) !important;
+}
+/* end Dark Mode */
+
+/* start navbar controls and the one-row mobile bar */
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* start language switch (design: uiverse.io / _7948, restyled to the site's tokens) */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  padding: 3px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+/* the radios stay in the page so Tab and the arrow keys still work, but the
+   labels below are what the visitor sees and clicks */
+.lang-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lang-switch__indicator {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#lang-ar:checked~.lang-switch__indicator {
+  transform: translateX(100%);
+}
+
+/* in Arabic the row runs the other way, so the chip slides the other way */
+html[dir="rtl"] #lang-ar:checked~.lang-switch__indicator {
+  transform: translateX(-100%);
+}
+
+.lang-switch__option {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  margin: 0;
+  padding: 0.3rem 0.45rem;
+  border-radius: 999px;
+  color: #c9d6ea;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.25s ease;
+}
+
+#lang-en:checked~.lang-switch__option[for="lang-en"],
+#lang-ar:checked~.lang-switch__option[for="lang-ar"] {
+  color: var(--Navy-color);
+}
+
+#lang-en:focus-visible~.lang-switch__option[for="lang-en"],
+#lang-ar:focus-visible~.lang-switch__option[for="lang-ar"] {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch__indicator {
+    transition: none;
+  }
+}
+/* end language switch */
+
+.nav-controls .nav-login {
+  white-space: nowrap;
+}
+
+/* anchors under the sticky navbar */
+#sites,
+#contact {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 991.98px) {
+  .navbar {
+    min-height: 0;
+    padding: 0.4rem 0;
+  }
+
+  /* one row: menu button, logo, then language, theme and login.
+     the open menu drops to its own full-width line below them */
+  .navbar>.container {
+    flex-wrap: wrap;
+    column-gap: 0.4rem;
+    row-gap: 0.4rem;
+  }
+
+  html .navbar .navbar-brand {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0;
+  }
+
+  html .navbar .navbar-brand img {
+    width: 46px;
+    height: 46px;
+    display: block;
+  }
+
+  html .navbar .navbar-toggler {
+    margin: 0;
+    padding: 0.25rem 0.45rem;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  html .navbar .nav-controls {
+    margin-inline-start: auto;
+    gap: 0.35rem;
+  }
+
+  html .navbar .nav-controls .lang-switch__option {
+    min-width: 30px;
+    padding: 0.26rem 0.34rem;
+    font-size: 0.68rem;
+  }
+
+  html .navbar .nav-controls .nav-login {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.7rem;
+    margin: 0 !important;
+  }
+
+  html .navbar .theme-switch {
+    width: 40px;
+    height: 40px;
+    margin: 0 !important;
+  }
+
+  html .navbar .theme-switch svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  html .navbar .navbar-collapse {
+    order: 10;
+    flex-basis: 100%;
+    padding-top: 0.35rem;
+  }
+
+  html .navbar .navbar-collapse .navbar-nav .nav-link {
+    padding: 0.45rem 0.25rem;
+  }
+}
+/* end navbar controls */
+
+/* footer links are real links now */
+.footer .links-footer a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer .links-footer a:hover,
+.footer .links-footer a:focus {
+  color: var(--Orange-color);
+}
+
+.dark-mode .footer .links-footer a {
+  color: #bbb;
+}
+
+.dark-mode .footer .links-footer a:hover,
+.dark-mode .footer .links-footer a:focus {
+  color: var(--Orange-color) !important;
+}
+
+/* start site details page (site.html) */
+.site-page {
+  background-color: var(--section-color);
+}
+
+.site-hero {
+  position: relative;
+  background-color: var(--Navy-color);
+}
+
+.site-hero-img {
+  width: 100%;
+  height: clamp(240px, 40vw, 440px);
+  object-fit: cover;
+  display: block;
+}
+
+.site-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 26, 63, 0.1) 0%, rgba(6, 26, 63, 0.85) 100%);
+}
+
+.site-hero-inner {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  color: #fff;
+  padding-bottom: 1.4rem;
+}
+
+.site-crumbs {
+  font-size: 0.85rem;
+  color: #dfe6f2;
+  margin-bottom: 0.35rem;
+}
+
+.site-crumbs a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-crumbs a:hover,
+.site-crumbs a:focus {
+  color: var(--Orange-color);
+}
+
+.site-crumbs .crumb-sep {
+  margin: 0 0.35rem;
+}
+
+.site-hero h1 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.site-lead {
+  max-width: 62ch;
+  margin-bottom: 0;
+  color: #e9eef7;
+}
+
+.site-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.site-card h2 {
+  font-size: 1.25rem;
+  color: var(--Navy-color);
+  margin-bottom: 1rem;
+}
+
+.site-history p {
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 0;
+}
+
+/* the gallery: one large photo, its credit, and a row of thumbnails.
+   A site with a single photo shows only that photo, with no controls. */
+.site-gallery {
+  display: block;
+}
+
+.gallery-stage {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #dfe6f2;
+}
+
+.gallery-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 26, 63, 0.6);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gallery-nav--prev {
+  inset-inline-start: 0.7rem;
+}
+
+.gallery-nav--next {
+  inset-inline-end: 0.7rem;
+}
+
+.gallery-nav:hover {
+  background: var(--Orange-color);
+  color: var(--Navy-color);
+}
+
+/* the arrows follow the reading direction; the icon needs a block box first,
+   because a transform does nothing on an inline element */
+.gallery-nav i {
+  display: block;
+  line-height: 1;
+}
+
+html[dir="rtl"] .gallery-nav i {
+  transform: scaleX(-1);
+}
+
+.gallery-counter {
+  position: absolute;
+  inset-block-end: 0.7rem;
+  inset-inline-end: 0.7rem;
+  margin: 0;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(6, 26, 63, 0.72);
+  color: #fff;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  /* "1 / 2" must not be reordered into "2 / 1" by the Arabic paragraph */
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.gallery-caption {
+  font-size: 0.74rem;
+  color: var(--Muted-ink);
+  margin: 0.5rem 0 0;
+}
+
+.gallery-caption a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.gallery-thumbs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 92px);
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.gallery-thumb {
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-thumb:hover,
+.gallery-thumb:focus-visible {
+  opacity: 1;
+}
+
+.gallery-thumb[aria-current="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--Orange-color);
+}
+
+.site-info dl {
+  margin: 0 0 1.1rem;
+}
+
+.site-info dt {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--Muted-ink);
+  margin-top: 0.85rem;
+  font-weight: 600;
+}
+
+.site-info dd {
+  margin: 0;
+  color: #222;
+  line-height: 1.6;
+}
+
+.site-info .btn {
+  margin-bottom: 0.6rem;
+}
+
+/* the "Open in Google Maps" outline button: bootstrap's warning yellow is
+   1.63:1 on white, so its text and border take the deeper orange */
+.site-info .btn-outline-warning {
+  color: var(--Orange-ink);
+  border-color: rgba(168, 85, 0, 0.5);
+}
+
+.site-info .btn-outline-warning:hover,
+.site-info .btn-outline-warning:focus {
+  background-color: var(--Orange-ink);
+  border-color: var(--Orange-ink);
+  color: #fff;
+}
+
+.dark-mode .site-info .btn-outline-warning {
+  color: var(--Orange-color) !important;
+  border-color: var(--Orange-color) !important;
+}
+
+.site-map {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  background: #dfe6f2;
+}
+
+.site-map iframe {
+  width: 100%;
+  height: 250px;
+  border: 0;
+  display: block;
+}
+
+html[dir="rtl"] .site-back .fa-arrow-left,
+html[dir="rtl"] .site-hero .fa-arrow-up-right-from-square {
+  transform: scaleX(-1);
+}
+
+.site-back a {
+  color: var(--Navy-color);
+  border-color: var(--Navy-color);
+  text-decoration: none;
+}
+
+.site-back a:hover,
+.site-back a:focus {
+  background-color: var(--Navy-color);
+  color: #fff;
+}
+
+.site-missing {
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.site-missing h1 {
+  color: var(--Navy-color);
+  font-size: 1.6rem;
+}
+
+.dark-mode .site-page {
+  background-color: #0d0d0d;
+}
+
+.dark-mode .site-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  box-shadow: none;
+}
+
+.dark-mode .site-card h2 {
+  color: #fff !important;
+}
+
+.dark-mode .site-history p {
+  color: #cfcfcf;
+}
+
+.dark-mode .site-info dt {
+  color: #9aa7bd;
+}
+
+.dark-mode .site-info dd {
+  color: #e6e6e6;
+}
+
+.dark-mode .gallery-caption {
+  color: #9aa7bd;
+}
+
+.dark-mode .gallery-stage {
+  background: #111;
+}
+
+.dark-mode .site-back a {
+  color: #e6e6e6 !important;
+  border-color: #e6e6e6;
+}
+
+.dark-mode .site-back a:hover,
+.dark-mode .site-back a:focus {
+  background-color: #e6e6e6;
+  color: #111 !important;
+}
+
+.dark-mode .site-missing h1 {
+  color: #fff !important;
+}
+/* visiting hours, from the ticket office page saved in JS/sites.js */
+.hours-daily {
+  font-weight: 600;
+  color: var(--Navy-color);
+  margin-bottom: 0.35rem;
+}
+
+.hours-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hours-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #e1e8ef;
+}
+
+.hours-list li:last-child {
+  border-bottom: none;
+}
+
+.hours-season {
+  font-weight: 600;
+  color: var(--Orange-ink);
+}
+
+.dark-mode .hours-season {
+  color: var(--Orange-color);
+}
+
+.hours-time {
+  color: #333;
+}
+
+.hours-sep {
+  color: #9aa7bd;
+}
+
+.hours-source {
+  font-size: 0.78rem;
+  color: var(--Muted-ink);
+  margin: 0.6rem 0 0;
+}
+
+.hours-source a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* the map card */
+.site-map-note {
+  font-size: 0.8rem;
+  color: var(--Muted-ink);
+  margin: 0.7rem 0 0;
+}
+
+.site-map-note a {
+  color: var(--Orange-ink);
+  font-weight: 600;
+  text-decoration: none;
+  margin-inline-start: 0.35rem;
+}
+
+.site-map-note a:hover,
+.site-map-note a:focus {
+  text-decoration: underline;
+}
+
+.dark-mode .site-map-note a {
+  color: var(--Orange-color);
+}
+
+#mapCard .site-map {
+  box-shadow: none;
+  border: 1px solid #e1e8ef;
+}
+
+#mapCard .site-map iframe {
+  height: 380px;
+}
+
+.dark-mode .hours-daily,
+.dark-mode .hours-time {
+  color: #e6e6e6;
+}
+
+.dark-mode .hours-list li {
+  border-bottom-color: #333;
+}
+
+.dark-mode .hours-source,
+.dark-mode .site-map-note {
+  color: #9aa7bd;
+}
+
+.dark-mode #mapCard .site-map {
+  background: #111;
+  border-color: #333;
+}
+
+@media (max-width: 575.98px) {
+  #mapCard .site-map iframe {
+    height: 260px;
+  }
+}
+
+/* end site details page */
+
+.footer .hero-credits {
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.footer .hero-credits a {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.footer .hero-credits a:hover,
+.footer .hero-credits a:focus {
+  color: var(--Orange-color);
+}
+
+/* ==========================================================================
+   navbar redesign and mobile menu
+   designs adapted from uiverse.io:
+     desktop links island + dashed ring  -> uiverse.io/SelfMadeSystem/ancient-donkey-33
+     menu button (bars swing into an X)  -> uiverse.io/vinodjangid07/tame-eagle-29
+     mobile menu rows (icon chips)       -> uiverse.io/mymiamo/yellow-rattlesnake-26
+   ========================================================================== */
+
+/* the bar keeps the site's navy, with a blurred edge, a soft shadow and one
+   orange hairline along the bottom */
+.navbar {
+  position: relative;
+  background-color: rgba(6, 26, 63, 0.9);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: 0 8px 26px rgba(3, 10, 24, 0.22);
+}
+
+.navbar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      rgba(248, 132, 9, 0) 0%,
+      rgba(248, 132, 9, 0.85) 35%,
+      rgba(248, 132, 9, 0.85) 65%,
+      rgba(248, 132, 9, 0) 100%);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+body.nav-menu-open .navbar::after {
+  opacity: 0;
+}
+
+.dark-mode .navbar {
+  background-color: rgba(17, 17, 17, 0.92) !important;
+}
+
+/* logo: a warm halo behind the badge */
+.navbar .navbar-brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbar .navbar-brand img {
+  position: relative;
+  z-index: 1;
+  border-radius: 50%;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.navbar .navbar-brand::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248, 132, 9, 0.32), rgba(248, 132, 9, 0) 68%);
+  pointer-events: none;
+}
+
+.navbar .navbar-brand:hover img,
+.navbar .navbar-brand:focus-visible img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 12px rgba(248, 132, 9, 0.55));
+}
+
+/* menu button (uiverse tame-eagle-29): three bars that swing into an X while
+   the box turns a quarter turn, so the X lands the same way up */
+.navbar .navbar-toggler.nav-burger {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .navbar .navbar-toggler.nav-burger:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.navbar .navbar-toggler.nav-burger[aria-expanded="true"] {
+  background-color: rgba(248, 132, 9, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(248, 132, 9, 0.55);
+}
+
+.navbar .navbar-toggler.nav-burger:focus,
+.navbar .navbar-toggler.nav-burger:focus-visible {
+  box-shadow: none;
+}
+
+.navbar .navbar-toggler.nav-burger:focus-visible {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: 2px;
+}
+
+.nav-burger__box {
+  width: 22px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-burger__bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 3px;
+  background-color: currentColor;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+.navbar .navbar-toggler.nav-burger[aria-expanded="true"] .nav-burger__box {
+  transform: rotate(-90deg);
+}
+
+.navbar .navbar-toggler.nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar .navbar-toggler.nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.navbar .navbar-toggler.nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* desktop: the four links sit in a rounded island, and the dashed orange ring
+   from the uiverse navbar crawls around it when you reach into it */
+@media (min-width: 992px) {
+  /* the links live in the bar itself on wide screens */
+  .navbar .navbar-toggler.nav-burger {
+    display: none;
+  }
+
+  /* the links sit at the end of the bar, next to the language switch, on the
+     right in English and on the left in Arabic */
+  .navbar .navbar-collapse.nav-panel {
+    justify-content: flex-end;
+    padding-inline-end: 0.65rem;
+  }
+
+  .nav-island {
+    position: relative;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-island .navbar-nav {
+    flex-direction: row;
+    gap: 2px;
+    margin: 0 !important;
+  }
+
+  .nav-island .nav-link {
+    padding: 0.45rem 1rem !important;
+    border-radius: 999px;
+    color: #d8e2f1;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nav-island .nav-link::before {
+    display: none;
+  }
+
+  .nav-island .nav-link:focus-visible {
+    outline: 2px solid var(--Orange-color);
+    outline-offset: 2px;
+    color: #fff;
+  }
+
+  .nav-island .nav-link.active,
+  .nav-island .nav-link.active:hover,
+  .nav-island .nav-link.active:focus {
+    color: var(--Navy-color) !important;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(2, 8, 20, 0.3);
+  }
+
+  .nav-link__icon {
+    display: none;
+  }
+
+  .nav-island__outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .nav-island__outline rect {
+    fill: none;
+    stroke: var(--Orange-color);
+    stroke-width: 1.5;
+    stroke-dasharray: 8 42 8 42;
+    stroke-dashoffset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease, stroke-dashoffset 3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-island:hover .nav-island__outline rect,
+  .nav-island:focus-within .nav-island__outline rect {
+    opacity: 1;
+    stroke-dashoffset: 100;
+  }
+}
+
+@media (hover: hover) and (min-width: 992px) {
+  .nav-island .nav-link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* phones: the open menu becomes a rounded glass card with one row per link */
+@media (max-width: 991.98px) {
+  html .navbar .navbar-collapse.nav-panel {
+    order: 10;
+    flex-basis: 100%;
+    margin-top: 0.5rem;
+    margin-bottom: 0.15rem;
+    padding: 0.45rem;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+    box-shadow: 0 18px 40px rgba(2, 8, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+  }
+
+  html .navbar .nav-island {
+    display: block;
+  }
+
+  html .navbar .nav-island__outline {
+    display: none;
+  }
+
+  html .navbar .nav-panel .navbar-nav {
+    gap: 2px;
+    margin: 0 !important;
+  }
+
+  html .navbar .nav-panel .nav-item {
+    animation: navRowIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  html .navbar .nav-panel .nav-item:nth-child(1) { animation-delay: 0.05s; }
+  html .navbar .nav-panel .nav-item:nth-child(2) { animation-delay: 0.1s; }
+  html .navbar .nav-panel .nav-item:nth-child(3) { animation-delay: 0.15s; }
+  html .navbar .nav-panel .nav-item:nth-child(4) { animation-delay: 0.2s; }
+  html .navbar .nav-panel .nav-item:nth-child(5) { animation-delay: 0.25s; }
+
+  html .navbar .nav-panel .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.4rem 0.55rem !important;
+    border-radius: 14px;
+    color: #e2e9f5;
+    font-weight: 500;
+  }
+
+  html .navbar .nav-panel .nav-link::before {
+    display: none;
+  }
+
+  .nav-link__icon {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 0.95rem;
+    color: #eef4ff;
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  html .navbar .nav-panel .nav-link:focus-visible {
+    outline: 2px solid var(--Orange-color);
+    outline-offset: -2px;
+    color: #fff;
+  }
+
+  html .navbar .nav-panel .nav-link:hover,
+  html .navbar .nav-panel .nav-link:focus-visible {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html .navbar .nav-panel .nav-link:hover .nav-link__icon,
+  html .navbar .nav-panel .nav-link:focus-visible .nav-link__icon {
+    background-color: var(--Orange-color);
+    color: var(--Navy-color);
+    transform: translateY(-1px);
+  }
+
+  html .navbar .nav-panel .nav-link.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  }
+
+  html .navbar .nav-panel .nav-link.active .nav-link__icon {
+    background-color: var(--Orange-color);
+    color: var(--Navy-color);
+  }
+}
+
+@keyframes navRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* dims the page behind an open menu; a tap on it closes the menu */
+.nav-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1029;
+  background-color: rgba(3, 10, 24, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+body.nav-menu-open .nav-scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 992px) {
+  .nav-scrim {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-burger__box,
+  .nav-burger__bar,
+  .nav-island__outline rect,
+  .nav-scrim {
+    transition: none;
+  }
+
+  html .navbar .nav-panel .nav-item {
+    animation: none;
+  }
+}
+
+
+/* Center and slightly enlarge the desktop links island without changing the
+   mobile header, language control, theme switch, or login button. */
+@media (min-width: 992px) {
+  .navbar > .container {
+    position: relative;
+  }
+
+  .navbar .navbar-collapse.nav-panel {
+    position: absolute;
+    left: 50%;
+    width: max-content;
+    flex: 0 0 auto;
+    justify-content: center;
+    padding: 0.25rem;
+    transform: translateX(-50%);
+  }
+
+  .nav-island {
+    padding: 6px;
+  }
+
+  .nav-island .navbar-nav {
+    gap: 4px;
+  }
+
+  .nav-island .nav-link {
+    padding: 0.55rem 1.15rem !important;
+    font-size: 1.05rem;
+  }
+}
+
+
+/* ==========================================================================
+   search, filters, favorites, the photo gallery controls and the small
+   accessibility and sharing polish
+   ========================================================================== */
+
+/* the hidden attribute must win over any display rule below */
+[hidden] {
+  display: none !important;
+}
+
+/* the first Tab on every page offers a jump past the bar */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -70px;
+  z-index: 1080;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0 0 12px 12px;
+  background: var(--Orange-color);
+  color: var(--Navy-color);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(2, 8, 20, 0.35);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0;
+  color: var(--Navy-color);
+}
+
+.dark-mode .skip-link,
+.dark-mode .skip-link:focus {
+  color: var(--Navy-color) !important;
+  background: var(--Orange-color);
+}
+
+/* one clear focus ring everywhere, in the site's orange */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: 2px;
+}
+
+/* start search and filters
+   the bar is built on the "Input" element by EddyBel on uiverse.io
+   (uiverse.io/EddyBel/rare-baboon-42): one capsule, a soft glow behind it,
+   a borderless field inside it and an icon square that fills when the bar is
+   in use. The element's seven-colour blob is the site's navy and orange here,
+   and the same capsule now holds the two menus as segments. */
+.site-filters {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+  align-items: stretch;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto 0.9rem;
+  padding: 0.3rem;
+  border-radius: 22px;
+}
+
+/* the capsule the element draws as .input__container */
+.site-filters::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #fff;
+  border: 1px solid #e2eaf3;
+  box-shadow: 0 14px 34px -22px rgba(6, 26, 63, 0.55);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* the element's blurred glow (.shadow__input), in the site palette */
+.site-filters::after {
+  content: "";
+  position: absolute;
+  inset: 22% 5% -12%;
+  z-index: -2;
+  border-radius: inherit;
+  background:
+    radial-gradient(at 10% 62%, rgba(248, 132, 9, 0.55) 0px, transparent 62%),
+    radial-gradient(at 84% 38%, rgba(6, 26, 63, 0.5) 0px, transparent 62%);
+  filter: blur(26px);
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.site-filters:hover::after {
+  opacity: 0.62;
+}
+
+.site-filters:focus-within::after {
+  opacity: 0.8;
+}
+
+.site-filters:focus-within::before {
+  border-color: rgba(248, 132, 9, 0.55);
+  box-shadow: 0 0 0 4px rgba(248, 132, 9, 0.16), 0 14px 34px -22px rgba(6, 26, 63, 0.55);
+}
+
+.site-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-inline-start: 0.5rem;
+  padding-inline-end: 0.6rem;
+  border-radius: 18px;
+}
+
+/* the element's icon button, kept quiet until the bar is in use */
+.site-search__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  color: #6b7891;
+  font-size: 0.92rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  pointer-events: none;
+}
+
+.site-filters:focus-within .site-search__icon {
+  background: rgba(248, 132, 9, 0.14);
+  color: #c96a05;
+}
+
+.site-filters .site-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #0f172a;
+  font-size: 1rem;
+  text-align: start;
+}
+
+.site-filters .site-search__input:focus {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+/* the browser's own clear button is replaced by ours, which carries a label */
+.site-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.site-search__clear {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 26, 63, 0.07);
+  color: #33415c;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.site-search__clear:hover {
+  background: rgba(248, 132, 9, 0.18);
+  color: #b25f04;
+}
+
+.site-search__clear:active {
+  transform: scale(0.94);
+}
+
+.site-filter-select {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 168px;
+  padding: 0.4rem 1.05rem 0.45rem;
+}
+
+/* the hairline between the field and the menus, short of the capsule's edge */
+.site-search + .site-filter-select::before,
+.site-filter-select + .site-filter-select::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.55rem;
+  inset-inline-start: 0;
+  width: 1px;
+  background: #e6edf4;
+}
+
+/* the cell's own hover and focus fill, so the hairline stays straight */
+.site-filter-select::after {
+  content: "";
+  position: absolute;
+  inset: 0.15rem;
+  z-index: -1;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: inset 0 0 0 0 rgba(248, 132, 9, 0);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-filter-select:hover::after {
+  background: rgba(6, 26, 63, 0.04);
+}
+
+.site-filter-select:focus-within::after {
+  background: rgba(248, 132, 9, 0.09);
+  box-shadow: inset 0 0 0 2px rgba(248, 132, 9, 0.55);
+}
+
+.site-filter-select label {
+  margin: 0;
+  padding: 0;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--Muted-ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+html[lang="ar"] .site-filter-select label {
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-filter-select .form-select {
+  height: auto;
+  min-height: 1.5rem;
+  padding: 0 1.1rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23f88409' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  background-size: 13px 13px;
+}
+
+html[dir="rtl"] .site-filter-select .form-select {
+  padding: 0 0 0 1.1rem;
+  background-position: left 0 center;
+}
+
+.site-filter-select .form-select:focus {
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.site-filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: 900px;
+  margin: 0 auto 1.4rem;
+  padding: 0 0.4rem;
+}
+
+.site-filter-count {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #55637a;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-filter-count::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 0.5rem;
+  border-radius: 50%;
+  background: var(--Orange-color);
+  vertical-align: middle;
+}
+
+.site-filter-reset {
+  border: 1px solid rgba(248, 132, 9, 0.45);
+  padding: 0.26rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(248, 132, 9, 0.08);
+  color: #b25f04;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-filter-reset:hover {
+  background: rgba(248, 132, 9, 0.18);
+  border-color: rgba(248, 132, 9, 0.7);
+  color: #8f4b03;
+}
+
+/* dark */
+.dark-mode .site-filters::before {
+  background: #171717;
+  border-color: #2f2f2f;
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.9);
+}
+
+.dark-mode .site-filters::after {
+  background:
+    radial-gradient(at 10% 62%, rgba(248, 132, 9, 0.5) 0px, transparent 62%),
+    radial-gradient(at 84% 38%, rgba(70, 120, 210, 0.34) 0px, transparent 62%);
+  opacity: 0.34;
+}
+
+.dark-mode .site-filters:hover::after {
+  opacity: 0.38;
+}
+
+.dark-mode .site-filters:focus-within::after {
+  opacity: 0.55;
+}
+
+.dark-mode .site-filters:focus-within::before {
+  border-color: rgba(248, 132, 9, 0.6);
+  box-shadow: 0 0 0 4px rgba(248, 132, 9, 0.14), 0 14px 34px -22px rgba(0, 0, 0, 0.9);
+}
+
+.dark-mode .site-search__icon {
+  color: #9aa7bd;
+}
+
+.dark-mode .site-filters:focus-within .site-search__icon {
+  background: rgba(248, 132, 9, 0.22);
+  color: #ffc078;
+}
+
+.dark-mode .site-filters .site-search__input {
+  background: transparent;
+  color: #e9edf4;
+}
+
+.dark-mode .site-search__input::placeholder {
+  color: #8a97ad;
+}
+
+.dark-mode .site-search__clear {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e6e6e6;
+}
+
+.dark-mode .site-search__clear:hover {
+  background: rgba(248, 132, 9, 0.26);
+  color: #ffd7a8;
+}
+
+.dark-mode .site-search + .site-filter-select::before,
+.dark-mode .site-filter-select + .site-filter-select::before {
+  background: #2c2c2c;
+}
+
+.dark-mode .site-filter-select:hover::after {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .site-filter-select:focus-within::after {
+  background: rgba(248, 132, 9, 0.13);
+  box-shadow: inset 0 0 0 2px rgba(248, 132, 9, 0.5);
+}
+
+.dark-mode .site-filter-select label {
+  color: #8a97ad;
+}
+
+.dark-mode .site-filter-select .form-select {
+  background-color: transparent;
+  color: #e9edf4;
+}
+
+.dark-mode .site-filter-select .form-select option {
+  background-color: #171717;
+  color: #e9edf4;
+}
+
+.dark-mode .site-filter-count {
+  color: #9aa7bd;
+}
+
+.dark-mode .site-filter-reset {
+  border-color: rgba(248, 132, 9, 0.45);
+  background: rgba(248, 132, 9, 0.12);
+  color: #ffb057;
+}
+
+.dark-mode .site-filter-reset:hover {
+  background: rgba(248, 132, 9, 0.22);
+  color: #ffc98a;
+}
+
+@media (max-width: 767.98px) {
+  .site-filters {
+    grid-template-columns: 1fr 1fr;
+    border-radius: 20px;
+  }
+
+  .site-search {
+    grid-column: 1 / -1;
+    padding-inline-start: 0.45rem;
+    padding-inline-end: 0.5rem;
+    border-bottom: 1px solid #e6edf4;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .dark-mode .site-search {
+    border-bottom-color: #2c2c2c;
+  }
+
+  .site-search + .site-filter-select::before {
+    display: none;
+  }
+
+  .site-filter-select {
+    min-width: 0;
+    padding: 0.45rem 0.7rem 0.5rem;
+  }
+
+  .site-filter-select .form-select {
+    font-size: 0.88rem;
+  }
+
+  .site-filter-select label {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  html[lang="ar"] .site-filter-select label {
+    font-size: 0.66rem;
+  }
+
+  .site-filter-count,
+  .site-filter-reset {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .site-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .site-filter-select + .site-filter-select::before {
+    inset-inline-start: 0.85rem;
+    inset-inline-end: 0.85rem;
+    inset-block: 0 auto;
+    width: auto;
+    height: 1px;
+    top: 0;
+  }
+
+  .site-filter-select {
+    padding-inline: 0.85rem;
+  }
+}
+/* end search and filters */
+
+/* the empty result block, shared by the sites grid and the favorites page */
+.site-empty {
+  padding: 2.2rem 1rem 3rem;
+  text-align: center;
+  color: #5b6b82;
+}
+
+.site-empty i {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 2rem;
+  color: var(--Orange-color);
+}
+
+.site-empty h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+  color: var(--Navy-color);
+}
+
+.site-empty p {
+  max-width: 48ch;
+  margin: 0 auto 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.dark-mode .site-empty {
+  color: #9aa7bd;
+}
+
+.dark-mode .site-empty h3 {
+  color: #fff !important;
+}
+
+/* the photo mount on a card, and the save button that floats over its corner
+   (the corner button follows uiverse.io/JohnnyCSilva/jolly-elephant-67) */
+.card-media-wrap {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 13px;
+  border-radius: 14px;
+}
+
+.card-fav {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #33415c;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(2, 8, 20, 0.26);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.card-fav:hover {
+  color: var(--Orange-color);
+  transform: scale(1.06);
+}
+
+.card-fav.is-saved {
+  background: var(--Orange-color);
+  color: #fff;
+}
+
+.card-fav.is-saved:hover {
+  color: var(--Navy-color);
+}
+
+.dark-mode .card-fav {
+  background: rgba(18, 24, 36, 0.78);
+  color: #e6e6e6;
+}
+
+.dark-mode .card-fav.is-saved {
+  background: var(--Orange-color);
+  color: var(--Navy-color);
+}
+
+/* the type and governorate line: the card's eyebrow, with the orange dot the
+   digest card puts in front of its own */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: start;
+  color: var(--Orange-ink);
+}
+
+.card-meta::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--Orange-color);
+}
+
+html[lang="ar"] .card-meta {
+  letter-spacing: 0;
+  font-size: 0.76rem;
+}
+
+.dark-mode .card-meta {
+  color: #ffc07a;
+}
+
+/* the number beside the Favorites link in the bar */
+.nav-fav-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-inline-start: 0.35rem;
+  padding: 0 0.32rem;
+  border-radius: 999px;
+  background: var(--Orange-color);
+  color: var(--Navy-color);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.nav-island .nav-link.active .nav-fav-count {
+  background: var(--Navy-color);
+  color: #fff;
+}
+
+/* the save button on a site page */
+.site-fav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #dbe3ec;
+  border-radius: 999px;
+  background: #fff;
+  color: #33415c;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.site-fav:hover {
+  border-color: var(--Orange-color);
+  color: var(--Orange-color);
+}
+
+.site-fav.is-saved {
+  border-color: var(--Orange-color);
+  background: rgba(248, 132, 9, 0.12);
+  color: #a9550a;
+}
+
+.site-fav.is-saved i {
+  color: var(--Orange-color);
+}
+
+.dark-mode .site-fav {
+  background: #111;
+  border-color: #333;
+  color: #e6e6e6;
+}
+
+.dark-mode .site-fav.is-saved {
+  border-color: var(--Orange-color);
+  background: rgba(248, 132, 9, 0.16);
+  color: #ffb347;
+}
+
+/* start the favorites page */
+.fav-hero {
+  padding: 3rem 0 2.4rem;
+  background: linear-gradient(135deg, var(--Navy-color) 0%, #0b2a5c 100%);
+  color: #fff;
+}
+
+.fav-hero h1 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+}
+
+.fav-hero p {
+  max-width: 60ch;
+  margin: 0;
+  color: #dfe6f2;
+}
+
+.fav-section {
+  min-height: 46vh;
+  background-color: var(--section-color);
+}
+
+.fav-count {
+  margin: 0 0 1.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #5b6b82;
+}
+
+.fav-note {
+  margin: 1.6rem 0 0;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--Muted-ink);
+}
+
+.dark-mode .fav-hero {
+  background: linear-gradient(135deg, #111 0%, #1c1c1c 100%);
+}
+
+.dark-mode .fav-section {
+  background-color: #0d0d0d;
+}
+
+.dark-mode .fav-count,
+.dark-mode .fav-note {
+  color: #9aa7bd;
+}
+/* end the favorites page */
+
+/* the dashed ring and the mobile rows must not jump when the badge appears */
+@media (prefers-reduced-motion: reduce) {
+  .card-fav,
+  .site-fav,
+  .gallery-nav,
+  .gallery-thumb,
+  .skip-link {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   the links island now carries five links, so it needs more room than four
+   ==========================================================================
+   Above 1280px the island stays exactly on the centre of the bar. Between 992
+   and 1279 it is centred in the space between the logo and the controls
+   instead: on a 992px bar the Arabic labels alone are wider than the gap on
+   either side of the true centre, so true centring there would push the island
+   into the language switch. This way it never overlaps anything in either
+   language, and the bar keeps one row. */
+
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .navbar .navbar-collapse.nav-panel {
+    position: static;
+    left: auto;
+    transform: none;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 auto;
+    justify-content: center;
+    margin-inline: 0.5rem;
+    padding: 0.25rem;
+  }
+
+  .nav-island {
+    padding: 5px;
+  }
+
+  .nav-island .navbar-nav {
+    gap: 2px;
+  }
+
+  .nav-island .nav-link {
+    padding: 0.5rem 0.8rem !important;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  .nav-island .nav-link {
+    padding: 0.45rem 0.62rem !important;
+    font-size: 0.9rem;
+  }
+}
+
+/* 1280 to 1439: the island keeps the true centre, a little tighter so the
+   Arabic labels still clear the language switch */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  .nav-island {
+    padding: 5px;
+  }
+
+  .nav-island .nav-link {
+    padding: 0.5rem 0.85rem !important;
+    font-size: 0.95rem;
+  }
+}
+
+
+/* ==========================================================================
+   the bar itself
+   ==========================================================================
+   The navbar redesign set `position: relative` on .navbar, which quietly
+   cancelled the `sticky-top` class the pages carry, so the bar scrolled away
+   and an open mobile menu ended up off-screen. It also sat below the menu's
+   dimming layer, which meant the menu rows were covered by it and a tap on a
+   row closed the menu instead of following the link. Both are fixed here. */
+
+.navbar.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+/* the heart on a card and on a site page: drawn in the page, so its filled
+   state is a CSS change rather than a different icon font class */
+.heart-icon {
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+.is-saved .heart-icon {
+  fill: currentColor;
+}
+
+/* the carousel arrows are Font Awesome <svg> elements by the time they paint,
+   so the RTL flip has to reach the svg as well as a plain <i> */
+html[dir="rtl"] .gallery-nav svg,
+html[dir="rtl"] .gallery-nav i {
+  transform: scaleX(-1);
+}
+
+
+/* ==========================================================================
+   visual polish pass
+   ==========================================================================
+   The two fonts served from the project, the card button brought back into
+   the palette, the numbers strip, the featured sites, the history timeline,
+   the heading over the grid, and the small motion. */
+
+/* ---------- the fonts, served from the project ----------
+   Cairo for Arabic (SIL Open Font License) and Roboto for Latin (Apache 2.0),
+   both as variable woff2, split by unicode range the way the font server
+   splits them. Reem Kufi (SIL Open Font License) is the Arabic heading face
+   and is used for nothing else. Nothing is requested from a font server, so a
+   page opened from disk shows the same type as the published one. */
+
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/cairo-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/cairo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/cairo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/roboto-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/roboto-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Reem Kufi";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/reem-kufi-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: "Reem Kufi";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/reem-kufi-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Latin runs on Roboto and Arabic on Cairo: Roboto carries no Arabic glyphs,
+   so an Arabic word falls through to Cairo even on the English page, and a
+   Latin name inside an Arabic sentence stays in Roboto. */
+:root {
+  --font-latin: "Roboto", "Cairo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Cairo", "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack: var(--font-latin);
+  /* headings only. In English they stay on Roboto; in Arabic they leave Cairo,
+     which carries the body, and take Reem Kufi, a geometric Kufi drawn for
+     display sizes, so a title reads as a title and the paragraphs under it
+     keep the face they were set in. */
+  --font-heading: var(--font-latin);
+  --bs-body-font-family: var(--font-stack);
+  --bs-font-sans-serif: var(--font-stack);
+}
+
+html[lang="ar"] {
+  --font-stack: var(--font-arabic);
+  --font-heading: "Reem Kufi", "Cairo", "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* every heading takes the heading face; the body, the buttons, the inputs and
+   the navigation labels keep the reading face */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.main-title h2,
+.section-head h2,
+.desc-hero h1,
+.card h4,
+.featured-body h3,
+.site-hero h1,
+.fav-hero h1 {
+  font-family: var(--font-heading);
+}
+
+/* Reem Kufi sits taller and reaches deeper than Cairo, so an Arabic heading
+   needs a little more room around it or the tails of the letters clip */
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
+html[lang="ar"] h4, html[lang="ar"] h5, html[lang="ar"] h6 {
+  line-height: 1.5;
+}
+
+body {
+  font-family: var(--font-stack);
+  /* the featured block steps aside when a search starts, and JS/main.js moves
+     the scroll by exactly that much; with the browser anchoring the page as
+     well, the two corrections fight and the search box slides under the bar */
+  overflow-anchor: none;
+}
+
+/* Cairo is a little wider and taller than Roboto at the same size, so Arabic
+   text keeps a slightly shorter line and a touch less tracking */
+html[lang="ar"] body {
+  line-height: 1.75;
+}
+
+/* ---------- the "Read more" button ----------
+   it was Bootstrap's default blue, the only colour on the site outside the
+   navy and orange. It is the card's text call to action now, styled with the
+   rest of the card in the cards block at the top of this file; the orange
+   stays on "Book now". */
+
+/* ---------- the heading over the sites grid ----------
+   it was Bootstrap's 50% black with no styling of its own */
+
+.main-title h2 {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0;
+  padding-bottom: 0.6rem;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.main-title h2::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 0;
+  width: 68px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--Orange-color), #ffb347);
+  transform: translateX(-50%);
+}
+
+.dark-mode .main-title h2 {
+  color: #fff !important;
+}
+
+/* ---------- the numbers strip under the hero ---------- */
+
+.site-stats {
+  background-color: var(--Navy-color);
+  border-top: 3px solid var(--Orange-color);
+  color: #fff;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-cell {
+  padding: 1.7rem 1rem;
+  text-align: center;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.stats-cell:first-child {
+  border-inline-start: 0;
+}
+
+.stats-figure {
+  display: block;
+  font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-caption {
+  display: block;
+  max-width: 30ch;
+  margin: 0.5rem auto 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b7c5dc;
+}
+
+/* Arabic does not want the wide tracking or the capitals */
+html[lang="ar"] .stats-caption {
+  max-width: 30ch;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dark-mode .site-stats {
+  background-color: #101010;
+  border-top-color: var(--Orange-color);
+}
+
+.dark-mode .stats-caption {
+  color: #9aa7bd;
+}
+
+@media (max-width: 575.98px) {
+  .stats-cell {
+    padding: 1.1rem 0.5rem;
+  }
+
+  .stats-caption {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  html[lang="ar"] .stats-caption {
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- the featured sites ---------- */
+
+.featured {
+  padding: 3.4rem 0 1rem;
+  background-color: #fff;
+}
+
+.dark-mode .featured {
+  background-color: #0d0d0d;
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.section-head h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.section-head p {
+  margin: 0;
+  color: #5b6b82;
+  line-height: 1.7;
+}
+
+.dark-mode .section-head h2 {
+  color: #fff;
+}
+
+.dark-mode .section-head p {
+  color: #9aa7bd;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.featured-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid rgba(6, 26, 63, 0.1);
+  border-radius: 22px;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(2, 8, 20, 0.05), 0 16px 32px -26px rgba(2, 8, 20, 0.6);
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.35s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.35s ease;
+}
+
+/* the featured card is the large sibling of the grid card: same mount, same
+   radius, same hairline, same foot */
+.featured-card:hover,
+.featured-card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(248, 132, 9, 0.42);
+  box-shadow: 0 1px 2px rgba(2, 8, 20, 0.05), 0 26px 46px -26px rgba(2, 8, 20, 0.5);
+}
+
+/* the warm edge that travels round the card on hover, adapted from
+   uiverse.io/shakil_6466/hard-hound-61 ("Animated 360 Spin Gradient Border
+   Card"): the spin is slowed right down and the ring kept to a hairline */
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card::after,
+.featured-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: 22px;
+  background: conic-gradient(from var(--ring-angle),
+      rgba(248, 132, 9, 0) 0deg,
+      rgba(248, 132, 9, 0.85) 70deg,
+      rgba(255, 179, 71, 0.35) 130deg,
+      rgba(248, 132, 9, 0) 220deg,
+      rgba(248, 132, 9, 0) 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.card:hover::after,
+.card:focus-within::after,
+.featured-card:hover::after,
+.featured-card:focus-within::after {
+  opacity: 1;
+  animation: ringSpin 7s linear infinite;
+}
+
+@keyframes ringSpin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+.featured-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #dfe6f2;
+}
+
+.featured-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.featured-card:hover .featured-media img,
+.featured-card:focus-within .featured-media img {
+  transform: scale(1.04);
+}
+
+.featured-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 14px 6px 6px;
+}
+
+.featured-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--Orange-ink);
+}
+
+.featured-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--Orange-color);
+}
+
+html[lang="ar"] .featured-kicker {
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+.dark-mode .featured-kicker {
+  color: #ffc07a;
+}
+
+.featured-body h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.featured-body h3 a {
+  color: var(--Navy-color);
+  text-decoration: none;
+}
+
+.featured-body h3 a:hover,
+.featured-body h3 a:focus {
+  color: var(--Orange-ink);
+}
+
+.featured-text {
+  margin: 0;
+  color: #555;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.featured-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(6, 26, 63, 0.1);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--Navy-color);
+  text-decoration: none;
+}
+
+.featured-link:hover,
+.featured-link:focus {
+  color: var(--Orange-ink);
+}
+
+.featured-link svg,
+.featured-link i {
+  transition: transform 0.25s ease;
+}
+
+.featured-link:hover svg,
+.featured-link:hover i {
+  transform: translateX(3px);
+}
+
+html[dir="rtl"] .featured-link svg,
+html[dir="rtl"] .featured-link i {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .featured-link:hover svg,
+html[dir="rtl"] .featured-link:hover i {
+  transform: scaleX(-1) translateX(3px);
+}
+
+.dark-mode .featured-card {
+  background-color: #141b29;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 18px 34px -26px rgba(0, 0, 0, 0.95);
+}
+
+.dark-mode .featured-card:hover,
+.dark-mode .featured-card:focus-within {
+  border-color: rgba(248, 132, 9, 0.45);
+  box-shadow: 0 0 0 1px rgba(248, 132, 9, 0.12), 0 24px 44px -26px rgba(0, 0, 0, 0.95);
+}
+
+.dark-mode .featured-media {
+  background: #111;
+}
+
+.dark-mode .featured-body h3 a {
+  color: #fff;
+}
+
+.dark-mode .featured-body h3 a:hover,
+.dark-mode .featured-body h3 a:focus {
+  color: var(--Orange-color);
+}
+
+.dark-mode .featured-text {
+  color: #cfcfcf;
+}
+
+.dark-mode .featured-link {
+  color: #f2f6fc;
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .featured-link:hover,
+.dark-mode .featured-link:focus {
+  color: var(--Orange-color);
+}
+
+@media (max-width: 991.98px) {
+  .featured {
+    padding-top: 2.6rem;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .featured-media img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- the history timeline on a site page ---------- */
+
+.timeline-heading {
+  margin: 1.5rem 0 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.site-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the rail is drawn by each item, from its dot down to the next one, so it
+   stops at the last dot instead of running on to the end of the card */
+.timeline-item {
+  position: relative;
+  padding-inline-start: 2rem;
+  padding-block: 0 1.1rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 1.45rem;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(248, 132, 9, 0.6), rgba(6, 26, 63, 0.12));
+}
+
+.timeline-item:last-child {
+  padding-block-end: 0;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-dot {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.4rem;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--Orange-color);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(248, 132, 9, 0.14);
+}
+
+.timeline-year {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(6, 26, 63, 0.06);
+  color: var(--Navy-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-title {
+  margin: 0.1rem 0 0.2rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1d2b45;
+}
+
+.timeline-text {
+  margin: 0;
+  color: #555;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.dark-mode .timeline-heading {
+  color: #fff;
+}
+
+.dark-mode .timeline-item::before {
+  background: linear-gradient(180deg, rgba(248, 132, 9, 0.55), rgba(255, 255, 255, 0.08));
+}
+
+.dark-mode .timeline-dot {
+  background: #1a1a1a;
+}
+
+.dark-mode .timeline-year {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffb347;
+}
+
+.dark-mode .timeline-title {
+  color: #fff;
+}
+
+.dark-mode .timeline-text {
+  color: #cfcfcf;
+}
+
+/* ---------- the fade-up ----------
+   the class is added by JS/main.js, so nothing is hidden when the script does
+   not run, and nothing moves for a reader who asked for reduced motion */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .featured-card,
+  .featured-card:hover,
+  .featured-card:focus-within,
+  .featured-card:hover .featured-media img,
+  .featured-card:focus-within .featured-media img,
+  .card,
+  .card:hover,
+  .card:focus-within,
+  .card:hover .card-body img,
+  .card:focus-within .card-body img {
+    transform: none;
+  }
+
+  .card::after,
+  .featured-card::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* the summary is the only paragraph inside the card's description */
+.card-desc p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   the photo lightbox on a site page  (site.html)
+   ==========================================================================
+   The frosted slab is adapted from the "Glass" card by byllzz on uiverse.io
+   (uiverse.io/byllzz/fluffy-hound-44): a translucent panel, a 20px backdrop
+   blur and an inset highlight along the top edge. The round controls follow
+   the glass circle the cards already use, by JohnnyCSilva on uiverse.io
+   (uiverse.io/JohnnyCSilva/jolly-elephant-67). */
+
+/* the stage photo is the way in: it is a button, so the keyboard reaches it */
+.gallery-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.gallery-open__hint {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-start: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(6, 26, 63, 0.62);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.gallery-open:hover .gallery-open__hint,
+.gallery-open:focus-visible .gallery-open__hint {
+  opacity: 1;
+}
+
+.gallery-open__hint i,
+.gallery-open__hint svg {
+  display: block;
+  line-height: 1;
+}
+
+.gallery-open:focus-visible {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: -3px;
+}
+
+/* the dialog itself */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: clamp(3.2rem, 6vw, 4.5rem) clamp(0.6rem, 5vw, 5.5rem);
+  background: rgba(4, 12, 28, 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+  animation: lightbox-fade 0.22s ease both;
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0.55rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 22, 44, 0.55);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation: lightbox-pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 13rem);
+  max-height: calc(100dvh - 13rem);
+  border-radius: 11px;
+  background: #0a1424;
+  object-fit: contain;
+}
+
+.lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.85rem;
+  max-width: 100%;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(8, 18, 36, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c8d4e4;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lightbox__count {
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  /* "3 / 7" must not be reordered into "7 / 3" by an Arabic paragraph */
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.lightbox__credit {
+  color: #b9c6d8;
+}
+
+/* the round glass controls */
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox__btn:hover {
+  background: var(--Orange-color);
+  border-color: transparent;
+  color: var(--Navy-color);
+}
+
+/* the dialog opens with the close button focused, so focus draws the site's
+   orange ring instead of filling the button, which would read as a hover */
+.lightbox__btn:focus-visible {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: 3px;
+}
+
+/* Font Awesome swaps every <i> for an <svg> at load, so both get the rule */
+.lightbox__btn i,
+.lightbox__btn svg {
+  display: block;
+  line-height: 1;
+}
+
+/* a small screen gets the arrows under the photo, next to the counter, where
+   a thumb can reach them; a wide one puts them at the edges of the photo */
+.lightbox__btn--close {
+  top: max(0.7rem, env(safe-area-inset-top));
+  inset-inline-end: 0.7rem;
+}
+
+.lightbox__btn--prev {
+  inset-block-end: max(0.7rem, env(safe-area-inset-bottom));
+  inset-inline-start: calc(50% - 51px);
+}
+
+.lightbox__btn--next {
+  inset-block-end: max(0.7rem, env(safe-area-inset-bottom));
+  inset-inline-start: calc(50% + 7px);
+}
+
+@media (min-width: 768px) {
+  .lightbox__btn--prev,
+  .lightbox__btn--next {
+    inset-block-end: auto;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__btn--prev {
+    inset-inline-start: 1rem;
+  }
+
+  .lightbox__btn--next {
+    inset-inline-start: auto;
+    inset-inline-end: 1rem;
+  }
+}
+
+/* the arrows follow the reading direction, exactly like the gallery's own */
+html[dir="rtl"] .lightbox__btn i,
+html[dir="rtl"] .lightbox__btn svg {
+  transform: scaleX(-1);
+}
+
+/* the page behind the dialog must not scroll while it is open */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+body.lightbox-open .site-bookbar,
+body.nav-menu-open .site-bookbar {
+  display: none !important;
+}
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lightbox-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox__figure {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   the sticky "Book now" bar on a small screen  (site.html)
+   ==========================================================================
+   The floating dock is adapted from "MacOS DOCK" by ParasSalunke on uiverse.io
+   (uiverse.io/ParasSalunke/calm-skunk-54): one rounded, translucent slab that
+   floats above the page and carries its items, recoloured to the site's navy
+   and orange. */
+
+.site-bookbar {
+  display: none;
+}
+
+.site-bookbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.42rem 0.42rem 0.42rem 0.95rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 26, 63, 0.93);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 16px 34px rgba(3, 10, 24, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html[dir="rtl"] .site-bookbar__inner {
+  padding: 0.42rem 0.95rem 0.42rem 0.42rem;
+}
+
+.site-bookbar__label {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.site-bookbar__name {
+  overflow: hidden;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.site-bookbar__hint {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.site-bookbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  margin-inline-start: auto;
+  padding: 0.58rem 1.05rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f88409, #ffb347);
+  color: #fff !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(248, 132, 9, 0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-bookbar__btn:hover,
+.site-bookbar__btn:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(248, 132, 9, 0.42);
+  color: #fff !important;
+}
+
+.site-bookbar__btn i,
+.site-bookbar__btn svg {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 991.98px) {
+  .site-bookbar:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1015;
+    padding: 0.5rem 0.7rem calc(0.5rem + env(safe-area-inset-bottom));
+    animation: bookbar-in 0.24s ease both;
+  }
+}
+
+@keyframes bookbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-bookbar:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* =====================================================================
+   The hero carries the search, the back-to-top button, the soft hand-off
+   between pages, the blurred preview behind each photo.
+   ===================================================================== */
+
+/* ---- the hero holds the title card and the search ---- */
+
+/* the photo fills the first screen, and the hero may grow past it: the title
+   card, the search capsule and the "near me" button all live inside it. It is
+   one photograph on the element itself, at full size, so there is no second
+   layer to wait for. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  padding: clamp(4.2rem, 8vh, 6rem) 1rem clamp(1.6rem, 4vh, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background-color: #0b1f3d;
+  background-image: url("../img/hero-sphinx.jpg");
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* a fixed background is the parallax the wide screen wants, but on a phone it
+   jumps when the address bar moves, so the picture scrolls there instead */
+@media (max-width: 767.98px) {
+  .hero {
+    background-attachment: scroll;
+    /* a narrow window keeps only the middle of the picture, so the frame
+       moves onto the Sphinx instead of the empty sky beside it */
+    background-position: 22% 38%;
+  }
+}
+
+.hero-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.6vh, 1.7rem);
+  width: 100%;
+}
+
+/* the card's own 50px tail would double the gap under it */
+.hero .desc-hero,
+.dark-mode .hero .desc-hero {
+  margin-bottom: 0;
+}
+
+.hero-search {
+  width: 100%;
+}
+
+.hero .site-filters {
+  margin-bottom: 0;
+}
+
+/* what the search found, said where the typing happens */
+.hero-search-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.85rem;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.95rem auto 0;
+  padding-block: 0.32rem;
+  padding-inline: 0.9rem 0.34rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(6, 26, 63, 0.9);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 14px 30px -20px rgba(3, 10, 24, 0.9);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  animation: hero-status-in 0.22s ease both;
+}
+
+.hero-search-status[hidden] {
+  display: none;
+}
+
+.hero-search-count {
+  color: #eef3fa;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-search-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f88409, #ffb347);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-search-jump:hover,
+.hero-search-jump:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(248, 132, 9, 0.45);
+}
+
+.hero-search-jump i,
+.hero-search-jump svg {
+  font-size: 0.75rem;
+}
+
+@keyframes hero-status-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* the results block is a landing point for the hero search, so it can take the
+   focus without drawing a ring around the whole section */
+#sites:focus {
+  outline: none;
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    padding-top: clamp(4rem, 9vh, 5rem);
+  }
+
+  .hero-search-status {
+    font-size: 0.8rem;
+  }
+}
+
+/* a short window, such as a phone held sideways, gives back the hero's
+   breathing room so the search still lands inside the first screen */
+@media (max-height: 620px) {
+  .hero {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .hero .desc-hero {
+    padding: 0.85rem 1.15rem;
+  }
+
+  .hero .desc-hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .hero .desc-hero p {
+    font-size: 0.92rem;
+  }
+
+  .hero-stack {
+    gap: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-search-status {
+    animation: none;
+  }
+}
+
+/* ---- the blurred preview behind each photo ---- */
+
+/* JS/main.js paints the tiny copy as a background on the <img> itself, which
+   stays transparent until the real photo paints over it */
+img[data-lqip="on"] {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: #dfe6f2;
+}
+
+.dark-mode img[data-lqip="on"] {
+  background-color: #1b2230;
+}
+
+/* ---- back to the top ---- */
+
+.to-top {
+  position: fixed;
+  inset-inline-end: clamp(0.85rem, 2vw, 1.5rem);
+  bottom: calc(clamp(0.85rem, 2vw, 1.5rem) + env(safe-area-inset-bottom));
+  z-index: 1010;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f88409, #ffb347);
+  color: #fff;
+  box-shadow: 0 14px 28px -14px rgba(6, 26, 63, 0.8);
+  cursor: pointer;
+  animation: to-top-in 0.24s ease both;
+  transition: bottom 0.22s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.to-top[hidden] {
+  display: none;
+}
+
+.to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px -14px rgba(6, 26, 63, 0.9);
+}
+
+/* the sticky book bar owns the bottom of a site page on a small screen */
+body.has-bookbar .to-top {
+  bottom: calc(86px + env(safe-area-inset-bottom));
+}
+
+body.lightbox-open .to-top {
+  display: none;
+}
+
+@keyframes to-top-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---- the soft hand-off between pages ---- */
+
+/* made by JS/main.js: it fades away as a page arrives and fades in on the way
+   out, in the page's own background colour, and never takes a click */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: #eff7fa;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+.page-veil.is-covering {
+  opacity: 1;
+}
+
+.dark-mode .page-veil {
+  background: #0d0d0d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-veil {
+    display: none;
+  }
+}
+
+/* ---------- the page-load animation ---------- */
+
+/* The loader is "Loader" by xXJollyHAKERXx on uiverse.io:
+   https://uiverse.io/xXJollyHAKERXx/lucky-falcon-75 (MIT licence).
+   Its shape and its motion are the published ones: a gradient disc that turns,
+   with a blurred disc laid over it, which is what leaves a glowing ring. The
+   only changes are the colours, which come from this site's palette, and the
+   size. The opening in the middle carries the site's own badge, so the loader
+   is the mark the visitor already knows rather than a shape beside it. It
+   carries no text and nothing in it depends on direction, so it reads the same
+   in Arabic and in English.
+   JS/main.js fades it in when a load is slow and takes it out of the page when
+   the page is ready; the escape at 2.4s below is the last resort for a page
+   whose script never runs, so no one is ever left behind it. */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  background: var(--section-color);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  animation: page-loader-escape 0.3s ease 2.4s forwards;
+}
+
+.page-loader.is-visible {
+  opacity: 1;
+}
+
+.dark-mode .page-loader {
+  background: #0d0d0d;
+}
+
+/* the published 100px disc, drawn at 120px so the badge inside it keeps room */
+.page-loader__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-image: linear-gradient(var(--Orange-color) 35%, #ffb347);
+  box-shadow: 0 -5px 20px 0 rgba(248, 132, 9, 0.55),
+    0 5px 20px 0 rgba(255, 179, 71, 0.45);
+  filter: blur(1px);
+  animation: page-loader-ring 1.7s linear infinite;
+}
+
+/* the published inner disc. It sits over the gradient and blurs into it, which
+   is what turns the disc into a ring; its colour is the page behind, so the
+   middle stays open for the badge. */
+.page-loader__core {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: var(--section-color);
+  filter: blur(10px);
+}
+
+.dark-mode .page-loader__core {
+  background-color: #0d0d0d;
+}
+
+/* the badge is the file the navbar uses, 87px square, shown at 40px so a
+   retina screen still has more pixels than it needs */
+.page-loader__badge {
+  position: absolute;
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+@keyframes page-loader-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes page-loader-escape {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* with reduced motion the ring holds still and the badge still sits in it; it
+   leaves the moment the page is ready */
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    transition: none;
+  }
+
+  .page-loader__ring {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   accounts, bookings and the owner's page
+   ========================================================================== */
+
+/* the strip above a form: the backend is off, or the visitor has to sign in */
+.notice {
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.notice--warn {
+  background: #fff4e0;
+  border-inline-start: 4px solid var(--Orange-color);
+  color: #6b3b00;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.notice a {
+  color: var(--Orange-ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.form-alert {
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  background: #fdecec;
+  border-inline-start: 4px solid #d64545;
+  color: #8a1f1f;
+}
+
+/* the short message at the bottom of the page */
+.toast-host {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2100;
+  pointer-events: none;
+  padding-inline: 1rem;
+}
+
+.toast-item {
+  max-width: min(92vw, 460px);
+  background: var(--Navy-color);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.92rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.toast-item--out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* the booking form on a single site page */
+.site-booking {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.site-booking__lead {
+  color: var(--Muted-ink);
+  margin-bottom: 1.25rem;
+}
+
+.site-booking__form .form-label {
+  font-weight: 600;
+  color: var(--Navy-color);
+}
+
+.site-booking__done {
+  margin-top: 0.5rem;
+}
+
+.site-booking__done .booking-reference {
+  display: inline-flex;
+  margin-bottom: 1rem;
+}
+
+.site-booking__done > button {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.site-booking__done h3 {
+  font-size: 1.2rem;
+  color: var(--Navy-color);
+  margin-bottom: 0.5rem;
+}
+
+/* bookings table: the visitor's own list and the owner's page */
+.bookings-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 820px;
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 0.8rem 0.9rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid #e7edf6;
+}
+
+.bookings-table thead th {
+  background: var(--section-color);
+  color: var(--Navy-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bookings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bookings-ref {
+  font-weight: 700;
+  color: var(--Navy-color);
+  white-space: nowrap;
+}
+
+.bookings-name {
+  display: block;
+  font-weight: 600;
+}
+
+.bookings-link {
+  display: block;
+  color: var(--Orange-ink);
+  text-decoration: none;
+}
+
+.bookings-link:hover {
+  text-decoration: underline;
+}
+
+.bookings-time {
+  color: var(--Muted-ink);
+}
+
+.bookings-num {
+  text-align: center;
+}
+
+.bookings-notes {
+  max-width: 16rem;
+  color: var(--Muted-ink);
+}
+
+.bookings-empty {
+  color: var(--Muted-ink);
+  padding: 1rem 0;
+}
+
+.status-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.status-pill--pending {
+  background: #fff4e0;
+  color: #8a5300;
+}
+
+.status-pill--confirmed {
+  background: #e6f6ea;
+  color: #1c6b32;
+}
+
+.status-pill--cancelled {
+  background: #fdecec;
+  color: #8a1f1f;
+}
+
+.status-select {
+  max-width: 9.5rem;
+}
+
+/* the owner's bar above the table */
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.admin-count {
+  margin: 0;
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.admin-search {
+  max-width: 22rem;
+}
+
+/* my account */
+.account-card {
+  max-width: 560px;
+}
+
+.account-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+}
+
+.account-list dt {
+  color: var(--Muted-ink);
+  font-weight: 600;
+}
+
+.account-list dd {
+  margin: 0;
+  color: var(--Navy-color);
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.account-bookings {
+  margin-top: 2rem;
+}
+
+.account-bookings h2 {
+  font-size: 1.25rem;
+  color: var(--Navy-color);
+  margin-bottom: 1rem;
+}
+
+/* dark theme */
+.dark-mode .notice--warn {
+  background: #2a1f0c;
+  color: #ffd9a3;
+}
+
+.dark-mode .form-alert {
+  background: #2a1414;
+  color: #ffc9c9;
+}
+
+.dark-mode .site-booking .form-control,
+.dark-mode .site-booking .form-select {
+  background-color: #111;
+  border-color: #3a3a3a;
+  color: #e6e6e6;
+}
+
+.dark-mode .site-booking .form-control:focus {
+  border-color: var(--Orange-color);
+  box-shadow: 0 0 0 0.2rem rgba(248, 132, 9, 0.25);
+}
+
+.dark-mode .site-booking__form .form-label,
+.dark-mode .site-booking__done h3,
+.dark-mode .admin-count,
+.dark-mode .account-list dd,
+.dark-mode .account-bookings h2,
+.dark-mode .bookings-ref {
+  color: #e6e6e6;
+}
+
+.dark-mode .bookings-table-wrap {
+  background: #141414;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .bookings-table thead th {
+  background: #1b1b1b;
+  color: #e6e6e6;
+}
+
+.dark-mode .bookings-table th,
+.dark-mode .bookings-table td {
+  border-bottom-color: #2a2a2a;
+}
+
+.dark-mode .bookings-link {
+  color: #ffb347;
+}
+
+.dark-mode .toast-item {
+  background: #f4f4f4;
+  color: #111;
+}
+
+/* ==========================================================================
+   the owner's dashboard
+   ========================================================================== */
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  background: transparent;
+  color: var(--Navy-color);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-tab:hover {
+  background: var(--section-color);
+}
+
+.admin-tab.is-active {
+  background: linear-gradient(135deg, #f88409, #ffb347);
+  color: #fff;
+}
+
+.admin-tab__badge {
+  display: inline-block;
+  min-width: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #d64545;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.35rem;
+  text-align: center;
+}
+
+.admin-refresh i {
+  margin-inline-end: 0.35rem;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-stat {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  border-inline-start: 4px solid var(--section-color);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  align-items: center;
+}
+
+.admin-stat__icon {
+  grid-row: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--section-color);
+  color: var(--Navy-color);
+}
+
+.admin-stat__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--Navy-color);
+}
+
+.admin-stat__label {
+  font-size: 0.85rem;
+  color: var(--Muted-ink);
+}
+
+.admin-stat--pending {
+  border-inline-start-color: var(--Orange-color);
+}
+
+.admin-stat--confirmed {
+  border-inline-start-color: #1c6b32;
+}
+
+.admin-stat--messages {
+  border-inline-start-color: #d64545;
+}
+
+.admin-stat--today {
+  border-inline-start-color: var(--blue-color);
+}
+
+.admin-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.admin-block {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-block h2 {
+  font-size: 1.1rem;
+  color: var(--Navy-color);
+  margin-bottom: 1rem;
+}
+
+.admin-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.admin-bars li {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 2fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.admin-bars__name {
+  color: var(--Navy-color);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-bars__track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--section-color);
+  overflow: hidden;
+}
+
+.admin-bars__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f88409, #ffb347);
+}
+
+.admin-bars__count {
+  color: var(--Muted-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.admin-filter {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--Muted-ink);
+  font-weight: 600;
+}
+
+.admin-filter select,
+.admin-filter input {
+  min-width: 9.5rem;
+}
+
+.admin-filter--wide {
+  flex: 1 1 14rem;
+}
+
+.admin-filter--wide input {
+  width: 100%;
+}
+
+.admin-panel[hidden] {
+  display: none;
+}
+
+.admin-message {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 0.9rem;
+  border-inline-start: 4px solid var(--Orange-color);
+}
+
+.admin-message.is-done {
+  border-inline-start-color: #cfd8e3;
+  opacity: 0.75;
+}
+
+.admin-message__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.admin-message__head h3 {
+  font-size: 1.05rem;
+  color: var(--Navy-color);
+  margin: 0;
+}
+
+.admin-message__date {
+  font-size: 0.82rem;
+  color: var(--Muted-ink);
+}
+
+.admin-message__from {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 0.9rem;
+  color: var(--Muted-ink);
+}
+
+.admin-message__from a {
+  color: var(--Orange-ink);
+}
+
+.admin-message__body {
+  color: #333;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  margin-bottom: 0.9rem;
+}
+
+/* dark theme */
+.dark-mode .admin-tabs,
+.dark-mode .admin-stat,
+.dark-mode .admin-block,
+.dark-mode .admin-message {
+  background: #1a1a1a;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .admin-tab {
+  color: #e6e6e6;
+}
+
+.dark-mode .admin-tab:hover {
+  background: #262626;
+}
+
+.dark-mode .admin-tab.is-active {
+  color: #fff;
+}
+
+.dark-mode .admin-stat__value,
+.dark-mode .admin-block h2,
+.dark-mode .admin-bars__name,
+.dark-mode .admin-message__head h3 {
+  color: #f0f0f0;
+}
+
+.dark-mode .admin-stat__icon,
+.dark-mode .admin-bars__track {
+  background: #262626;
+  color: #e6e6e6;
+}
+
+.dark-mode .admin-message__body {
+  color: #d8d8d8;
+}
+
+.dark-mode .admin-filter {
+  color: #b9b9b9;
+}
+
+/* the QR cards tab: a lead, one button and three short steps */
+.admin-qr-actions {
+  margin: 1.1rem 0 1.4rem;
+}
+
+.admin-qr-steps {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  color: var(--Muted-ink);
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+
+.dark-mode .admin-qr-steps {
+  color: #cfd6e2;
+}
+
+
+/* ---------- share bar ---------- */
+/* One row of pills under a page title: WhatsApp, Facebook and copy link. It
+   sits on the navy hero of the site and tour pages and on the light section of
+   the tours list, so each pill carries its own surface and reads the same on
+   both. */
+.share-bar {
+  margin: 1.2rem 0 0;
+}
+
+.share-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.share-bar__label {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.share-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(6, 26, 63, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--Navy-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.share-bar__btn:hover,
+.share-bar__btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(6, 26, 63, 0.18);
+}
+
+.share-bar__btn:focus-visible {
+  outline: 2px solid var(--Orange-color);
+  outline-offset: 2px;
+}
+
+.share-bar__btn svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.share-bar__btn--whatsapp {
+  color: #0f7a3d;
+}
+
+.share-bar__btn--facebook {
+  color: #1657c4;
+}
+
+.share-bar__btn--copy {
+  color: var(--Muted-ink);
+}
+
+.share-bar__live {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffd8a8;
+}
+
+/* on the light section of the tours list the label needs ink, not white */
+.fav-section .share-bar__label {
+  color: var(--Navy-color);
+  opacity: 1;
+}
+
+.fav-section .share-bar__live {
+  color: var(--Orange-ink);
+}
+
+.dark-mode .share-bar__btn {
+  background: #1b1f28;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #eef2f8;
+}
+
+.dark-mode .share-bar__btn--whatsapp {
+  color: #6ee7a0;
+}
+
+.dark-mode .share-bar__btn--facebook {
+  color: #8fb4ff;
+}
+
+.dark-mode .share-bar__btn--copy {
+  color: #cfd6e2;
+}
+
+.dark-mode .fav-section .share-bar__label {
+  color: #eef2f8;
+}
+
+.dark-mode .share-bar__live {
+  color: #ffcf94;
+}
+
+/* Seven links in the bar since the map page joined it: at laptop widths the
+   links tighten so the island and the language switch never overlap, in both
+   languages, and the bar uses a little more of a wide window. Measured at
+   every width from 992 to 1600 in English and Arabic. */
+@media (min-width: 992px) {
+  .navbar > .container {
+    max-width: 1400px;
+  }
+
+  .navbar .navbar-collapse.nav-panel {
+    min-width: 0;
+    padding-inline-end: 0.3rem;
+  }
+
+  .nav-island {
+    max-width: 100%;
+  }
+
+  .nav-island .nav-link {
+    padding: 0.45rem 0.55rem !important;
+    font-size: 0.92rem;
+  }
+}
+
+/* ==========================================================================
+   "near me": the button in the hero and the five sites it lists
+   The panel lives under the hero rather than inside it: five rows do not fit
+   in the opening screen, and the hero clips what it holds.
+   ========================================================================== */
+
+.near-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.near-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid rgba(6, 26, 63, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--Navy-color);
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 12px 26px -20px rgba(6, 26, 63, 0.9);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.near-cta__btn i {
+  color: var(--Orange-ink);
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.near-cta__btn:hover,
+.near-cta__btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(248, 132, 9, 0.6);
+}
+
+.near-cta__btn[aria-expanded="true"] {
+  background: var(--Navy-color);
+  border-color: var(--Navy-color);
+  color: #fff;
+}
+
+.near-cta__btn[aria-expanded="true"] i {
+  color: var(--Orange-color);
+}
+
+.near-cta__btn.is-busy {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.dark-mode .near-cta__btn {
+  background: #171717;
+  border-color: #2f2f2f;
+  color: #f2f5fa;
+}
+
+.dark-mode .near-cta__btn i {
+  color: var(--Orange-color);
+}
+
+.dark-mode .near-cta__btn[aria-expanded="true"] {
+  background: var(--Orange-color);
+  border-color: var(--Orange-color);
+  color: #1b1204;
+}
+
+.dark-mode .near-cta__btn[aria-expanded="true"] i {
+  color: #1b1204;
+}
+
+/* ---------- the panel ---------- */
+
+.near {
+  padding: 2.4rem 0 2.6rem;
+  background-color: var(--section-color);
+}
+
+.dark-mode .near {
+  background-color: #0d0d0d;
+}
+
+.near-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.35rem 1.45rem 1rem;
+  border: 1px solid #e2eaf3;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 40px -30px rgba(6, 26, 63, 0.6);
+}
+
+.dark-mode .near-card {
+  background: #141b29;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.95);
+}
+
+.near-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.near-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--Navy-color);
+}
+
+.dark-mode .near-title {
+  color: #fff;
+}
+
+.near-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e2eaf3;
+  border-radius: 12px;
+  background: #fff;
+  color: #5c6a80;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.near-close:hover,
+.near-close:focus-visible {
+  border-color: rgba(248, 132, 9, 0.6);
+  color: var(--Orange-ink);
+}
+
+.dark-mode .near-close {
+  background: #1b2334;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cfd8e6;
+}
+
+.near-status {
+  margin: 0.4rem 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--Muted-ink);
+}
+
+.dark-mode .near-status {
+  color: #9aa7bd;
+}
+
+.near-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.near-item + .near-item {
+  border-top: 1px solid #eaf0f7;
+}
+
+.dark-mode .near-item + .near-item {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.near-item__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem 1rem;
+  padding: 0.7rem 0.6rem;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.near-item__link:hover,
+.near-item__link:focus-visible {
+  background: rgba(248, 132, 9, 0.1);
+}
+
+.near-item__name {
+  grid-column: 1;
+  font-weight: 700;
+  color: var(--Navy-color);
+}
+
+.near-item__meta {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: var(--Muted-ink);
+}
+
+.near-item__distance {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-weight: 700;
+  color: var(--Orange-ink);
+  white-space: nowrap;
+}
+
+.dark-mode .near-item__name {
+  color: #fff;
+}
+
+.dark-mode .near-item__meta {
+  color: #9aa7bd;
+}
+
+.dark-mode .near-item__distance {
+  color: var(--Orange-color);
+}
+
+/* ---------- the governorate fallback ---------- */
+
+.near-fallback {
+  margin-bottom: 1rem;
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px dashed rgba(248, 132, 9, 0.55);
+  border-radius: 16px;
+  background: rgba(248, 132, 9, 0.07);
+}
+
+.near-fallback__text {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #3c4a60;
+}
+
+.dark-mode .near-fallback__text {
+  color: #d7dfec;
+}
+
+.near-fallback__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.near-fallback__form .form-select {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 999px;
+  border-color: rgba(6, 26, 63, 0.16);
+  padding-inline-start: 1rem;
+  padding-inline-end: 2.2rem;
+}
+
+.near-fallback__form .main-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.near-retry {
+  margin-top: 0.7rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--Orange-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark-mode .near-retry {
+  color: var(--Orange-color);
+}
+
+@media (max-width: 575.98px) {
+  .near {
+    padding: 1.8rem 0 2rem;
+  }
+
+  .near-card {
+    padding: 1.1rem 1rem 0.8rem;
+    border-radius: 18px;
+  }
+
+  .near-title {
+    font-size: 1.05rem;
+  }
+
+  .near-item__link {
+    gap: 0.1rem 0.6rem;
+    padding: 0.65rem 0.35rem;
+  }
+
+  .near-item__distance {
+    font-size: 0.9rem;
+  }
+
+  .near-fallback__form .main-btn {
+    flex: 1 1 100%;
+  }
+}
