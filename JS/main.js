@@ -85,6 +85,18 @@ const translate = {
     SkipToContent: "Skip to content",
     BackToTop: "Back to top",
     ShowResults: "Show results",
+    /* "near me" */
+    NearMe: "Near me",
+    NearTitle: "The five closest sites to you",
+    NearLocating: "Finding your location…",
+    NearFromYou: "Closest to where you are now.",
+    NearFromGov: "Closest to the middle of {gov}.",
+    NearNoLocation: "We could not get your location: your browser may have blocked it, or it could not find you just now. Pick your governorate and we will show the five sites closest to it.",
+    NearPickGov: "Your governorate",
+    NearShow: "Show the closest five",
+    NearRetry: "Try my location again",
+    NearClose: "Close the closest sites",
+    NearEmpty: "No site has a location yet.",
     /* the numbers strip, the featured sites and the timeline */
     StatsTitle: "Rahlat Turathna in numbers",
     StatsSites: "heritage sites",
@@ -145,7 +157,7 @@ const translate = {
     SiteNotFound: "Site not found",
     SiteNotFoundText: "This page needs one of the sites from the list. Go back to the sites page and choose one.",
     PhotoCredit: "Photo",
-    HeroCreditsLabel: "Hero photos",
+    HeroCreditsLabel: "Hero photo",
     /* booking page */
     BookingHeroTitle: "Book a tour of Egypt's heritage",
     BookingHeroText: "Choose the site, the date and how many tickets you need. You will see everything you picked before you confirm.",
@@ -693,6 +705,18 @@ const translate = {
     SkipToContent: "تخطَّ إلى المحتوى",
     BackToTop: "لأعلى الصفحة",
     ShowResults: "اعرض النتائج",
+    /* "قريب مني" */
+    NearMe: "قريب مني",
+    NearTitle: "أقرب ٥ مواقع ليك",
+    NearLocating: "بندوّر على موقعك…",
+    NearFromYou: "أقرب ٥ مواقع من مكانك الحالي.",
+    NearFromGov: "أقرب ٥ مواقع من نص محافظة {gov}.",
+    NearNoLocation: "مقدرناش نعرف مكانك: يمكن المتصفح رفض الإذن، أو مقدرش يحدد موقعك دلوقتي. اختار محافظتك ونعرضلك أقرب ٥ مواقع ليها.",
+    NearPickGov: "محافظتك",
+    NearShow: "اعرض أقرب ٥",
+    NearRetry: "جرّب موقعي تاني",
+    NearClose: "اقفل أقرب المواقع",
+    NearEmpty: "مفيش موقع عنده إحداثيات لسه.",
     /* شريط الأرقام والمواقع المختارة والخط الزمني */
     StatsTitle: "رحلتنا في أرقام",
     StatsSites: "موقع تراثي",
@@ -753,7 +777,7 @@ const translate = {
     SiteNotFound: "الموقع غير موجود",
     SiteNotFoundText: "الصفحة دي محتاجة موقع من القائمة. ارجع لصفحة المواقع واختار واحد.",
     PhotoCredit: "الصورة",
-    HeroCreditsLabel: "صور الغلاف",
+    HeroCreditsLabel: "صورة الغلاف",
     /* booking page */
     BookingHeroTitle: "احجز جولتك لاكتشاف تراث مصر",
     BookingHeroText: "اختر الموقع والتاريخ وعدد التذاكر، وسترى كل ما اخترته قبل تأكيد الحجز.",
@@ -2464,6 +2488,296 @@ function initPageFade() {
     }, 190);
   });
 }
+
+/* ---------- "near me": the five heritage sites closest to the visitor (index.html) ----------
+   The button in the hero asks the browser where the visitor is. With a fix, the
+   five nearest sites come back with the distance to each, nearest first, each
+   one a link to its own page. With no fix — the permission refused, no signal,
+   or a browser that has no geolocation at all — the panel says so in plain
+   words and offers the governorates instead: the same five sites, measured from
+   the middle of the chosen governorate, so the button never leads to a dead end. */
+
+var nearButton = document.getElementById("nearMeBtn");
+var nearPanel = document.getElementById("nearPanel");
+var nearList = document.getElementById("nearList");
+var nearStatus = document.getElementById("nearStatus");
+var nearFallback = document.getElementById("nearFallback");
+var nearGov = document.getElementById("nearGov");
+var nearClose = document.getElementById("nearClose");
+var nearGovGo = document.getElementById("nearGovGo");
+var nearRetry = document.getElementById("nearRetry");
+
+var NEAR_COUNT = 5;
+var nearOrigin = null;   /* the point the distances are measured from */
+var nearFromGov = "";    /* the governorate key, when that point is its middle */
+var nearBusy = false;
+
+/* the distance over the earth's surface, in kilometres: the haversine formula,
+   which is close enough over a country and needs no library */
+function distanceKm(from, to) {
+  var earth = 6371;
+  var toRad = Math.PI / 180;
+  var dLat = (to.lat - from.lat) * toRad;
+  var dLng = (to.lng - from.lng) * toRad;
+  var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(from.lat * toRad) * Math.cos(to.lat * toRad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * earth * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/* the number is written the way the rest of the page writes numbers: Arabic
+   digits on the Arabic page, Latin digits on the English one */
+function formatDistance(km) {
+  var locale = currentLang === "ar" ? "ar-EG" : "en-GB";
+  var unit = currentLang === "ar" ? " كم" : " km";
+  if (km < 1) {
+    var metres = Math.max(10, Math.round(km * 1000 / 10) * 10);
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(metres) +
+      (currentLang === "ar" ? " م" : " m");
+  }
+  var digits = km < 100 ? 1 : 0;
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(km) + unit;
+}
+
+/* every site with a point on the map, sorted by how far it is */
+function sitesByDistance(origin) {
+  var rows = [];
+  (window.SITES || []).forEach(function (site) {
+    if (!site.coords) {
+      return;
+    }
+    rows.push({ site: site, km: distanceKm(origin, site.coords) });
+  });
+  rows.sort(function (a, b) {
+    return a.km - b.km;
+  });
+  return rows.slice(0, NEAR_COUNT);
+}
+
+/* the middle of a governorate is worked out from the sites in it, so there is
+   no second list of places to keep in step with JS/sites.js */
+function governorateCentre(key) {
+  var lat = 0;
+  var lng = 0;
+  var count = 0;
+  (window.SITES || []).forEach(function (site) {
+    if (site.governorate !== key || !site.coords) {
+      return;
+    }
+    lat += site.coords.lat;
+    lng += site.coords.lng;
+    count += 1;
+  });
+  return count ? { lat: lat / count, lng: lng / count } : null;
+}
+
+function nearRowHtml(row) {
+  var site = row.site;
+  var url = "site.html?slug=" + encodeURIComponent(site.slug);
+  var name = escapeHtml(site.name[currentLang]);
+  var meta = escapeHtml(typeLabel(site) + " · " + governorateLabel(site));
+  return '<li class="near-item">' +
+      '<a class="near-item__link" href="' + url + '">' +
+        '<span class="near-item__name">' + name + '</span>' +
+        '<span class="near-item__meta">' + meta + '</span>' +
+        '<span class="near-item__distance">' + escapeHtml(formatDistance(row.km)) + '</span>' +
+      '</a>' +
+    '</li>';
+}
+
+/* the list is drawn from nearOrigin every time, so a language switch only has
+   to call this again and the names, the type labels and the numbers all follow */
+function paintNear() {
+  if (!nearList) {
+    return;
+  }
+  if (!nearOrigin) {
+    nearList.innerHTML = "";
+    return;
+  }
+  var rows = sitesByDistance(nearOrigin);
+  var html = "";
+  rows.forEach(function (row) {
+    html += nearRowHtml(row);
+  });
+  nearList.innerHTML = html;
+  if (nearStatus) {
+    nearStatus.textContent = rows.length
+      ? (nearFromGov
+        ? t("NearFromGov").replace("{gov}", labelFor("Gov", nearFromGov))
+        : t("NearFromYou"))
+      : t("NearEmpty");
+  }
+}
+
+function fillNearGovernorates() {
+  if (!nearGov || !Array.isArray(window.SITES)) {
+    return;
+  }
+  var govs = uniqueKeys("governorate").sort(function (a, b) {
+    return GOV_ORDER.indexOf(a) - GOV_ORDER.indexOf(b);
+  });
+  var html = optionHtml("", t("NearPickGov"));
+  govs.forEach(function (key) {
+    html += optionHtml(key, labelFor("Gov", key));
+  });
+  nearGov.innerHTML = html;
+  nearGov.value = nearFromGov || "";
+}
+
+function openNear() {
+  if (!nearPanel) {
+    return;
+  }
+  var wasHidden = nearPanel.hidden;
+  nearPanel.hidden = false;
+  if (nearButton) {
+    nearButton.setAttribute("aria-expanded", "true");
+  }
+  if (!wasHidden) {
+    return;
+  }
+  /* the panel is under the hero, and the bar is sticky, so it stops just under
+     it: the same measurement the way down to the results uses */
+  var top = nearPanel.getBoundingClientRect().top + (window.pageYOffset || 0) - 84;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? "auto" : "smooth" });
+}
+
+function closeNear() {
+  if (!nearPanel || nearPanel.hidden) {
+    return;
+  }
+  nearPanel.hidden = true;
+  if (nearButton) {
+    nearButton.setAttribute("aria-expanded", "false");
+    nearButton.focus({ preventScroll: true });
+  }
+}
+
+/* the browser gave no location: say so, and put the governorates in its place */
+function showNearFallback() {
+  nearOrigin = null;
+  nearFromGov = "";
+  if (nearList) {
+    nearList.innerHTML = "";
+  }
+  if (nearStatus) {
+    nearStatus.textContent = "";
+  }
+  if (nearFallback) {
+    nearFallback.hidden = false;
+  }
+  fillNearGovernorates();
+  openNear();
+  if (nearGov) {
+    nearGov.focus({ preventScroll: true });
+  }
+}
+
+function setNearBusy(busy) {
+  nearBusy = busy;
+  if (!nearButton) {
+    return;
+  }
+  nearButton.classList.toggle("is-busy", busy);
+  if (busy) {
+    nearButton.setAttribute("aria-busy", "true");
+  } else {
+    nearButton.removeAttribute("aria-busy");
+  }
+}
+
+function askForLocation() {
+  if (!nearButton || nearBusy) {
+    return;
+  }
+  if (!navigator.geolocation) {
+    /* an old browser, or one where the API is switched off */
+    showNearFallback();
+    return;
+  }
+  setNearBusy(true);
+  if (nearFallback) {
+    nearFallback.hidden = true;
+  }
+  if (nearStatus) {
+    nearStatus.textContent = t("NearLocating");
+  }
+  openNear();
+
+  navigator.geolocation.getCurrentPosition(function (position) {
+    setNearBusy(false);
+    nearOrigin = { lat: position.coords.latitude, lng: position.coords.longitude };
+    nearFromGov = "";
+    if (nearFallback) {
+      nearFallback.hidden = true;
+    }
+    paintNear();
+  }, function () {
+    /* refused, timed out, or no fix: the reason does not change what the
+       visitor needs next */
+    setNearBusy(false);
+    showNearFallback();
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+}
+
+/* the governorate the visitor picked stands in for their position */
+function useGovernorate() {
+  if (!nearGov) {
+    return;
+  }
+  var key = nearGov.value;
+  if (!key) {
+    nearGov.focus();
+    return;
+  }
+  var centre = governorateCentre(key);
+  if (!centre) {
+    return;
+  }
+  nearOrigin = centre;
+  nearFromGov = key;
+  paintNear();
+}
+
+if (nearButton) {
+  nearButton.addEventListener("click", function () {
+    if (!nearPanel || nearPanel.hidden) {
+      askForLocation();
+    } else {
+      closeNear();
+    }
+  });
+}
+
+if (nearClose) {
+  nearClose.addEventListener("click", closeNear);
+}
+
+if (nearGovGo) {
+  nearGovGo.addEventListener("click", useGovernorate);
+}
+
+if (nearGov) {
+  nearGov.addEventListener("change", useGovernorate);
+}
+
+if (nearRetry) {
+  nearRetry.addEventListener("click", askForLocation);
+}
+
+/* the panel follows a language switch: the option labels, the line above the
+   list, the site names and the way the numbers are written */
+document.addEventListener("rahlat:lang", function () {
+  if (!nearPanel || nearPanel.hidden) {
+    return;
+  }
+  fillNearGovernorates();
+  if (nearOrigin) {
+    paintNear();
+  } else if (nearBusy && nearStatus) {
+    nearStatus.textContent = t("NearLocating");
+  }
+});
 
 /* ---------- the page-load animation ---------- */
 
