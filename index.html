@@ -144,6 +144,21 @@
   <!-- start hero  -->
   <!-- SECTION-ONE -->
   <div class="hero">
+    <!-- four photographs take turns behind the opening, one at a time. Only the
+         first is requested with the page: JS/main.js fetches the other three
+         just before they are shown, so the first screen still paints on one
+         picture. Each one is credited on the photo itself. -->
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-media__shot hero-media__shot--sphinx is-active" src="img/hero-sphinx.jpg"
+        alt="" decoding="async" fetchpriority="high">
+      <img class="hero-media__shot hero-media__shot--mosques" data-src="img/img-Hero.jpg"
+        alt="" decoding="async">
+      <img class="hero-media__shot hero-media__shot--hatshepsut" data-src="img/hero-hatshepsut.jpg"
+        alt="" decoding="async">
+      <img class="hero-media__shot hero-media__shot--market" data-src="img/img-Hero2.jpg"
+        alt="" decoding="async">
+    </div>
+
     <div class="hero-stack">
       <div class="desc-hero">
         <h1 data-translate="DiscoverEgyptHeritage">Discover Egypt's Heritage</h1>
@@ -203,10 +218,14 @@
       </div>
     </div>
 
-    <!-- the photograph is credited on the photograph itself as well as in the
-         footer, so the two are never separated -->
-    <p class="hero-credit">
+    <!-- the credit names the photograph that is showing, not a fixed line, and
+         it sits on the picture so the two are never separated. JS/main.js
+         rewrites it each time the photograph changes, in the visitor's
+         language; what is written here is the first one, for the moment before
+         the script runs. -->
+    <p class="hero-credit" id="heroCredit" aria-live="polite">
       <span data-translate="HeroCreditsLabel">Hero photo</span>:
+      <span class="hero-credit__place">The Sphinx and the third pyramid, Giza</span> —
       <a href="https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg"
         target="_blank" rel="noopener">Hesham Ebaid</a>
       · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>
@@ -341,9 +360,12 @@
               <div>&COPY; 2026 - <span>Rahlat Turathna</span></div>
             </div>
             <p class="hero-credits mt-3 mb-0">
-              <span data-translate="HeroCreditsLabel">Hero photo</span>:
+              <span data-translate="HeroPhotosLabel">Hero photos</span>:
               <a href="https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg"
-                target="_blank" rel="noopener">Hesham Ebaid</a> (CC0 1.0, Wikimedia Commons)
+                target="_blank" rel="noopener">Hesham Ebaid</a> (CC0 1.0),
+              <a href="https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut,_Deir_el-Bahari,_Luxor,_Egypt.jpg"
+                target="_blank" rel="noopener">Vyacheslav Argenberg</a> (CC BY 4.0),
+              <span data-translate="HeroArchivePhotos">and two photos from the site's own archive</span>.
             </p>
           </div>
         </div>
