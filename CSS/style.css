@@ -1816,10 +1816,10 @@ button:focus-visible,
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) auto auto;
+  grid-template-columns: minmax(200px, 1fr) auto auto auto;
   align-items: stretch;
   gap: 0;
-  max-width: 900px;
+  max-width: 940px;
   margin: 0 auto 0.9rem;
   padding: 0.3rem;
   border-radius: 22px;
@@ -1957,6 +1957,101 @@ button:focus-visible,
 
 /* the hairline between the field and the menus, short of the capsule's edge */
 .site-search + .site-filter-select::before,
+/* the fourth segment: the way to the closest sites, inside the bar rather than
+   floating under it. It is the same height as the two menus, with the same
+   hairline beside it, and it turns orange only while its list is open. */
+.site-near {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--Navy-color);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-near::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.8rem;
+  inset-inline-start: 0;
+  width: 1px;
+  background: #e6edf4;
+}
+
+/* the icon wears the same orange chip the search icon takes when the bar is
+   in use, so the action carries the accent without shouting */
+.site-near i,
+.site-near .svg-inline--fa {
+  box-sizing: content-box;
+  width: 0.9rem;
+  height: 0.9rem;
+  padding: 6px;
+  border-radius: 9px;
+  background: rgba(248, 132, 9, 0.16);
+  color: #b95f04;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-near:hover,
+.site-near:focus-visible {
+  background: rgba(248, 132, 9, 0.12);
+  color: var(--Orange-ink);
+}
+
+.site-near[aria-expanded="true"] {
+  background: var(--Orange-color);
+  color: var(--Navy-color);
+}
+
+.site-near[aria-expanded="true"] i,
+.site-near[aria-expanded="true"] .svg-inline--fa {
+  background: rgba(6, 26, 63, 0.14);
+  color: var(--Navy-color);
+}
+
+.site-near.is-busy {
+  cursor: progress;
+}
+
+.dark-mode .site-near {
+  color: #f2f5fa;
+}
+
+.dark-mode .site-near::before {
+  background: #2c2c2c;
+}
+
+.dark-mode .site-near i,
+.dark-mode .site-near .svg-inline--fa {
+  background: rgba(248, 132, 9, 0.2);
+  color: #ffb057;
+}
+
+.dark-mode .site-near:hover,
+.dark-mode .site-near:focus-visible {
+  background: rgba(248, 132, 9, 0.18);
+  color: #ffb057;
+}
+
+.dark-mode .site-near[aria-expanded="true"] {
+  background: var(--Orange-color);
+  color: #1b1204;
+}
+
+.dark-mode .site-near[aria-expanded="true"] i,
+.dark-mode .site-near[aria-expanded="true"] .svg-inline--fa {
+  background: rgba(6, 26, 63, 0.16);
+  color: #1b1204;
+}
+
 .site-filter-select + .site-filter-select::before {
   content: "";
   position: absolute;
@@ -2221,6 +2316,24 @@ html[dir="rtl"] .site-filter-select .form-select {
     font-size: 0.66rem;
   }
 
+  /* the fourth segment drops to its own full-width row at the bottom of the
+     bar, which is where a "use my location" action belongs on a phone */
+  .site-near {
+    grid-column: 1 / -1;
+    min-height: 46px;
+    padding: 0.5rem 0.7rem;
+    border-radius: 0 0 16px 16px;
+    font-size: 0.9rem;
+  }
+
+  .site-near::before {
+    inset-block: 0 auto;
+    inset-inline: 0.85rem;
+    top: 0;
+    width: auto;
+    height: 1px;
+  }
+
   .site-filter-count,
   .site-filter-reset {
     font-size: 0.78rem;
@@ -2230,6 +2343,10 @@ html[dir="rtl"] .site-filter-select .form-select {
 @media (max-width: 359.98px) {
   .site-filters {
     grid-template-columns: 1fr;
+  }
+
+  .site-near {
+    border-radius: 0 0 16px 16px;
   }
 
   .site-filter-select + .site-filter-select::before {
@@ -4808,74 +4925,6 @@ body.lightbox-open .to-top {
    The panel lives under the hero rather than inside it: five rows do not fit
    in the opening screen, and the hero clips what it holds.
    ========================================================================== */
-
-.near-cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.1rem;
-}
-
-.near-cta__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
-  border: 1px solid rgba(6, 26, 63, 0.16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--Navy-color);
-  font-size: 0.92rem;
-  font-weight: 700;
-  box-shadow: 0 12px 26px -20px rgba(6, 26, 63, 0.9);
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.near-cta__btn i {
-  color: var(--Orange-ink);
-  font-size: 0.95rem;
-  transition: color 0.2s ease;
-}
-
-.near-cta__btn:hover,
-.near-cta__btn:focus-visible {
-  transform: translateY(-1px);
-  border-color: rgba(248, 132, 9, 0.6);
-}
-
-.near-cta__btn[aria-expanded="true"] {
-  background: var(--Navy-color);
-  border-color: var(--Navy-color);
-  color: #fff;
-}
-
-.near-cta__btn[aria-expanded="true"] i {
-  color: var(--Orange-color);
-}
-
-.near-cta__btn.is-busy {
-  cursor: progress;
-  opacity: 0.8;
-}
-
-.dark-mode .near-cta__btn {
-  background: #171717;
-  border-color: #2f2f2f;
-  color: #f2f5fa;
-}
-
-.dark-mode .near-cta__btn i {
-  color: var(--Orange-color);
-}
-
-.dark-mode .near-cta__btn[aria-expanded="true"] {
-  background: var(--Orange-color);
-  border-color: var(--Orange-color);
-  color: #1b1204;
-}
-
-.dark-mode .near-cta__btn[aria-expanded="true"] i {
-  color: #1b1204;
-}
 
 /* ---------- the panel ---------- */
 
