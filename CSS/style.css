@@ -244,6 +244,11 @@ html[dir="rtl"] .navbar-brand {
   opacity: 0.9;
 }
 
+/* the short place name is only used where the pill has one line to work with */
+.hero-credit__place--short {
+  display: none;
+}
+
 .hero-credit a {
   color: #fff;
   text-decoration: underline;
@@ -5213,5 +5218,30 @@ body.lightbox-open .to-top {
 
   .near-fallback__form .main-btn {
     flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* the credit keeps to one line at phone width: no label, the short place
+     name, smaller type and tighter padding, so it stays a thin strip */
+  .hero-credit {
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    padding: 0.14rem 0.55rem;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    max-width: calc(100% - 1rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-credit__label,
+  .hero-credit__place--long {
+    display: none;
+  }
+
+  .hero-credit__place--short {
+    display: inline;
   }
 }
